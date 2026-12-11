@@ -1,0 +1,122 @@
+[
+ {
+  "type": "bonus",
+  "titre": "Livraison express",
+  "texte": "Le camion arrive en avance : ton duo avance de 2 cases.",
+  "effet": 2
+ },
+ {
+  "type": "bonus",
+  "titre": "Inventaire parfait",
+  "texte": "Zéro écart à l'inventaire tournant : avance de 1 case.",
+  "effet": 1
+ },
+ {
+  "type": "bonus",
+  "titre": "Quai libéré",
+  "texte": "Le quai se libère plus tôt que prévu : avance de 2 cases.",
+  "effet": 2
+ },
+ {
+  "type": "bonus",
+  "titre": "Client satisfait",
+  "texte": "Le client félicite ton duo pour la préparation : avance de 1 case.",
+  "effet": 1
+ },
+ {
+  "type": "bonus",
+  "titre": "Palette bien filmée",
+  "texte": "Ta palette arrive intacte malgré la route : avance de 2 cases.",
+  "effet": 2
+ },
+ {
+  "type": "bonus",
+  "titre": "Rangement FIFO",
+  "texte": "Ton stock tourne parfaitement : avance de 1 case.",
+  "effet": 1
+ },
+ {
+  "type": "malus",
+  "titre": "Chariot en panne",
+  "texte": "La batterie est à plat en pleine allée : recule de 2 cases.",
+  "effet": -2
+ },
+ {
+  "type": "malus",
+  "titre": "Erreur de picking",
+  "texte": "Mauvais article dans le colis : recule de 1 case.",
+  "effet": -1
+ },
+ {
+  "type": "malus",
+  "titre": "Bon de livraison égaré",
+  "texte": "Impossible de contrôler la livraison : recule de 2 cases.",
+  "effet": -2
+ },
+ {
+  "type": "malus",
+  "titre": "Allée encombrée",
+  "texte": "Une palette bloque le passage : recule de 1 case.",
+  "effet": -1
+ },
+ {
+  "type": "malus",
+  "titre": "Colis endommagé",
+  "texte": "Réserve à noter sur le bon : recule de 1 case.",
+  "effet": -1
+ },
+ {
+  "type": "malus",
+  "titre": "Surcharge du rayonnage",
+  "texte": "Le rayonnage dépasse sa charge admissible : recule de 2 cases.",
+  "effet": -2
+ },
+ {
+  "type": "defi",
+  "titre": "Pictogramme mystère",
+  "texte": "Le formateur montre un pictogramme de danger : nomme-le en 30 s. Réussi : avance de 2 cases.",
+  "effet": 2
+ },
+ {
+  "type": "defi",
+  "titre": "Calcul éclair",
+  "texte": "Une palette de 120 × 80 cm sur 1,5 m de haut : volume en 30 s ? Réussi : avance de 2 cases.",
+  "effet": 2
+ },
+ {
+  "type": "defi",
+  "titre": "Sigle express",
+  "texte": "Que signifie FIFO ? Réponse en 10 s. Réussi : avance de 1 case.",
+  "effet": 1
+ },
+ {
+  "type": "defi",
+  "titre": "Trois documents",
+  "texte": "Cite trois documents d'une livraison en 30 s. Réussi : avance de 2 cases.",
+  "effet": 2
+ },
+ {
+  "type": "defi",
+  "titre": "Équipement de protection",
+  "texte": "Cite quatre EPI de l'entrepôt en 30 s. Réussi : avance de 2 cases.",
+  "effet": 2
+ },
+ {
+  "type": "defi",
+  "titre": "Le bon engin",
+  "texte": "Quel engin pour gerber à 6 m de haut ? Réussi : avance de 1 case.",
+  "effet": 1
+ },
+ {
+  "type": "defi",
+  "titre": "Conversion rapide",
+  "texte": "2,4 tonnes en kilos ? Réponse en 10 s. Réussi : avance de 1 case.",
+  "effet": 1
+ },
+ {
+  "type": "defi",
+  "titre": "Incoterm",
+  "texte": "Que signifie EXW ? Réponse en 15 s. Réussi : avance de 2 cases.",
+  "effet": 2
+ }
+]

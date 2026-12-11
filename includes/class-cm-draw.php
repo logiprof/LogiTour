@@ -1,0 +1,175 @@
+<?php
+/**
+ * Tirage aléatoire sans répétition pendant la fenêtre réglée (45 min par défaut).
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+class CM_Draw {
+
+	/**
+	 * Tire une question pour une partie.
+	 *
+	 * @return array|WP_Error
+	 */
+	public static function question( $partie, $zone, $niveau ) {
+		global $wpdb;
+		$tt = CM_DB::t( 'tirages' );
+		$tq = CM_DB::t( 'questions' );
+		$tm = CM_DB::t( 'modules' );
+		$s  = cm_settings();
+
+		// Le chrono de la partie démarre au premier tirage, sur n'importe quel plateau.
+		if ( empty( $partie['debut'] ) ) {
+			$wpdb->query( $wpdb->prepare( 'UPDATE ' . CM_DB::t( 'parties' ) . ' SET debut = %s WHERE groupe = %s AND debut IS NULL', gmdate( 'Y-m-d H:i:s' ), $partie['groupe'] ) ); // phpcs:ignore
+		}
+
+		// Duo dont c'est le tour : au quai d'expédition, c'est le contrôle final, en charge 3.
+		$duo   = CM_Game::current( $partie );
+		$final = ( $duo && 'quai' === $duo['statut'] ) ? 1 : 0;
+		if ( $final ) {
+			$niveau = 3;
+		}
+
+		// Un tirage en attente de verdict pour la même couleur et la même charge est renvoyé tel quel.
+		$pending = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM $tt WHERE partie_id = %d AND type = 'question' AND verdict = '' ORDER BY id DESC LIMIT 1", $partie['id'] ), ARRAY_A ); // phpcs:ignore
+		if ( $pending ) {
+			if ( $pending['zone'] === $zone && (int) $pending['niveau'] === (int) $niveau ) {
+				return self::result( $pending, false, $partie );
+			}
+			$wpdb->update( $tt, array( 'verdict' => 'annule' ), array( 'id' => $pending['id'] ) );
+		}
+
+		$where = array(
+			$wpdb->prepare( 'q.zone = %s', $zone ),
+			$wpdb->prepare( 'q.niveau = %d', $niveau ),
+			"q.statut <> 'exclu'",
+			CM_DB::bank_where( $partie['annee'], explode( ',', $partie['orientations'] ), (int) $partie['maths'], 'm', cm_modules_of( $partie ) ),
+		);
+		if ( ! $s['include_context'] ) {
+			$where[] = 'q.contexte = 0';
+		}
+		if ( ! $s['include_review'] ) {
+			$where[] = "q.statut <> 'a_revoir'";
+		}
+		$pool = array_map( 'intval', (array) $wpdb->get_col( "SELECT q.question_id FROM $tq q JOIN $tm m ON m.code = q.module WHERE " . implode( ' AND ', $where ) ) ); // phpcs:ignore
+
+		// Modules choisis : une couleur sans question pioche dans les autres modules choisis, à la même charge.
+		if ( ! $pool && cm_modules_of( $partie ) ) {
+			$where[0] = '1=1';
+			$pool     = array_map( 'intval', (array) $wpdb->get_col( "SELECT q.question_id FROM $tq q JOIN $tm m ON m.code = q.module WHERE " . implode( ' AND ', $where ) ) ); // phpcs:ignore
+		}
+		if ( ! $pool ) {
+			return new WP_Error( 'cm_vide', 'Aucune question à ce niveau pour cette couleur.', array( 'status' => 404, 'voisins' => self::neighbours( $partie, $zone ) ) );
+		}
+
+		$since  = gmdate( 'Y-m-d H:i:s', time() - 60 * cm_duree( $partie ) );
+		$recent = array_map( 'intval', (array) $wpdb->get_col( $wpdb->prepare( "SELECT item_id FROM $tt WHERE partie_id = %d AND type = 'question' AND verdict <> 'annule' AND drawn_at >= %s", $partie['id'], $since ) ) ); // phpcs:ignore
+		$free   = array_values( array_diff( $pool, $recent ) );
+		$seen   = 0;
+
+		if ( $free ) {
+			$pick = $free[ random_int( 0, count( $free ) - 1 ) ];
+		} else {
+			// Toutes déjà vues : on reprend celle tirée il y a le plus longtemps.
+			$in   = implode( ',', $pool );
+			$pick = (int) $wpdb->get_var( $wpdb->prepare( "SELECT item_id FROM $tt WHERE partie_id = %d AND type = 'question' AND item_id IN ($in) GROUP BY item_id ORDER BY MAX(drawn_at) ASC LIMIT 1", $partie['id'] ) ); // phpcs:ignore
+			$seen = 1;
+		}
+
+		$wpdb->insert(
+			$tt,
+			array(
+				'partie_id' => (int) $partie['id'],
+				'type'      => 'question',
+				'item_id'   => $pick,
+				'zone'      => $zone,
+				'niveau'    => (int) $niveau,
+				'drawn_at'  => gmdate( 'Y-m-d H:i:s' ),
+				'verdict'   => '',
+				'deja_vue'  => $seen,
+				'duo_id'    => (int) ( $duo['id'] ?? 0 ),
+				'final'     => $final,
+			)
+		);
+		$row = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM $tt WHERE id = %d", $wpdb->insert_id ), ARRAY_A ); // phpcs:ignore
+		return self::result( $row, false, $partie );
+	}
+
+	public static function result( $tirage, $with_answer = false, $partie = null ) {
+		global $wpdb;
+		$q   = $wpdb->get_row( $wpdb->prepare( 'SELECT q.*, m.titre AS module_titre FROM ' . CM_DB::t( 'questions' ) . ' q LEFT JOIN ' . CM_DB::t( 'modules' ) . ' m ON m.code = q.module WHERE q.question_id = %d', $tirage['item_id'] ), ARRAY_A ); // phpcs:ignore
+		$out = CM_Sensei::payload( (int) $tirage['item_id'], $with_answer, (int) $tirage['id'], $q ? $q : array() );
+		// Sans QCM, les propositions d'un choix multiple sont cachées : réponse libre, et la correction sans lettre.
+		$qcm = $partie ? (int) ( $partie['qcm'] ?? 1 ) : 1;
+		if ( ! $qcm && 'multiple-choice' === $out['type'] ) {
+			$out['choix'] = array();
+			if ( isset( $out['reponse'] ) ) {
+				$out['reponse'] = array_map(
+					function ( $r ) {
+						return preg_replace( '/^[A-Z] · /u', '', $r );
+					},
+					(array) $out['reponse']
+				);
+			}
+		}
+		$out['qcm'] = (bool) $qcm;
+		return array(
+			'tirage'    => (int) $tirage['id'],
+			'zone'      => $tirage['zone'],
+			'niveau'    => (int) $tirage['niveau'],
+			'deja_vue'  => (bool) $tirage['deja_vue'],
+			'module'    => $q ? $q['module'] : '',
+			'source'    => $q ? trim( ( $q['module_titre'] ?? '' ) . ( $q['categorie'] ? ' · ' . $q['categorie'] : '' ) ) : '',
+			'question'  => $out,
+			'final'     => ! empty( $tirage['final'] ),
+			'zone_question' => $q && $q['zone'] !== $tirage['zone'] ? $q['zone'] : '',
+			'duo'       => (int) ( $tirage['duo_id'] ?? 0 ),
+		);
+	}
+
+	private static function neighbours( $partie, $zone ) {
+		$m = CM_DB::matrix( $partie['annee'], explode( ',', $partie['orientations'] ), (int) $partie['maths'], cm_modules_of( $partie ) );
+		if ( cm_modules_of( $partie ) ) {
+			$any = array( 1 => 0, 2 => 0, 3 => 0, 4 => 0 );
+			foreach ( $m as $row ) {
+				foreach ( $row as $n => $v ) {
+					$any[ $n ] += $v;
+				}
+			}
+			return array_keys( array_filter( $any ) );
+		}
+		return array_keys( array_filter( $m[ $zone ] ?? array() ) );
+	}
+
+	/**
+	 * Tire une carte Imprévu, sans répétition tant que la pile n'est pas épuisée.
+	 */
+	public static function imprevu( $partie ) {
+		global $wpdb;
+		$tt    = CM_DB::t( 'tirages' );
+		$cards = (array) get_option( 'cm_imprevus', array() );
+		if ( ! $cards ) {
+			return new WP_Error( 'cm_vide', 'Aucune carte Imprévu.', array( 'status' => 404 ) );
+		}
+		$used = array_map( 'intval', (array) $wpdb->get_col( $wpdb->prepare( "SELECT item_id FROM $tt WHERE partie_id = %d AND type = 'imprevu'", $partie['id'] ) ) ); // phpcs:ignore
+		$free = array_values( array_diff( array_keys( $cards ), array_slice( $used, -1 * ( count( $cards ) - 1 ) ) ) );
+		$free = $free ? $free : array_keys( $cards );
+		$pick = $free[ random_int( 0, count( $free ) - 1 ) ];
+		$duo = CM_Game::current( $partie );
+		$wpdb->insert(
+			$tt,
+			array(
+				'partie_id' => (int) $partie['id'],
+				'type'      => 'imprevu',
+				'item_id'   => $pick,
+				'drawn_at'  => gmdate( 'Y-m-d H:i:s' ),
+				'verdict'   => '',
+				'duo_id'    => (int) ( $duo['id'] ?? 0 ),
+			)
+		);
+		return array_merge( $cards[ $pick ], array( 'tirage' => (int) $wpdb->insert_id, 'duo' => $duo ? $duo['nom'] : '' ) );
+	}
+}

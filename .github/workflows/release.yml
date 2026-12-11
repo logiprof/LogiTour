@@ -1,0 +1,20 @@
+name: Publier logitour.zip
+on:
+  release:
+    types: [published]
+permissions:
+  contents: write
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Construire logitour.zip (dossier logitour/ à la racine)
+        run: |
+          mkdir -p build/logitour
+          rsync -a --exclude .git --exclude .github --exclude build --exclude README.md --exclude .gitignore ./ build/logitour/
+          cd build && zip -qr ../logitour.zip logitour
+      - name: Joindre le zip à la version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ github.event.release.tag_name }}" logitour.zip --clobber

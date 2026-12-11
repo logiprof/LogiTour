@@ -1,0 +1,95 @@
+<style>
+.rs{width:794px;height:1123px;position:relative;overflow:hidden;background:#eef0eb;color:#313a45;font-family:Poppins,system-ui,sans-serif;box-sizing:border-box;padding:26px 30px 22px;display:flex;flex-direction:column;gap:11px}
+.rs *{box-sizing:border-box}
+.rs h1,.rs h2,.rs p{margin:0}
+.rs .hd{display:flex;align-items:center;gap:14px}
+.rs .hd .t{flex:1}
+.rs .hd h1{font-size:34px;line-height:1;font-weight:700;letter-spacing:-1px}
+.rs .hd h1 span{color:#067030}
+.rs .hd p{font-size:14px;color:#5b6672;margin-top:4px}
+.rs .rg{background:#313a45;color:#fff;border-radius:12px;padding:8px 14px;text-align:right;font-size:12px;line-height:1.35}
+.rs .rg b{display:block;color:#f5c400;font-size:22px;line-height:1.1}
+.rs .goal{display:flex;gap:14px;align-items:center;background:#313a45;color:#fff;border-radius:14px;padding:11px 18px;border-left:10px solid #f5c400}
+.rs .goal .k{font-size:12px;font-weight:700;color:#f5c400;letter-spacing:.3px;flex:none;width:76px}
+.rs .goal p{font-size:15px;line-height:1.35;font-weight:600}
+.rs .h2{font-size:15.5px;font-weight:700;display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.rs .h2 i{width:26px;height:26px;border-radius:7px;background:#313a45;color:#f5c400;font-style:normal;font-size:13px;display:flex;align-items:center;justify-content:center}
+.rs .card{background:#fff;border-radius:12px;padding:10px 12px}
+.rs .row{display:grid;gap:12px}
+.rs .steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.rs .st{background:#fff;border-radius:12px;padding:9px 9px 10px;display:flex;flex-direction:column;gap:4px;border-top:5px solid #067030;position:relative}
+.rs .st .n{width:28px;height:28px;border-radius:14px;background:#067030;color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center}
+.rs .st b{font-size:15px;line-height:1.2}
+.rs .st span{font-size:11.5px;line-height:1.4;color:#5b6672}
+.rs .st em{font-style:normal;font-weight:700;color:#313a45}
+.rs .st.v{border-top-color:#f5c400}
+.rs .st.v .n{background:#f5c400;color:#313a45}
+.rs .res{display:flex;flex-direction:column;gap:4px;margin-top:2px}
+.rs .res div{border-radius:7px;padding:3px 7px;font-size:11px;line-height:1.3}
+.rs .res .ok{background:#ddf0e3;color:#0b4d22}
+.rs .res .ko{background:#fbe9e5;color:#8a3726}
+.rs .roles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rs .ro{border-radius:10px;padding:8px 10px;background:#f6f7f4;font-size:12px;line-height:1.4;color:#5b6672}
+.rs .ro b{display:block;color:#313a45;font-size:13.5px}
+.rs .ro.a{border-left:5px solid #067030} .rs .ro.l{border-left:5px solid #f5c400}
+.rs ul{margin:0;padding-left:16px;font-size:12px;line-height:1.4}
+.rs li{margin-bottom:2px}
+.rs .lv{display:flex;flex-direction:column;gap:5px}
+.rs .lv>div{display:flex;align-items:center;gap:8px;font-size:12px;line-height:1.2}
+.rs .lv i{width:26px;height:26px;flex:none;border-radius:7px;font-style:normal;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+.rs .lv b{font-size:13px}
+.rs .lv span{color:#5b6672}
+.rs .zones{display:grid;grid-template-columns:1fr;gap:4px}
+.rs .zn{display:flex;align-items:center;gap:8px;font-size:12px;line-height:1.2}
+.rs .zn .sw{width:26px;height:26px;flex:none;border-radius:6px;display:flex;align-items:center;justify-content:center}
+.rs .zn .sw.hz{background:repeating-linear-gradient(-45deg,#f5c400 0 5px,#313a45 5px 10px)}
+.rs .zn .sw.hz svg{background:#f5c400;border-radius:3px}
+.rs .zn b{font-size:12.5px} .rs .zn span{color:#5b6672;margin-left:4px}
+.rs .tip{font-size:11.5px;color:#5b6672;margin-top:5px;line-height:1.35}
+.rs .ft{margin-top:auto;display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:9px 14px;font-size:12px;color:#5b6672}
+.rs .ft .q{width:26px;height:26px;border-radius:13px;border:2.5px solid #313a45;color:#313a45;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.rs .ft b{color:#313a45}
+</style>
+<div class="rs">
+  <div class="hd"><svg role="img" aria-label="Logo LogiTour" width="58" height="58" viewBox="0 0 200 200" style="flex: none"><rect width="200" height="200" rx="36" fill="#313a45"></rect><g fill="none" stroke-width="12"><path d="M42.0 90.4A58 58 0 0 1 44.4 75.6" stroke="#8b95a1"></path><path d="M45.4 72.5A58 58 0 0 1 52.1 59.2" stroke="#8b95a1"></path><path d="M54.0 56.6A58 58 0 0 1 64.6 46.0" stroke="#8b95a1"></path><path d="M67.2 44.1A58 58 0 0 1 80.5 37.4" stroke="#8b95a1"></path><path d="M83.6 36.4A58 58 0 0 1 98.4 34.0" stroke="#2fae5f"></path><path d="M101.6 34.0A58 58 0 0 1 116.4 36.4" stroke="#2fae5f"></path><path d="M119.5 37.4A58 58 0 0 1 132.8 44.1" stroke="#2fae5f"></path><path d="M135.4 46.0A58 58 0 0 1 146.0 56.6" stroke="#f5c400"></path><path d="M147.9 59.2A58 58 0 0 1 154.6 72.5" stroke="#f5c400"></path><path d="M155.6 75.6A58 58 0 0 1 158.0 90.4" stroke="#f5c400"></path></g><polygon points="100,104 134,123 100,142 66,123" fill="#2fae5f"></polygon><polygon points="66,123 100,142 100,176 66,157" fill="#067030"></polygon><polygon points="100,142 134,123 134,157 100,176" fill="#0b4d22"></polygon><line x1="83" y1="113.5" x2="117" y2="132.5" stroke="#f5c400" stroke-width="6"></line><line x1="100" y1="92" x2="139.2" y2="72" stroke="#f5c400" stroke-width="6" stroke-linecap="round"></line><circle cx="100" cy="92" r="7" fill="#fff"></circle></svg><div class="t"><h1>Logi<span>Tour</span> · règles du jeu</h1><p>Annonce ta charge. Livre la bonne réponse.</p></div>
+    <div class="rg"><b>2 à 4 duos</b>par plateau · 45 min environ</div></div>
+
+  <div class="goal"><div class="k">BUT DU JEU</div><p>Être le premier duo à atteindre le quai d’expédition (case 30), puis réussir le contrôle final.</p></div>
+
+  <div class="row" style="grid-template-columns:1.05fr 1fr">
+    <div class="card"><div class="h2"><i>1</i>Avant de commencer</div>
+      <ul><li>Chaque duo pose son pion sur le <b>Départ</b>.</li><li>Un joueur scanne le <b>QR code du plateau</b> : l’appli s’ouvre.</li><li>Écrivez les prénoms de chaque duo : l’appli tire au sort qui commence.</li><li>On joue dans le sens des aiguilles d’une montre.</li></ul></div>
+    <div class="card"><div class="h2"><i>2</i>Qui fait quoi ?</div>
+      <div class="roles"><div class="ro a"><b>Le duo actif</b>annonce sa charge et répond. Le porte-parole change à chaque tour.</div><div class="ro l"><b>Le duo lecteur</b>est assis à sa gauche. Il tient le téléphone, lit la question et garde la réponse cachée.</div></div></div>
+  </div>
+
+  <div><div class="h2"><i>3</i>Un tour en 5 étapes</div>
+    <div class="steps">
+      <div class="st"><div class="n">1</div><b>Couleur</b><span>Le lecteur touche la couleur de la case du duo actif. L’appli l’<em>entoure</em> pour aider.</span></div>
+      <div class="st"><div class="n">2</div><b>Charge</b><span>Le duo actif se concerte <em>15 s</em> et annonce sa charge, <em>de 1 à 4</em>.</span></div>
+      <div class="st"><div class="n">3</div><b>Question</b><span>Le lecteur touche la charge : la question s’affiche. Il la lit à voix haute, <em>sans montrer l’écran</em>.</span></div>
+      <div class="st"><div class="n">4</div><b>Réponse</b><span>Le lecteur lance le minuteur : <em>30 s</em>, une seule réponse.</span></div>
+      <div class="st v"><div class="n">5</div><b>Verdict</b><span>« Voir la réponse », puis Juste ou Faux.</span>
+        <div class="res"><div class="ok"><b>Juste</b> : on avance de la charge</div><div class="ko"><b>Faux</b> : surcharge, on reste</div></div></div>
+    </div>
+    <p class="tip">Ensuite, c’est au duo suivant. L’appli indique à qui c’est le tour et fait avancer les pions : déplacez-les aussi sur le plateau.</p>
+  </div>
+
+  <div class="row" style="grid-template-columns:1fr 1fr 1fr">
+    <div class="card"><div class="h2"><i>4</i>Ta charge</div>
+      <div class="lv"><div><i style="background:#d6eadb">1</i><div><b>Je connais</b><br><span>définir, nommer</span></div></div><div><i style="background:#a7d6b4">2</i><div><b>Je comprends</b><br><span>expliquer, comparer</span></div></div><div><i style="background:#2fae5f">3</i><div><b>J’applique</b><br><span>calculer, une procédure</span></div></div><div><i style="background:#f5c400">4</i><div><b>J’analyse et je décide</b><br><span>un cas pratique</span></div></div></div>
+      <p class="tip">Charge ce que tu sais vraiment : plus tu charges, plus tu avances… si tu réponds juste.</p></div>
+    <div class="card"><div class="h2"><i>5</i>Les cases</div><div class="zones"><div class="zn"><div class="sw" style="background:#0b6e70"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v10M8 9l4 4 4-4M4 15v5h16v-5"></path></svg></div><div><b>Réception</b><span>entrées, contrôles, documents</span></div></div><div class="zn"><div class="sw" style="background:#3d5a80"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v18M20 3v18M4 10h16M4 17h16M7 6h4v4H7zM13 13h4v4h-4z"></path></svg></div><div><b>Stockage</b><span>emplacements, stocks, inventaire</span></div></div><div class="zn"><div class="sw" style="background:#b04a34"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h12v10H2zM14 9h4l4 4v3h-8z"></path><circle cx="6" cy="18" r="2"></circle><circle cx="18" cy="18" r="2"></circle></svg></div><div><b>Expédition</b><span>emballage, transport, envoi</span></div></div><div class="zn"><div class="sw" style="background:#067030"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"></path><path d="M9 12l2 2 4-4"></path></svg></div><div><b>Sécurité</b><span>santé, engins, environnement</span></div></div><div class="zn"><div class="sw" style="background:#6d4c9f"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v6M4 7h6M14 7h6M5 15l4 4M9 15l-4 4M14 17h6M17 14.5v.01M17 19.5v.01"></path></svg></div><div><b>Maths</b><span>calculs du métier</span></div></div><div class="zn"><div class="sw hz"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#313a45" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"></path><path d="M12 10v5M12 18h.01"></path></svg></div><div><b>Imprévu</b><span>une carte à lire</span></div></div></div></div>
+    <div class="card"><div class="h2"><i>6</i>Imprévus</div>
+      <ul><li>Case jaune hachurée : le lecteur touche <b>Imprévu</b> et lit la carte.</li><li><b>Bonus</b> : on avance. <b>Malus</b> : on recule. <b>Mini-défi</b> : réussi, on avance.</li><li>On ne recule jamais derrière le Départ.</li><li>Un imprévu n’en déclenche jamais un second.</li></ul></div>
+  </div>
+
+  <div class="row" style="grid-template-columns:1.25fr 1fr">
+    <div class="card"><div class="h2"><i>7</i>Fin de partie</div>
+      <ul><li>Case 30 atteinte ou dépassée : ton pion est <b>au quai d’expédition</b>.</li><li>Au tour suivant, <b>contrôle final</b> : l’enseignant choisit la couleur, la charge 3 est imposée.</li><li>Juste : <b>ton duo gagne</b>. Faux : tu retentes au prochain tour.</li><li>Temps écoulé ? Le duo le plus avancé gagne.</li></ul></div>
+    <div class="card"><div class="h2"><i>8</i>Fair-play</div>
+      <ul><li>Le duo actif ne regarde pas l’écran du lecteur.</li><li>Une seule réponse, pas de deuxième essai.</li><li>En cas de doute, <b>l’enseignant a le dernier mot</b>.</li></ul></div>
+  </div>
+
+  <div class="ft"><div class="q">?</div><span>Perdu ? Dans l’appli, touche <b>?</b> pour l’aide de l’étape en cours, ou le <b>livre</b> pour toutes les règles.</span></div>
+</div>

@@ -1,0 +1,55 @@
+=== LogiTour – jeu de révision ===
+Requires at least: 6.5
+Requires PHP: 8.1
+Stable tag: 1.5.0
+
+Application du jeu de plateau LogiTour pour les apprentis logisticiens CFC.
+
+== Description ==
+
+* Tirage d'une question Sensei selon la couleur de la case (Réception, Stockage, Expédition, Sécurité, Maths) et la charge annoncée (1 à 4).
+* Banque d'une année par partie : 1re, 2e ou 3e année, tronc commun et/ou orientation stockage, maths communes aux 3 années.
+* Aucune question répétée pendant 45 minutes dans une partie (réglable). L'historique est sur le serveur, partagé par les téléphones d'une même table.
+* Appli plein écran sur smartphone, sans thème ni menu du site : https://votre-site/logitour/
+* Classification de 6 233 questions intégrée (modules M101 à M809 et mathématiques), modifiable dans l'administration.
+* Cartes Imprévu, minuteur de 30 secondes, bilan des questions ratées par partie avec export CSV.
+* Jeu en duo : 2 à 4 duos par plateau, un code et un QR code par plateau. L'appli suit la case, les questions et les réponses justes de chaque duo, et indique à qui c'est le tour.
+* Plusieurs téléphones par plateau : chacun voit la question en cours, la réponse ne s'affiche que sur demande.
+* Options par partie : durée (45 min par défaut), propositions de réponse (QCM) ou questions ouvertes, partie courte.
+* Règles complètes dans l'appli, et bulle d'aide « ? » adaptée à chaque écran.
+* Guide de l'enseignant dans l'administration : LogiTour › Guide de l'enseignant.
+
+Les questions restent dans Sensei LMS : le plugin les lit sans jamais les modifier.
+
+== Installation ==
+
+1. Extensions › Ajouter › Téléverser l'extension : choisir logitour.zip, puis Activer.
+2. Réglages › Permaliens : cliquer sur Enregistrer une fois, pour activer l'adresse /logitour/.
+3. LogiTour › Modules : vérifier l'année et l'orientation de chaque module.
+4. LogiTour › Réglages : télécharger le QR code du plateau.
+5. LogiTour › Parties : créer une partie et distribuer les codes des plateaux.
+
+Le détail est dans LogiTour › Guide de l'enseignant.
+
+== Changelog ==
+
+= 1.5.0 =
+* Espace enseignant sur une page du site : code court [logitour_enseignant], réservé aux enseignants de logistique et aux administrateurs ; parties privées. Fiche des règles A4. Guide de l'enseignant réécrit.
+
+= 1.4.1 =
+* Minuteur animé (arc et curseur qui défilent, alerte des 5 dernières secondes) ; plus de faux bouton quand une question n'a pas de réponse enregistrée.
+
+= 1.4.0 =
+* Réinitialiser une partie : mêmes codes et plateaux imprimés, résultats de la classe précédente archivés ; « Relancer » devient « Dupliquer ».
+
+= 1.3.0 =
+* Page « Mes parties de jeu » : résultats, réimpression des plateaux, relance pour une autre classe ; une couleur vide pioche dans les modules choisis.
+
+= 1.2.0 =
+* Plateaux A3 imprimés depuis la partie, un par table avec son QR code, titre et modules ; choix des modules ; QR code qui rejoint directement le plateau.
+
+= 1.1.0 =
+* Duos, tour de jeu et cases suivis par l'appli ; plusieurs téléphones par plateau ; option QCM ; durée de partie ; tirage dès le choix de la charge.
+
+= 1.0.0 =
+* Première version.
