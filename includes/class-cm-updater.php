@@ -4,8 +4,8 @@
  *
  * WordPress lit l'en-tête « Update URI » de l'extension et demande au filtre
  * update_plugins_github.com si une version plus récente existe. La dernière
- * « release » GitHub fournit le numéro de version (étiquette v1.2.3) et le
- * fichier logitour.zip à installer.
+ * « release » GitHub (avec logitour.zip) ou, à défaut, la dernière étiquette
+ * vX.Y.Z fournit le numéro de version et l'archive à installer.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -22,18 +22,12 @@ class CM_Updater {
 		add_filter( 'plugins_api', array( __CLASS__, 'details' ), 20, 3 );
 		add_action( 'upgrader_process_complete', array( __CLASS__, 'flush' ), 10, 0 );
 		add_filter( 'plugin_row_meta', array( __CLASS__, 'row_meta' ), 10, 2 );
+		add_filter( 'upgrader_source_selection', array( __CLASS__, 'fix_folder' ), 10, 4 );
 	}
 
-	/**
-	 * Dernière version publiée sur GitHub, gardée 6 heures.
-	 */
-	public static function release( $force = false ) {
-		$r = $force ? false : get_site_transient( self::CACHE );
-		if ( false !== $r ) {
-			return $r ? $r : null;
-		}
+	private static function get( $path ) {
 		$res = wp_remote_get(
-			'https://api.github.com/repos/' . self::REPO . '/releases/latest',
+			'https://api.github.com/repos/' . self::REPO . $path,
 			array(
 				'timeout' => 10,
 				'headers' => array(
@@ -42,28 +36,75 @@ class CM_Updater {
 				),
 			)
 		);
+		if ( is_wp_error( $res ) || 200 !== (int) wp_remote_retrieve_response_code( $res ) ) {
+			return null;
+		}
+		return json_decode( wp_remote_retrieve_body( $res ), true );
+	}
+
+	/**
+	 * Dernière version publiée sur GitHub, gardée 6 heures.
+	 * 1. Une « release » avec le fichier logitour.zip ;
+	 * 2. sinon l'étiquette vX.Y.Z la plus récente, installée depuis l'archive GitHub.
+	 */
+	public static function release( $force = false ) {
+		$r = $force ? false : get_site_transient( self::CACHE );
+		if ( false !== $r ) {
+			return $r ? $r : null;
+		}
 		$r = array();
-		if ( ! is_wp_error( $res ) && 200 === (int) wp_remote_retrieve_response_code( $res ) ) {
-			$d   = json_decode( wp_remote_retrieve_body( $res ), true );
-			$zip = '';
+		$d = self::get( '/releases/latest' );
+		if ( is_array( $d ) && ! empty( $d['tag_name'] ) ) {
 			foreach ( (array) ( $d['assets'] ?? array() ) as $a ) {
 				if ( 'logitour.zip' === ( $a['name'] ?? '' ) ) {
-					$zip = $a['browser_download_url'];
+					$r = array(
+						'version' => ltrim( (string) $d['tag_name'], 'vV' ),
+						'package' => (string) $a['browser_download_url'],
+						'url'     => (string) ( $d['html_url'] ?? 'https://github.com/' . self::REPO ),
+						'notes'   => (string) ( $d['body'] ?? '' ),
+						'date'    => (string) ( $d['published_at'] ?? '' ),
+					);
 				}
 			}
-			if ( $zip && ! empty( $d['tag_name'] ) ) {
+		}
+		$tags = self::get( '/tags?per_page=100' );
+		if ( is_array( $tags ) ) {
+			$best = '';
+			foreach ( $tags as $t ) {
+				$v = ltrim( (string) ( $t['name'] ?? '' ), 'vV' );
+				if ( preg_match( '/^\d+\.\d+(\.\d+)?$/', $v ) && ( '' === $best || version_compare( $v, ltrim( $best, 'vV' ), '>' ) ) ) {
+					$best = (string) $t['name'];
+				}
+			}
+			if ( $best && ( ! $r || version_compare( ltrim( $best, 'vV' ), $r['version'], '>' ) ) ) {
 				$r = array(
-					'version' => ltrim( (string) $d['tag_name'], 'vV' ),
-					'package' => $zip,
-					'url'     => (string) ( $d['html_url'] ?? 'https://github.com/' . self::REPO ),
-					'notes'   => (string) ( $d['body'] ?? '' ),
-					'date'    => (string) ( $d['published_at'] ?? '' ),
+					'version' => ltrim( $best, 'vV' ),
+					'package' => 'https://github.com/' . self::REPO . '/archive/refs/tags/' . rawurlencode( $best ) . '.zip',
+					'url'     => 'https://github.com/' . self::REPO . '/tree/' . rawurlencode( $best ),
+					'notes'   => '',
+					'date'    => '',
 				);
 			}
 		}
 		// En cas d'échec, on réessaie dans 1 heure seulement.
 		set_site_transient( self::CACHE, $r ? $r : '', $r ? 6 * HOUR_IN_SECONDS : HOUR_IN_SECONDS );
 		return $r ? $r : null;
+	}
+
+	/** L'archive GitHub se décompresse dans « LogiTour-1.5.0 » : on la renomme « logitour ». */
+	public static function fix_folder( $source, $remote_source, $upgrader, $hook_extra = array() ) {
+		global $wp_filesystem;
+		if ( ( $hook_extra['plugin'] ?? '' ) !== plugin_basename( CM_FILE ) || ! $wp_filesystem ) {
+			return $source;
+		}
+		$want = trailingslashit( $remote_source ) . 'logitour/';
+		if ( untrailingslashit( $source ) === untrailingslashit( $want ) ) {
+			return $source;
+		}
+		if ( ! $wp_filesystem->exists( trailingslashit( $source ) . 'logitour.php' ) ) {
+			return new WP_Error( 'logitour_zip', 'Archive LogiTour invalide : logitour.php introuvable.' );
+		}
+		return $wp_filesystem->move( $source, $want, true ) ? $want : new WP_Error( 'logitour_move', 'Impossible de renommer le dossier de mise à jour.' );
 	}
 
 	public static function check( $update, $plugin_data, $plugin_file, $locales ) {

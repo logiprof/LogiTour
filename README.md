@@ -4,18 +4,19 @@ Jeu de révision en duo pour les logisticien·ne·s CFC (LogiProf). Un plateau A
 
 ## Installation
 
-1. Téléchargez `logitour.zip` depuis la [dernière version](https://github.com/logiprof/LogiTour/releases/latest).
+1. Téléchargez `logitour.zip` (le dossier `logitour/` zippé), ou l’archive de la dernière étiquette.
 2. WordPress › Extensions › Ajouter › Téléverser une extension, puis activez **LogiTour – jeu de révision**.
 
 ## Mises à jour automatiques
 
-L’extension lit les versions publiées sur ce dépôt. Dès qu’une nouvelle version est publiée ici, WordPress la propose dans **Extensions** et dans **Tableau de bord › Mises à jour**, comme pour une extension du répertoire officiel. Le lien « Rechercher une mise à jour », sous l’extension, force la vérification.
+L’extension lit ce dépôt. Dès qu’une nouvelle étiquette `vX.Y.Z` (ou une version GitHub) est publiée ici, WordPress la propose dans **Extensions** et dans **Tableau de bord › Mises à jour**, comme pour une extension du répertoire officiel. Le lien « Rechercher une mise à jour », sous l’extension, force la vérification.
 
 ## Publier une nouvelle version
 
 1. Augmentez le numéro dans l’en-tête de `logitour.php` (`Version:` et `CM_VERSION`) et dans `readme.txt` (`Stable tag`), puis ajoutez une ligne au journal des modifications.
 2. Poussez sur `main`.
-3. Créez une version GitHub avec l’étiquette `vX.Y.Z`. Le workflow joint automatiquement `logitour.zip` à la version.
+3. Poussez l’étiquette : `git tag v1.5.1 && git push origin v1.5.1`. C’est suffisant : les sites proposent la mise à jour dans les 6 heures.
+4. Facultatif : créez une version GitHub sur cette étiquette pour y écrire les notes ; le workflow y joint `logitour.zip`.
 
 ## Espace enseignant
 
