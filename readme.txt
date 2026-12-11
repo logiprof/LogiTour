@@ -1,7 +1,7 @@
 === LogiTour – jeu de révision ===
 Requires at least: 6.5
 Requires PHP: 8.1
-Stable tag: 1.6.2
+Stable tag: 1.6.3
 
 Application du jeu de plateau LogiTour pour les apprentis logisticiens CFC.
 
@@ -32,6 +32,9 @@ Les questions restent dans Sensei LMS : le plugin les lit sans jamais les modifi
 Le détail est dans LogiTour › Guide de l'enseignant.
 
 == Changelog ==
+
+= 1.6.3 =
+* Plateau A3 : signature « Un jeu conçu par Carlos Fontes · LogiProf » en bas à droite.
 
 = 1.6.2 =
 * Plateau A3 : cases plus grandes (102 x 120 au lieu de 92 x 88), rayonnages réduits à une bande étroite.
