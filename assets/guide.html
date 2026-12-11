@@ -17,7 +17,7 @@
 <table class="lt-table">
  <thead><tr><th>Menu</th><th>À quoi il sert</th></tr></thead>
  <tbody>
-  <tr><td><b>Mes parties de jeu</b></td><td>Toutes vos parties : résultats, plateaux à imprimer, réinitialiser, dupliquer.</td></tr>
+  <tr><td><b>Mes parties de jeu</b></td><td>Toutes vos parties : résultats, plateaux à imprimer, réinitialiser, dupliquer, supprimer. Le bouton <b>Corbeille</b> affiche les parties supprimées.</td></tr>
   <tr><td><b>Nouvelle partie</b></td><td>Créer une partie pour une classe.</td></tr>
   <tr><td><b>Guide de l’enseignant</b></td><td>Ce guide.</td></tr>
   <tr><td><b>Fiche des règles</b></td><td>Les règles en une page A4, à afficher ou à distribuer.</td></tr>
@@ -48,7 +48,8 @@
  <li>Ouvrez <b>Nouvelle partie</b> et donnez un nom, par exemple « LOG2B – révision M408 ».</li>
  <li><b>Banque de questions</b> : 1re, 2e ou 3e année. Une partie n’utilise qu’une année.</li>
  <li><b>Modules inclus</b> : tronc commun, orientation stockage, et les maths, communes aux 3 années.</li>
- <li><b>Modules travaillés</b> : « Tous les modules », ou « Choisir les modules » pour ne réviser que certains modules. Chaque module appartient à une couleur : si une couleur n’a aucune question dans vos modules, l’appli pioche dans les autres modules choisis, à la même charge.</li>
+ <li><b>Modules travaillés</b> : « Tous les modules » pour réviser toute l’année : chaque module garde sa couleur habituelle (réception, stockage, expédition, sécurité, maths). Ou « Choisir les modules » pour ne réviser que certains modules.</li>
+ <li><b>Couleurs des cases</b> (modules choisis seulement) : LogiTour répartit vos modules sur les 4 couleurs métier pour qu’aucune ne reste vide. Chaque module garde sa couleur quand c’est possible ; une couleur vide reçoit le module le plus proche de son thème, en équilibrant le nombre de questions. Exemple avec M101 à M109 : Réception M105, Stockage M101–M103, Expédition M104 et M108, Sécurité M106, M107 et M109. Changez la couleur d’un module dans la liste si vous le souhaitez, ou cliquez sur « Répartir automatiquement ». Les maths gardent leur couleur.</li>
  <li><b>Titre imprimé sur les plateaux</b> : proposé d’après vos choix, modifiable.</li>
  <li><b>Plateaux</b> : un par table (voir le tableau ci-dessus).</li>
  <li><b>Durée</b> : 45 minutes par défaut. Aucune question ne revient pendant la partie.</li>
@@ -59,7 +60,7 @@
 
 <h2 id="g-imprimer"><i>4</i>Imprimer</h2>
 <ul>
- <li><b>Les plateaux</b> : dans la page de la partie, « Imprimer les plateaux (A3) ». Un plateau par table, identiques sauf le numéro et le QR code. Le titre et les modules sont écrits en haut.</li>
+ <li><b>Les plateaux</b> : dans la page de la partie, « Imprimer les plateaux (A3) ». Un plateau par table, identiques sauf le numéro et le QR code. Le titre et les modules sont écrits en haut ; dans une partie à modules choisis, la légende indique sous chaque couleur les modules qu’elle couvre.</li>
  <li><b>La fiche des règles</b> : une page A4 que les élèves lisent seuls. Menu « Fiche des règles ».</li>
  <li><b>Réglages d’impression</b> : couleur, marges « aucune », graphiques d’arrière-plan activés ; A3 paysage pour les plateaux, A4 portrait pour la fiche.</li>
 </ul>
@@ -82,6 +83,7 @@
  <li><b>Le tirage est immédiat</b> : dès que le lecteur touche la charge, la question s’affiche.</li>
  <li><b>Le minuteur</b> (30 s) démarre quand le lecteur le touche : la carte devient foncée, un curseur avance et les 5 dernières secondes passent au rouge.</li>
  <li><b>L’appli suit les pions</b> : après « Juste », elle avance le duo de sa charge ; après une carte Imprévu, elle applique l’effet ; puis elle passe au duo suivant. Les élèves déplacent le pion sur le plateau en suivant l’appli.</li>
+ <li><b>Modules sous les couleurs</b> : dans une partie à modules choisis, l’appli écrit sous chaque bouton de couleur les modules qu’il couvre. Vous pouvez encore changer la répartition dans la page de la partie (carte « Couleurs des cases ») ; réimprimez alors les plateaux pour mettre la légende à jour.</li>
  <li><b>Plusieurs téléphones par plateau</b> : ils voient le tour en cours et peuvent ouvrir la question. La réponse ne s’affiche que sur le téléphone où l’on touche « Voir la réponse ».</li>
  <li><b>Contrôle final</b> : à la case 30, le duo est au quai. Au tour suivant, vous choisissez la couleur ; la charge 3 est imposée. Juste : le duo gagne.</li>
  <li><b>Le chrono</b> est commun à tous les plateaux : il démarre au premier tirage, ou avec « Démarrer le chrono maintenant ». À la fin, le duo le plus avancé de chaque plateau gagne.</li>
@@ -115,7 +117,8 @@
  <tbody>
   <tr><td>Une seule période (45 min)</td><td>Durée 30 min et « Partie courte ».</td></tr>
   <tr><td>Deux périodes</td><td>Durée 45 min, avec installation et bilan.</td></tr>
-  <tr><td>Révision d’un module précis</td><td>« Choisir les modules » et un titre clair sur les plateaux.</td></tr>
+  <tr><td>Révision de toute l’année</td><td>« Tous les modules » : chaque module garde sa couleur habituelle.</td></tr>
+  <tr><td>Révision de quelques modules</td><td>« Choisir les modules », vérifiez la carte « Couleurs des cases », et donnez un titre clair aux plateaux.</td></tr>
   <tr><td>Classe en difficulté</td><td>Cochez « Propositions de réponse (QCM) ».</td></tr>
   <tr><td>Revoir les bases</td><td>Banque de 1re année pour une classe de 2e ou 3e année.</td></tr>
  </tbody>
@@ -127,7 +130,8 @@
  <dt>Le téléphone s’est verrouillé ou la page s’est fermée</dt><dd>Rescannez le QR code du plateau : la partie reprend où elle en était.</dd>
  <dt>Changer de téléphone en cours de partie</dt><dd>Scannez le même QR code avec l’autre téléphone : tout l’historique du plateau est gardé sur le site.</dd>
  <dt>L’appli indique le mauvais duo</dt><dd>Touchez « Changer » sur la carte « Au tour de ». Les noms se modifient avec « Modifier les duos », en bas de l’écran des couleurs.</dd>
- <dt>« Pas de question ici »</dt><dd>Cette couleur n’a aucune question de cette charge dans la banque choisie : le duo choisit une autre charge proposée.</dd>
+ <dt>« Pas de question ici »</dt><dd>Aucune question de cette charge dans la banque de la partie : le duo choisit une autre charge proposée. Fréquent en charge 4 quand on ne révise que quelques modules : la plupart des modules ont peu de questions de charge 3 et 4.</dd>
+ <dt>Une question « d’une autre couleur » s’affiche</dt><dd>Partie à modules choisis : cette couleur ne couvre aucun module, ou aucun n’a de question à cette charge. L’appli pioche alors dans les autres couleurs, à la même charge, et l’indique. Pour l’éviter, attribuez au moins un module à chaque couleur (carte « Couleurs des cases »).</dd>
  <dt>Une question revient</dt><dd>Seulement quand une case a très peu de questions : elle est alors marquée « Déjà vue ».</dd>
  <dt>Une question est fausse, mal classée ou sans réponse</dt><dd>Notez son numéro et signalez-la à l’administrateur du site, qui la corrige dans la banque de questions ou dans Sensei.</dd>
 </dl>

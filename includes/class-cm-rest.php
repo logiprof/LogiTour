@@ -85,17 +85,19 @@ class CM_REST {
 		}
 		$p = CM_DB::partie_by( 'code', $code );
 		if ( ! $p ) {
-			return new WP_Error( 'cm_code', 'Code inconnu. Vérifie-le auprès du formateur.', array( 'status' => 404 ) );
+			return new WP_Error( 'cm_code', 'Code inconnu. Vérifie-le auprès de ton enseignant.', array( 'status' => 404 ) );
 		}
 		if ( ! empty( $p['expired'] ) ) {
 			return new WP_Error( 'cm_expire', 'Cette partie est terminée.', array( 'status' => 410 ) );
 		}
 		$zones = array();
+		$cmods = cm_color_modules( $p );
 		foreach ( cm_zones() as $k => $z ) {
 			if ( 'maths' === $k && ! $p['maths'] ) {
 				continue;
 			}
-			$zones[] = array( 'key' => $k, 'label' => $z['label'], 'color' => $z['color'] );
+			// Partie à modules choisis : les modules couverts par chaque couleur, affichés sous le bouton.
+			$zones[] = array( 'key' => $k, 'label' => $z['label'], 'color' => $z['color'], 'modules' => isset( $cmods[ $k ] ) ? wp_list_pluck( $cmods[ $k ], 'code' ) : null );
 		}
 		$levels = array();
 		foreach ( cm_levels() as $n => $l ) {

@@ -133,3 +133,14 @@
 .cm-bin-card h2 { display: flex; align-items: center; gap: 8px; }
 .cm-bin-card .cm-row-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
 .lt-guide h3 { font-size: 15px; margin: 20px 0 6px; color: #313a45; }
+
+/* Couleurs des cases (parties à modules choisis) */
+.cm-colors-box { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line, #d9ddd6); }
+.cm-colors-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+.cm-colors td { vertical-align: middle; }
+.cm-colors td:nth-child(2) { width: 80px; color: #5b6672; }
+.cm-colors select { min-width: 150px; }
+.cm-color-sum { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 10px 0 4px; font-size: 13px; }
+.cm-color-sum span { display: inline-flex; align-items: center; gap: 6px; }
+.cm-color-sum i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.cm-color-sum .empty { color: #b04a34; font-weight: 600; }

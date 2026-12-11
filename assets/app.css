@@ -245,3 +245,6 @@ label.cm-label { font-size: 15px; font-weight: 600; }
 .cm-nogood { border-radius: 14px; background: #fff; border: 2px dashed var(--line); padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
 .cm-nogood b { font-size: 16px; }
 .cm-nogood span { font-size: 14px; color: var(--grey); }
+
+/* Partie à modules choisis : modules couverts par la couleur */
+.cm-zmods { font-style: normal; font-size: 11px; font-weight: 600; line-height: 1.2; opacity: .92; max-width: 92%; text-align: center; }

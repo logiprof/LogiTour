@@ -42,8 +42,17 @@ class CM_Draw {
 			$wpdb->update( $tt, array( 'verdict' => 'annule' ), array( 'id' => $pending['id'] ) );
 		}
 
+		// Partie à modules choisis : la couleur d'une question est celle de son module dans la répartition de la partie.
+		$map = cm_colors_of( $partie );
+		if ( $map ) {
+			$here = array_keys( $map, $zone, true );
+			$all  = array_keys( $map );
+			$cond = $wpdb->prepare( "(q.module IN ('" . implode( "','", array_map( 'esc_sql', $here ? $here : array( '' ) ) ) . "') OR (q.module NOT IN ('" . implode( "','", array_map( 'esc_sql', $all ) ) . "') AND q.zone = %s))", $zone ); // phpcs:ignore
+		} else {
+			$cond = $wpdb->prepare( 'q.zone = %s', $zone );
+		}
 		$where = array(
-			$wpdb->prepare( 'q.zone = %s', $zone ),
+			$cond,
 			$wpdb->prepare( 'q.niveau = %d', $niveau ),
 			"q.statut <> 'exclu'",
 			CM_DB::bank_where( $partie['annee'], explode( ',', $partie['orientations'] ), (int) $partie['maths'], 'm', cm_modules_of( $partie ) ),
@@ -125,7 +134,7 @@ class CM_Draw {
 			'source'    => $q ? trim( ( $q['module_titre'] ?? '' ) . ( $q['categorie'] ? ' · ' . $q['categorie'] : '' ) ) : '',
 			'question'  => $out,
 			'final'     => ! empty( $tirage['final'] ),
-			'zone_question' => $q && $q['zone'] !== $tirage['zone'] ? $q['zone'] : '',
+			'zone_question' => $q && ( $partie ? cm_zone_of( $partie, $q['module'], $q['zone'] ) : $q['zone'] ) !== $tirage['zone'] ? ( $partie ? cm_zone_of( $partie, $q['module'], $q['zone'] ) : $q['zone'] ) : '',
 			'duo'       => (int) ( $tirage['duo_id'] ?? 0 ),
 		);
 	}

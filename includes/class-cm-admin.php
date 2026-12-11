@@ -1,6 +1,6 @@
 <?php
 /**
- * Espace formateur : parties, bilan, banque de questions, modules, imprévus, réglages.
+ * Espace enseignant : parties, bilan, banque de questions, modules, imprévus, réglages.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -23,6 +23,7 @@ class CM_Admin {
 		add_action( 'admin_post_cm_relancer', array( __CLASS__, 'relancer' ) );
 		add_action( 'admin_post_cm_reset', array( __CLASS__, 'reinitialiser' ) );
 		add_action( 'admin_post_cm_trash', array( __CLASS__, 'trash' ) );
+		add_action( 'admin_post_cm_couleurs', array( __CLASS__, 'save_colors' ) );
 		add_action( 'admin_post_cm_restore', array( __CLASS__, 'restore' ) );
 		add_action( 'admin_post_cm_purge', array( __CLASS__, 'purge' ) );
 		add_action( 'admin_post_cm_print', array( __CLASS__, 'print_boards' ) );
@@ -298,6 +299,82 @@ class CM_Admin {
 		return $h;
 	}
 
+	/* ---------- Couleurs des cases (parties à modules choisis) ---------- */
+
+	/** Couleur, couleur de remplacement et nombre de questions jouables des modules donnés. */
+	private static function mods_info( $codes ) {
+		global $wpdb;
+		$s     = cm_settings();
+		$extra = ( $s['include_context'] ? '' : ' AND q.contexte = 0' ) . ( $s['include_review'] ? '' : " AND q.statut <> 'a_revoir'" );
+		$in    = "'" . implode( "','", array_map( 'esc_sql', $codes ) ) . "'";
+		return (array) $wpdb->get_results( 'SELECT m.code, m.titre, m.zone, m.zone2, COUNT(q.question_id) AS n FROM ' . CM_DB::t( 'modules' ) . ' m LEFT JOIN ' . CM_DB::t( 'questions' ) . " q ON q.module = m.code AND q.statut <> 'exclu'$extra WHERE m.code IN ($in) GROUP BY m.code, m.titre, m.zone, m.zone2 ORDER BY m.code", ARRAY_A ); // phpcs:ignore
+	}
+
+	/** Répartition envoyée par le formulaire, complétée par la répartition automatique. */
+	private static function colors_from_post( $mods, $force_auto = false ) {
+		$info = self::mods_info( $mods );
+		$auto = cm_auto_colors( $info );
+		$post = (array) ( $_POST['couleurs'] ?? array() ); // phpcs:ignore
+		$out  = array();
+		foreach ( $auto as $code => $zone ) {
+			$want         = sanitize_key( $post[ $code ] ?? '' );
+			$out[ $code ] = ! $force_auto && in_array( $want, cm_pro_zones(), true ) ? $want : $zone;
+		}
+		return $out;
+	}
+
+	/** Tableau module → couleur (formulaire de la page d'une partie). */
+	private static function colors_table( $p ) {
+		$map  = cm_colors_of( $p );
+		if ( ! $map ) {
+			// Partie créée avant la 1.6 : on propose la répartition automatique, à enregistrer.
+			$map = cm_auto_colors( self::mods_info( self::pro_mods( $p ) ) );
+		}
+		$info = self::mods_info( array_keys( $map ) );
+		$zones = cm_zones();
+		$tot  = array_fill_keys( cm_pro_zones(), 0 );
+		$h    = '<table class="widefat cm-table cm-colors"><thead><tr><th>Module</th><th>Questions</th><th>Couleur dans cette partie</th></tr></thead><tbody>';
+		foreach ( $info as $m ) {
+			$cur = $map[ $m['code'] ] ?? $m['zone'];
+			$tot[ $cur ] = ( $tot[ $cur ] ?? 0 ) + (int) $m['n'];
+			$h .= '<tr><td><strong>' . esc_html( $m['code'] ) . '</strong> ' . esc_html( $m['titre'] ) . ( $cur !== $m['zone'] ? '<br><span class="cm-muted" style="font-size:12px">couleur d’origine : ' . esc_html( $zones[ $m['zone'] ]['label'] ?? $m['zone'] ) . '</span>' : '' ) . '</td><td>' . (int) $m['n'] . '</td><td><select name="couleurs[' . esc_attr( $m['code'] ) . ']" aria-label="Couleur de ' . esc_attr( $m['code'] ) . '">';
+			foreach ( cm_pro_zones() as $z ) {
+				$h .= '<option value="' . esc_attr( $z ) . '"' . selected( $cur, $z, false ) . '>' . esc_html( $zones[ $z ]['label'] ) . '</option>';
+			}
+			$h .= '</select></td></tr>';
+		}
+		$h .= '</tbody></table><div class="cm-color-sum">';
+		foreach ( cm_pro_zones() as $z ) {
+			$h .= '<span class="' . ( $tot[ $z ] ? '' : 'empty' ) . '"><i style="background:' . esc_attr( $zones[ $z ]['color'] ) . '"></i>' . esc_html( $zones[ $z ]['label'] ) . ' : ' . ( $tot[ $z ] ? (int) $tot[ $z ] . ' questions' : 'vide, pioche dans les autres couleurs' ) . '</span>';
+		}
+		return $h . '</div>';
+	}
+
+	/** Modules choisis d'une partie, sans les maths (qui gardent leur couleur). */
+	private static function pro_mods( $p ) {
+		global $wpdb;
+		$mods = cm_modules_of( $p );
+		if ( ! $mods ) {
+			return array();
+		}
+		$math = $wpdb->get_col( 'SELECT code FROM ' . CM_DB::t( 'modules' ) . " WHERE zone = 'maths'" ); // phpcs:ignore
+		return array_values( array_diff( $mods, $math ) );
+	}
+
+	public static function save_colors() {
+		global $wpdb;
+		self::check( 'cm_couleurs' );
+		$g    = sanitize_key( wp_unslash( $_POST['groupe'] ?? '' ) );
+		$rows = self::own_group( $g );
+		$mods = self::pro_mods( $rows[0] );
+		if ( ! $mods ) {
+			self::go_to( 'partie', array( 'groupe' => $g ) );
+		}
+		$map = self::colors_from_post( $mods, ! empty( $_POST['auto'] ) ); // phpcs:ignore
+		$wpdb->update( CM_DB::t( 'parties' ), array( 'couleurs' => wp_json_encode( $map ) ), array( 'groupe' => $g ) );
+		self::go_to( 'partie', array( 'groupe' => $g, 'cm_msg' => rawurlencode( 'Couleurs enregistrées. Si les plateaux sont déjà imprimés, réimprimez-les : la légende indique les modules de chaque couleur.' ) ) );
+	}
+
 	/* ---------- Corbeille ---------- */
 
 	private static function icon_bin() {
@@ -489,6 +566,7 @@ class CM_Admin {
 					'depart'       => (int) $cfg['depart'],
 					'titre'        => mb_substr( (string) $cfg['titre'], 0, 190 ),
 					'modules'      => (string) $cfg['modules'],
+					'couleurs'     => (string) ( $cfg['couleurs'] ?? '' ),
 					'auteur'       => get_current_user_id(),
 					'created'      => gmdate( 'Y-m-d H:i:s', $now ),
 					'expires'      => gmdate( 'Y-m-d H:i:s', $now + max( 3600 * (int) cm_settings()['expire_h'], 60 * $duree + 3600 ) ),
@@ -517,7 +595,7 @@ class CM_Admin {
 		echo '<label class="cm-check"><input type="checkbox" name="orientations[]" value="stockage"> Orientation stockage</label>';
 		echo '<label class="cm-check"><input type="checkbox" name="maths" value="1" checked> Maths <span class="cm-muted">· commun aux 3 années</span></label></fieldset>';
 		echo '<fieldset><legend>Modules travaillés</legend><div class="cm-seg"><label><input type="radio" name="mods_mode" value="tous" checked><span>Tous les modules</span></label><label><input type="radio" name="mods_mode" value="choix"><span>Choisir les modules</span></label></div>';
-		echo '<div id="cm-mods" class="cm-mods" hidden><div class="cm-mods-tools"><button type="button" class="button-link" data-mods="all">Tout cocher</button> · <button type="button" class="button-link" data-mods="none">Tout décocher</button></div><div id="cm-mods-list"></div></div></fieldset>';
+		echo '<div id="cm-mods" class="cm-mods" hidden><div class="cm-mods-tools"><button type="button" class="button-link" data-mods="all">Tout cocher</button> · <button type="button" class="button-link" data-mods="none">Tout décocher</button></div><div id="cm-mods-list"></div><div id="cm-colors" class="cm-colors-box" hidden></div></div></fieldset>';
 		echo '<p><label for="cm-titre">Titre imprimé sur les plateaux</label><input id="cm-titre" name="titre" type="text" class="regular-text" maxlength="120"><span class="cm-muted" style="display:block;font-size:12px">Proposé d’après vos choix, modifiable.</span></p>';
 		echo '<label class="cm-check"><input type="checkbox" name="courte" value="1"> Partie courte : les pions partent de la case 6</label>';
 		echo '<fieldset><legend>Réponses</legend><label class="cm-check"><input type="checkbox" name="qcm" value="1"> Afficher les propositions de réponse (QCM)</label><span class="cm-muted" style="display:block;font-size:12px">Décoché : les questions à choix multiple deviennent des questions ouvertes, le duo répond sans voir de propositions.</span></fieldset>';
@@ -546,7 +624,7 @@ class CM_Admin {
 			$where[] = "q.statut <> 'a_revoir'";
 		}
 		$rows = $wpdb->get_results( 'SELECT m.code AS module, m.annee, m.orientation, q.zone, q.niveau, COUNT(*) AS n FROM ' . CM_DB::t( 'questions' ) . ' q JOIN ' . CM_DB::t( 'modules' ) . ' m ON m.code = q.module WHERE ' . implode( ' AND ', $where ) . ' GROUP BY m.code, m.annee, m.orientation, q.zone, q.niveau', ARRAY_A ); // phpcs:ignore
-		$mods = $wpdb->get_results( 'SELECT code, titre, annee, orientation FROM ' . CM_DB::t( 'modules' ) . ' ORDER BY code', ARRAY_A ); // phpcs:ignore
+		$mods = $wpdb->get_results( 'SELECT code, titre, annee, orientation, zone, zone2 FROM ' . CM_DB::t( 'modules' ) . ' ORDER BY code', ARRAY_A ); // phpcs:ignore
 		$zones = array();
 		foreach ( cm_zones() as $k => $z ) {
 			$zones[] = array( 'key' => $k, 'label' => $z['label'], 'color' => $z['color'] );
@@ -592,6 +670,7 @@ class CM_Admin {
 		}
 		$titre = sanitize_text_field( wp_unslash( $_POST['titre'] ?? '' ) );
 		$titre = $titre ? $titre : cm_default_title( $annee, $or, $maths );
+		$couleurs = $mods ? self::colors_from_post( $mods ) : array();
 		$groupe = self::insert_game(
 			array(
 				'annee'        => $annee,
@@ -602,12 +681,27 @@ class CM_Admin {
 				'depart'       => $depart,
 				'titre'        => $titre,
 				'modules'      => implode( ',', $mods ),
+				'couleurs'     => $couleurs ? wp_json_encode( $couleurs ) : '',
 			),
 			$nom ? $nom : 'Partie du ' . wp_date( 'd.m.Y' ),
 			$tables
 		);
 		self::go_to( 'partie', array( 'groupe' => $groupe ) );
 		exit;
+	}
+
+	/** Légende du plateau : les modules de la couleur dans une partie à modules choisis, sinon le mot habituel. */
+	private static function legend_of( $p, $zone, $word ) {
+		$cm = cm_color_modules( $p );
+		if ( ! $cm ) {
+			return $word;
+		}
+		$c = wp_list_pluck( $cm[ $zone ] ?? array(), 'code' );
+		if ( ! $c ) {
+			return 'autres modules';
+		}
+		$short = cm_codes_short( $c );
+		return mb_strlen( $short ) > 26 ? cm_codes_short( array_slice( $c, 0, 2 ) ) . ' +' . ( count( $c ) - 2 ) : $short;
 	}
 
 	/** Titre imprimé d'une partie. */
@@ -693,6 +787,11 @@ body { margin: 0; background: #5b6672; font-family: Poppins, system-ui, sans-ser
 					'{{PLATEAU}}'      => (string) (int) $t['table_no'],
 					'{{CODE}}'         => esc_html( $t['code'] ),
 					'{{URL}}'          => esc_attr( CM_Front::url( $t['code'] ) ),
+					'{{Z_RECEPTION}}'  => esc_html( self::legend_of( $t, 'reception', 'Contrôle' ) ),
+					'{{Z_STOCKAGE}}'   => esc_html( self::legend_of( $t, 'stockage', 'Rangement' ) ),
+					'{{Z_EXPEDITION}}' => esc_html( self::legend_of( $t, 'expedition', 'Préparation' ) ),
+					'{{Z_SECURITE}}'   => esc_html( self::legend_of( $t, 'securite', 'Prévention' ) ),
+					'{{Z_MATHS}}'      => esc_html( self::legend_of( $t, 'maths', 'Calcul' ) ),
 				)
 			) . '</div>'; // phpcs:ignore
 		}
@@ -783,6 +882,16 @@ window.addEventListener("afterprint", fit);
 		echo '<input type="hidden" name="action" value="cm_titre"><input type="hidden" name="groupe" value="' . esc_attr( $groupe ) . '"><label for="cm-titre-edit">Titre imprimé</label><input id="cm-titre-edit" type="text" name="titre" class="regular-text" maxlength="120" value="' . esc_attr( self::title_of( $p ) ) . '"><button class="button">Enregistrer le titre</button></form>';
 		echo '<p class="cm-muted" style="margin:8px 0 0">Sous le titre : ' . esc_html( self::subtitle_of( $p ) ) . '</p></div>';
 
+		if ( self::pro_mods( $p ) ) {
+			if ( ! cm_colors_of( $p ) ) {
+				echo '<div class="notice notice-warning inline"><p>Cette partie a été créée avant la répartition des couleurs : voici la répartition proposée. Cliquez sur « Enregistrer les couleurs » pour l’appliquer.</p></div>';
+			}
+			echo '<div class="cm-card cm-colors-card"><div class="cm-card-head"><div><h2>Couleurs des cases</h2><p class="cm-muted" style="margin:4px 0 0">Partie à modules choisis : chaque couleur couvre les modules ci-dessous. Une couleur vide pioche dans les autres couleurs, à la même charge.</p></div></div>';
+			echo '<form method="post" action="' . esc_url( self::post_url() ) . '">';
+			wp_nonce_field( 'cm_couleurs' );
+			echo '<input type="hidden" name="action" value="cm_couleurs"><input type="hidden" name="groupe" value="' . esc_attr( $groupe ) . '">' . self::colors_table( $p ); // phpcs:ignore
+			echo '<p class="cm-actions"><button class="button button-primary">Enregistrer les couleurs</button> <button class="button" name="auto" value="1">Répartir automatiquement</button></p></form></div>';
+		}
 		echo '<div class="cm-card"><div class="cm-card-head"><h2>Codes des plateaux</h2>';
 		if ( $active ) {
 			echo '<div class="cm-actions"><button type="button" class="button" onclick="window.print()">Imprimer les codes</button><form method="post" action="' . esc_url( self::post_url() ) . '">';

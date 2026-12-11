@@ -63,6 +63,7 @@ class CM_Shortcode {
 			'cm_relancer' => 'relancer',
 			'cm_reset'    => 'reinitialiser',
 			'cm_trash'    => 'trash',
+			'cm_couleurs' => 'save_colors',
 			'cm_restore'  => 'restore',
 			'cm_purge'    => 'purge',
 		);

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: LogiTour – jeu de révision
  * Description: Application du jeu de plateau LogiTour : tirage de questions Sensei par couleur et par charge (1 à 4), sans répétition pendant la partie, sur smartphone en plein écran. Banque de 6 233 questions déjà classée (modules M101 à M809 et mathématiques).
- * Version: 1.5.1
+ * Version: 1.6.0
  * Author: LogiProf – Fontes Carlos
  * Text Domain: logitour
  * Requires at least: 6.5
@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'CM_VERSION', '1.5.1' );
+define( 'CM_VERSION', '1.6.0' );
 define( 'CM_FILE', __FILE__ );
 define( 'CM_DIR', plugin_dir_path( __FILE__ ) );
 define( 'CM_URL', plugin_dir_url( __FILE__ ) );
@@ -150,6 +150,139 @@ function cm_board() {
  */
 function cm_modules_of( $p ) {
 	return array_values( array_filter( array_map( 'trim', explode( ',', (string) ( $p['modules'] ?? '' ) ) ) ) );
+}
+
+/** Les 4 couleurs métier (les maths gardent toujours leur couleur). */
+function cm_pro_zones() {
+	return array( 'reception', 'stockage', 'expedition', 'securite' );
+}
+
+/** Répartition des couleurs d'une partie à modules choisis : module => couleur. Vide = couleurs d'origine. */
+function cm_colors_of( $p ) {
+	$m = json_decode( (string) ( $p['couleurs'] ?? '' ), true );
+	return is_array( $m ) ? $m : array();
+}
+
+/** Couleur d'une question dans une partie : celle de son module dans la répartition, sinon la sienne. */
+function cm_zone_of( $p, $module, $zone ) {
+	$map = cm_colors_of( $p );
+	return $map[ $module ] ?? $zone;
+}
+
+/** Modules de chaque couleur dans une partie à modules choisis : couleur => liste de array( code, titre ). */
+function cm_color_modules( $p ) {
+	global $wpdb;
+	$map = cm_colors_of( $p );
+	if ( ! $map ) {
+		return array();
+	}
+	$titles = $wpdb->get_results( 'SELECT code, titre FROM ' . CM_DB::t( 'modules' ) . " WHERE code IN ('" . implode( "','", array_map( 'esc_sql', array_keys( $map ) ) ) . "')", OBJECT_K ); // phpcs:ignore
+	$out    = array_fill_keys( cm_pro_zones(), array() );
+	ksort( $map );
+	foreach ( $map as $code => $zone ) {
+		if ( isset( $out[ $zone ] ) ) {
+			$out[ $zone ][] = array( 'code' => $code, 'titre' => $titles[ $code ]->titre ?? '' );
+		}
+	}
+	// Les maths gardent leur couleur : les modules de maths choisis, s'il y en a.
+	if ( ! empty( $p['maths'] ) ) {
+		$mods          = cm_modules_of( $p );
+		$out['maths'] = $mods ? (array) $wpdb->get_results( 'SELECT code, titre FROM ' . CM_DB::t( 'modules' ) . " WHERE zone = 'maths' AND code IN ('" . implode( "','", array_map( 'esc_sql', $mods ) ) . "') ORDER BY code", ARRAY_A ) : array(); // phpcs:ignore
+	}
+	return $out;
+}
+
+/** Liste courte de codes de modules : M101–M103, M109. */
+function cm_codes_short( $codes ) {
+	sort( $codes );
+	$out = array();
+	$run = array();
+	$flush = function () use ( &$run, &$out ) {
+		if ( $run ) {
+			$out[] = count( $run ) > 2 ? $run[0] . '–' . end( $run ) : implode( ', ', $run );
+			$run   = array();
+		}
+	};
+	foreach ( $codes as $c ) {
+		$prev = $run ? end( $run ) : '';
+		if ( $prev && preg_match( '/^(\D*)(\d+)$/', $prev, $a ) && preg_match( '/^(\D*)(\d+)$/', $c, $b ) && $a[1] === $b[1] && (int) $b[2] === (int) $a[2] + 1 ) {
+			$run[] = $c;
+		} else {
+			$flush();
+			$run[] = $c;
+		}
+	}
+	$flush();
+	return implode( ', ', $out );
+}
+
+/**
+ * Répartition automatique des modules choisis sur les 4 couleurs métier.
+ * Chaque module garde sa couleur ; une couleur vide reçoit un module d'une couleur qui en a plusieurs,
+ * de préférence un module dont c'est la couleur de remplacement, puis du nombre de questions le plus proche
+ * de l'équilibre. Même calcul dans assets/admin.js.
+ *
+ * @param array $mods Liste de array( code, zone, zone2, n ).
+ * @return array module => couleur.
+ */
+function cm_auto_colors( $mods ) {
+	$z      = cm_pro_zones();
+	$assign = array();
+	$n      = array();
+	$alt    = array();
+	foreach ( $mods as $m ) {
+		if ( ! in_array( $m['zone'], $z, true ) ) {
+			continue;
+		}
+		$assign[ $m['code'] ] = $m['zone'];
+		$n[ $m['code'] ]      = (int) $m['n'];
+		$alt[ $m['code'] ]    = (string) ( $m['zone2'] ?? '' );
+	}
+	ksort( $assign );
+	$target = array_sum( $n ) / 4;
+	$enough = 0.6 * $target;
+	$count  = function ( $zone ) use ( &$assign ) {
+		return count( array_keys( $assign, $zone, true ) );
+	};
+	$total  = function ( $zone ) use ( &$assign, $n ) {
+		$t = 0;
+		foreach ( $assign as $c => $zz ) {
+			$t += $zone === $zz ? $n[ $c ] : 0;
+		}
+		return $t;
+	};
+	foreach ( $z as $e ) {
+		if ( $count( $e ) ) {
+			continue;
+		}
+		$first = true;
+		while ( true ) {
+			$donors = array();
+			foreach ( $assign as $c => $zz ) {
+				if ( $zz !== $e && $count( $zz ) >= 2 ) {
+					$donors[] = $c;
+				}
+			}
+			$pref = array_values( array_filter( $donors, function ( $c ) use ( $alt, $e ) { return $alt[ $c ] === $e; } ) );
+			$pool = $pref ? $pref : ( $first ? $donors : array() );
+			if ( ! $pool ) {
+				break;
+			}
+			$gap  = $target - $total( $e );
+			$best = null;
+			foreach ( $pool as $c ) {
+				if ( null === $best || abs( $n[ $c ] - $gap ) < abs( $n[ $best ] - $gap ) ) {
+					$best = $c;
+				}
+			}
+			$assign[ $best ] = $e;
+			$first           = false;
+			if ( $total( $e ) >= $enough ) {
+				break;
+			}
+		}
+	}
+	return $assign;
 }
 
 /**

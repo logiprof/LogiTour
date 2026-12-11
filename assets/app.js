@@ -31,6 +31,22 @@
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function save() { try { sessionStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
   function load() { try { return JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
+  // Partie à modules choisis : chaque couleur couvre les modules choisis par l'enseignant.
+  // M101, M102, M103, M109 → « M101–M103, M109 »
+  function codesShort(c) {
+    c = c.slice().sort(); var out = [], run = [];
+    function flush() { if (run.length) out.push(run.length > 2 ? run[0] + '–' + run[run.length - 1] : run.join(', ')); run = []; }
+    c.forEach(function (x) {
+      var p = run.length ? run[run.length - 1].match(/^(\D*)(\d+)$/) : null, q = x.match(/^(\D*)(\d+)$/);
+      if (p && q && p[1] === q[1] && +q[2] === +p[2] + 1) run.push(x); else { flush(); run.push(x); }
+    });
+    flush(); return out.join(', ');
+  }
+  function colorNote() {
+    var z = (S.zones || []).filter(function (x) { return x.modules; });
+    if (!z.length) return '';
+    return '<div class="cm-note"><b>Dans cette partie</b>, ton enseignant a choisi les modules révisés. Chaque couleur en couvre une partie : ' + z.map(function (x) { return '<b>' + esc(x.label) + '</b> ' + (x.modules.length ? esc(codesShort(x.modules)) : 'autres modules'); }).join(' · ') + '. Les modules sont aussi écrits sous les boutons de couleur et sur le plateau.</div>';
+  }
   function zone(k) { return (S.zones || []).filter(function (z) { return z.key === k; })[0] || { label: k, color: '#313a45' }; }
 
   function api(path, body) {
@@ -98,7 +114,7 @@
     var r = R();
     var T = {
       home: { step: 0, t: 'Bienvenue dans LogiTour', p: [
-        'Saisis le <b>code à 4 lettres</b> de ton plateau, donné par le formateur, ou scanne son QR code.',
+        'Saisis le <b>code à 4 lettres</b> de ton plateau, donné par l’enseignant, ou scanne son QR code.',
         'Plusieurs téléphones peuvent rejoindre le même plateau. Le <b>duo lecteur</b>, assis à gauche du duo qui joue, tient le téléphone qui tire les questions.'],
         tip: 'Sur les autres téléphones, la réponse ne s’affiche que si l’on touche « Voir la réponse ».' },
       duos: { step: 0, t: 'Qui joue sur ce plateau ?', p: [
@@ -108,7 +124,7 @@
       colors: { step: 1, t: 'Choisis la couleur de la case', p: [
         'L’appli indique <b>le duo dont c’est le tour</b> et entoure la couleur de sa case. Vérifie sur le plateau, puis touche la couleur.',
         'Case jaune hachurée ? Touche <b>Imprévu</b> et lis la carte.',
-        'Pion au quai d’expédition ? C’est le <b>contrôle final</b> : le formateur choisit la couleur, la charge 3 est imposée.'],
+        'Pion au quai d’expédition ? C’est le <b>contrôle final</b> : l’enseignant choisit la couleur, la charge 3 est imposée.'].concat((S.zones || []).some(function (z) { return z.modules; }) ? ['Sous chaque couleur : les modules qu’elle couvre dans cette partie, choisis par ton enseignant.'] : []),
         tip: 'Une question est en cours sur un autre téléphone ? « Voir la question » l’ouvre ici, sans sa réponse.' },
       charge: { step: 2, t: 'Le duo annonce sa charge', p: [
         'Le duo actif se concerte <b>' + esc(r.concertation) + ' secondes</b> au plus, puis annonce sa charge de 1 à 4.',
@@ -122,7 +138,7 @@
       answer: { step: 5, t: 'Donne le verdict', p: [
         'Compare la réponse du duo à la bonne réponse et lis l’explication à voix haute.',
         '<b>Juste</b> : l’appli avance le pion d’autant de cases que la charge. <b>Faux</b> : surcharge, le pion reste. Puis c’est au duo suivant.'],
-        tip: 'Déplace aussi le pion sur le plateau. Réponse douteuse ? Le formateur tranche.' },
+        tip: 'Déplace aussi le pion sur le plateau. Réponse douteuse ? L’enseignant tranche.' },
       imprevu: { step: 0, t: 'Lis la carte Imprévu', p: [
         'Lis la carte à voix haute, puis touche le bouton du bas : l’appli applique l’effet au duo.',
         'Un pion ne recule jamais derrière le Départ, et un imprévu n’en déclenche jamais un second.'],
@@ -130,7 +146,7 @@
       empty: { step: 2, t: 'Pas de question à cette charge', p: [
         'Cette couleur n’a aucune question de cette charge dans la banque de la partie.',
         'Le duo actif choisit une autre charge parmi celles proposées.'],
-        tip: 'Le formateur peut ajouter des questions dans la banque.' }
+        tip: 'Ton enseignant peut choisir d’autres modules ou une autre année.' }
     };
     return T[name];
   }
@@ -171,28 +187,28 @@
     var zones = [['#0b6e70', 'Réception', 'contrôle des entrées, documents, déchargement'], ['#3d5a80', 'Stockage', 'emplacements, stocks, inventaire, commissionnement'], ['#b04a34', 'Expédition', 'emballage, transport, documents d’envoi'], ['#067030', 'Sécurité', 'santé au travail, engins, environnement'], ['#6d4c9f', 'Maths', 'calculs professionnels, communs aux 3 années']];
     function li(n, t, d) { return '<li><i>' + n + '</i><div><b>' + t + '</b><span>' + d + '</span></div></li>'; }
     var sec = [
-      ['bref', 'Le jeu en bref', '<p>LogiTour se joue <b>en duo</b> : 2 à 4 duos s’affrontent autour d’un plateau qui représente un entrepôt. À chaque tour, le duo dit elle-même à quel point elle se sent forte sur la couleur de sa case : c’est sa <b>charge</b>. L’appli lui pose une question de ce niveau.</p>' +
+      ['bref', 'Le jeu en bref', '<p>LogiTour se joue <b>en duo</b> : 2 à 4 duos s’affrontent autour d’un plateau qui représente un entrepôt. À chaque tour, le duo dit lui-même à quel point il se sent fort sur la couleur de sa case : c’est sa <b>charge</b>. L’appli lui pose une question de ce niveau.</p>' +
         '<ol class="cm-ol">' + li(1, 'Annonce ta charge', 'De 1 à 4. Plus tu charges, plus la question est difficile.') + li(2, 'Réponds en ' + esc(r.minuteur) + ' s', 'Le duo se concerte, un seul joueur répond.') + li(3, 'Avance… ou surcharge', 'Juste : tu avances d’autant de cases que ta charge. Faux : tu restes sur place.') + '</ol>' +
         '<div class="cm-goal"><b>But du jeu</b><span>Être le premier duo à atteindre le quai d’expédition, puis réussir le contrôle final.</span></div>' +
         '<div class="cm-facts"><div><b>2 à 4</b>duos par plateau</div><div><b>4 à 8</b>joueurs par plateau</div><div><b>' + esc(r.duree) + ' min</b>de jeu (réglable)</div><div><b>30</b>cases</div></div>'],
       ['place', 'Mise en place', '<ul class="cm-ul"><li><b>Le plateau A3</b> : 30 cases sur 3 allées, du quai de réception (Départ) au quai d’expédition (Arrivée).</li><li><b>Un pion par duo</b> : un aimant, un bouchon, une mini-palette.</li><li><b>Un téléphone par plateau</b>, ouvert sur LogiTour avec le QR code du plateau. Aucune carte à imprimer.</li><li>Plus de 8 joueurs ? On installe plusieurs plateaux : chacun a son code.</li></ul>' +
         '<h3>Les couleurs des cases</h3><div class="cm-legend">' + zones.map(function (z) { return '<div><i style="background:' + z[0] + '"></i><b>' + z[1] + '</b><span>' + z[2] + '</span></div>'; }).join('') +
-        '<div><i class="hz"></i><b>Imprévu</b><span>une carte bonus, malus ou mini-défi</span></div></div>' +
-        '<h3>En 4 gestes</h3><ol class="cm-ol">' + li(1, 'Les duos', 'Formez des duos, puis réunissez 2 à 4 duos autour de chaque plateau.') + li(2, 'Les pions', 'Posez-les sur le Départ, au quai de réception.') + li(3, 'L’appli', 'Le formateur crée la partie et donne un code par plateau. Un joueur scanne le QR code et saisit le code.') + li(4, 'C’est parti', 'Tirez au sort le duo qui commence, puis jouez dans le sens des aiguilles d’une montre.') + '</ol>'],
+        '<div><i class="hz"></i><b>Imprévu</b><span>une carte bonus, malus ou mini-défi</span></div></div>' + colorNote() +
+        '<h3>En 4 gestes</h3><ol class="cm-ol">' + li(1, 'Les duos', 'Formez des duos, puis réunissez 2 à 4 duos autour de chaque plateau.') + li(2, 'Les pions', 'Posez-les sur le Départ, au quai de réception.') + li(3, 'L’appli', 'Un joueur scanne le QR code du plateau : l’appli rejoint la partie. Sans QR code, on tape le code de 4 lettres imprimé sur le plateau.') + li(4, 'C’est parti', 'L’appli demande les prénoms des duos et tire au sort celui qui commence. On joue ensuite dans le sens des aiguilles d’une montre.') + '</ol>'],
       ['tour', 'Un tour en 5 temps', '<div class="cm-roles"><div><b>Le duo actif</b><span>annonce sa charge et répond.</span></div><div><b>Le duo lecteur</b><span>est assis à sa gauche, tient le téléphone et garde la réponse cachée. Le téléphone tourne avec le jeu.</span></div></div>' +
         '<ol class="cm-ol">' + li(1, 'Couleur', 'Le lecteur touche la couleur de la case du duo actif.') + li(2, 'Charge', 'Le duo actif se concerte ' + esc(r.concertation) + ' secondes, puis annonce sa charge de 1 à 4.') + li(3, 'Question', 'Le lecteur touche la charge : l’appli affiche aussitôt une question de ce niveau. Il la lit et lance le minuteur.') +
         li(4, 'Réponse', esc(r.minuteur) + ' secondes, une seule réponse. Dans le duo, le porte-parole change à chaque tour.') + li(5, 'Verdict', 'Le lecteur affiche la réponse. Juste : le pion avance d’autant de cases que la charge. Faux : surcharge, le pion reste.') + '</ol>' +
         '<p class="cm-note">L’appli suit la case de chaque duo et indique à qui c’est le tour. Aucune question ne revient pendant la partie, et le temps de jeu restant s’affiche sur l’écran des couleurs.</p>' +
-        '<h3>Plusieurs téléphones</h3><p>Tous les téléphones qui ont saisi le code du plateau voient le tour en cours et peuvent ouvrir la question. La réponse ne s’affiche que sur le téléphone où l’on touche « Voir la réponse ».</p>'],
-      ['charge', 'L’échelle de charge', '<p>Chaque question de la banque a un seul niveau. Plus la charge est haute, plus le pion avance… et plus la chute est rude en cas d’erreur.</p><div class="cm-scale">' +
+        '<h3>Plusieurs téléphones</h3><p>Tous les téléphones qui ont rejoint le plateau (QR code ou code) voient le tour en cours et peuvent ouvrir la question. La réponse ne s’affiche que sur le téléphone où l’on touche « Voir la réponse ».</p>'],
+      ['charge', 'L’échelle de charge', '<p>Chaque question de la banque a un seul niveau. Plus la charge est haute, plus la question est difficile… et plus le pion avance si la réponse est juste. Faux : il reste sur place, quelle que soit la charge.</p><div class="cm-scale">' +
         lv.map(function (l) { return '<div><i style="background:' + LEVEL_BG[l[0]] + '">' + l[0] + '</i><div><b>' + l[1] + '</b><span>' + l[2] + '</span><q>' + l[3].replace(/[«»]/g, '').trim() + '</q></div></div>'; }).join('') +
         '</div><div class="cm-goal"><b>Le bon réflexe</b><span>Charge ce que tu sais vraiment. Bien s’évaluer fait autant gagner que bien répondre.</span></div>'],
       ['imprevus', 'Imprévus', '<p>Ton pion s’arrête sur une case jaune hachurée ? Le lecteur touche <b>Imprévu</b> et lit la carte tirée.</p><ul class="cm-ul"><li><b>Bonus</b> : par exemple « Livraison express : avance de 2 cases ».</li><li><b>Malus</b> : par exemple « Chariot en panne : recule de 2 cases ».</li><li><b>Mini-défi</b> : une petite épreuve, réussie elle fait avancer.</li></ul>' +
         '<p class="cm-note">Un pion ne recule jamais derrière le Départ, et un imprévu n’en déclenche jamais un second.</p>'],
-      ['fin', 'Fin de partie', '<ol class="cm-ol">' + li(1, 'Au quai', 'Atteins ou dépasse la case 30 : ton pion va au quai d’expédition. Pas besoin de tomber pile.') + li(2, 'Contrôle final', 'Au tour suivant : une question de charge 3, dans la couleur choisie par le formateur.') + li(3, 'Victoire', 'Juste : ton duo gagne. Faux : tu restes au quai et tu retentes au tour suivant.') + '</ol>' +
+      ['fin', 'Fin de partie', '<ol class="cm-ol">' + li(1, 'Au quai', 'Atteins ou dépasse la case 30 : ton pion va au quai d’expédition. Pas besoin de tomber pile.') + li(2, 'Contrôle final', 'Au tour suivant : une question de charge 3, dans la couleur choisie par l’enseignant.') + li(3, 'Victoire', 'Juste : ton duo gagne. Faux : tu restes au quai et tu retentes au tour suivant.') + '</ol>' +
         '<p class="cm-note">Le temps de jeu est écoulé avant ? Le duo le plus avancé gagne. Égalité : une question éclair départage.</p>'],
-      ['variantes', 'Variantes', '<ul class="cm-ul"><li><b>Rebond</b> : après une réponse fausse, le duo suivant peut tenter la même question pour 1 case.</li><li><b>Partie courte</b> : le formateur règle la partie sur 30 minutes, et tous les pions partent de la case 6.</li><li><b>Tour d’essai</b> : un premier tour sans avancer les pions, pour découvrir l’appli.</li></ul>' +
-        '<div class="cm-goal"><b>En cas de doute</b><span>Le formateur a toujours le dernier mot.</span></div>']
+      ['variantes', 'Variantes', '<ul class="cm-ul"><li><b>Rebond</b> : après une réponse fausse, le duo suivant peut tenter la même question pour 1 case.</li><li><b>Partie courte</b> : l’enseignant coche « Partie courte » : tous les pions partent de la case 6. Idéal pour une partie de 30 minutes.</li><li><b>Tour d’essai</b> : un premier tour sans avancer les pions, pour découvrir l’appli.</li></ul>' +
+        '<div class="cm-goal"><b>En cas de doute</b><span>L’enseignant a toujours le dernier mot.</span></div>']
     ];
     return '<header class="cm-head"><button type="button" class="cm-icon-btn" data-a="rules-back" aria-label="Retour">' + svg('back', '#fff', 24) + '</button><div class="t"><b>Règles du jeu</b><span>LogiTour · le jeu de révision des logisticien·ne·s CFC</span></div></header>' +
       '<nav class="cm-toc" aria-label="Sommaire">' + sec.map(function (s) { return '<a href="#r-' + s[0] + '" data-a="toc" data-k="' + s[0] + '">' + s[1] + '</a>'; }).join('') + '</nav>' +
@@ -222,7 +238,7 @@
     return '<div class="cm-turn' + (d.statut === 'quai' ? ' final' : '') + '"><div class="cm-turn-top"><span class="cm-eyebrow">' + (d.statut === 'quai' ? 'Contrôle final pour' : 'Au tour de') + '</span>' +
       (duos().length > 1 ? '<button type="button" class="cm-link sm" data-a="pickturn">Changer</button>' : '') + '</div>' +
       '<b class="cm-turn-name">' + esc(d.nom) + '</b><span class="cm-turn-where">' + where + (d.statut !== 'quai' ? ' <em>/ ' + a + '</em>' : '') + '</span>' + bar(d.position) +
-      (d.statut === 'quai' ? '<p class="cm-turn-note">Le formateur choisit la couleur. Charge 3 imposée : juste, le duo gagne.</p>' : '') + '</div>';
+      (d.statut === 'quai' ? '<p class="cm-turn-note">L’enseignant choisit la couleur. Charge 3 imposée : juste, le duo gagne.</p>' : '') + '</div>';
   }
   function scoreList() {
     var j = S.jeu || {}, list = duos().slice().sort(function (a, b) { return a.ordre - b.ordre; });
@@ -252,7 +268,7 @@
         (o && o.error ? '<div class="cm-err" role="alert">' + esc(o.error) + '</div>' : '') +
         '<form data-a="join" style="display:flex;flex-direction:column;gap:10px"><label class="cm-label" for="cm-code">Code du plateau</label>' +
         '<input id="cm-code" class="cm-code" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" value="' + esc(CFG.code || '') + '" required>' +
-        '<p class="cm-muted" style="text-align:center">Le formateur donne le code au début de la partie.</p><button class="cm-cta" type="submit">Rejoindre la partie</button></form>' +
+        '<p class="cm-muted" style="text-align:center">L’enseignant donne le code au début de la partie.</p><button class="cm-cta" type="submit">Rejoindre la partie</button></form>' +
         '<button type="button" class="cm-rules-link" data-a="rules">' + svg('book', '#067030', 22) + '<span>Lire les règles du jeu</span></button></main>';
     },
     duos: function (o) {
@@ -271,7 +287,7 @@
     colors: function () {
       var d = turnDuo(), sug = d && d.statut !== 'quai' ? caseZone(d.position) : '';
       var z = (S.zones || []).map(function (z) {
-        return '<button type="button" class="cm-zone' + (sug === z.key ? ' sug' : '') + '" style="background:' + esc(z.color) + '" data-a="zone" data-k="' + esc(z.key) + '">' + svg(z.key) + '<span>' + esc(z.label) + '</span>' + (sug === z.key ? '<small>sa case</small>' : '') + '</button>';
+        return '<button type="button" class="cm-zone' + (sug === z.key ? ' sug' : '') + '" style="background:' + esc(z.color) + '" data-a="zone" data-k="' + esc(z.key) + '">' + svg(z.key) + '<span>' + esc(z.label) + '</span>' + (z.modules ? '<em class="cm-zmods">' + (z.modules.length ? esc(codesShort(z.modules)) : 'autres modules') + '</em>' : '') + (sug === z.key ? '<small>sa case</small>' : '') + '</button>';
       }).join('');
       z += '<button type="button" class="cm-imp' + (sug === 'imprevu' ? ' sug' : '') + '" data-a="imprevu"' + (d && d.statut === 'quai' ? ' disabled' : '') + '><span>' + svg('warn', '#313a45') + 'Imprévu' + (sug === 'imprevu' ? '<small>sa case</small>' : '') + '</span></button>';
       var st = S.stats || { recents: 0, justes: 0, faux: 0 }, j = S.jeu || {};
@@ -313,7 +329,7 @@
       var juste = d.final ? 'Juste · victoire du duo !' : 'Juste · le duo avance de ' + esc(d.niveau) + ' case' + (d.niveau > 1 ? 's' : '');
       return head() + '<main class="cm-body"><div class="cm-chips"><span class="cm-chip" style="background:' + esc(z.color) + '">' + esc(z.label) + '</span><span class="cm-chip" style="background:' + LEVEL_BG[d.niveau] + ';color:#313a45">Charge ' + esc(d.niveau) + '</span></div>' +
         '<p class="cm-muted" style="font-size:15px">' + esc((d.question || {}).texte) + '</p>' +
-        (has ? '<div class="cm-good" role="note"><small>Bonne réponse</small><b>' + rep + '</b></div>' : '<div class="cm-nogood" role="note"><b>Pas de réponse enregistrée pour cette question</b><span>Le formateur tranche à partir de l’explication ci-dessous ou du cours.</span></div>') +
+        (has ? '<div class="cm-good" role="note"><small>Bonne réponse</small><b>' + rep + '</b></div>' : '<div class="cm-nogood" role="note"><b>Pas de réponse enregistrée pour cette question</b><span>L’enseignant tranche à partir de l’explication ci-dessous ou du cours.</span></div>') +
         (a.explication ? '<div class="cm-card"><b>Explication</b><p>' + esc(a.explication) + '</p></div>' : '') +
         '<div class="cm-push"><p style="margin:0;font-size:14px;font-weight:600;text-align:center">' + (who ? 'Le duo « ' + esc(who.nom) + ' » a-t-il répondu juste ?' : 'Le duo a-t-il répondu juste ?') + '</p>' +
         '<button type="button" class="cm-cta green" data-a="verdict" data-v="juste">' + juste + '</button>' +

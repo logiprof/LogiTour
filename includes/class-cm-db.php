@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class CM_DB {
 
-	const DB_VERSION = '8';
+	const DB_VERSION = '9';
 
 	public static function t( $name ) {
 		global $wpdb;
@@ -27,6 +27,7 @@ class CM_DB {
 	public static function maybe_upgrade() {
 		if ( get_option( 'cm_db_version' ) !== self::DB_VERSION ) {
 			self::create_tables();
+			self::fill_zone2();
 		}
 		if ( ! get_option( 'cm_seed_version' ) ) {
 			self::import_seed();
@@ -65,6 +66,7 @@ class CM_DB {
 			annee varchar(5) NOT NULL DEFAULT '',
 			orientation varchar(20) NOT NULL DEFAULT '',
 			zone varchar(20) NOT NULL DEFAULT '',
+			zone2 varchar(20) NOT NULL DEFAULT '',
 			PRIMARY KEY  (code)
 			) $c;"
 		);
@@ -86,6 +88,7 @@ class CM_DB {
 			titre varchar(190) NOT NULL DEFAULT '',
 			auteur bigint(20) unsigned NOT NULL DEFAULT 0,
 			modules text,
+			couleurs text,
 			supprime datetime DEFAULT NULL,
 			debut datetime DEFAULT NULL,
 			created datetime NOT NULL,
@@ -129,6 +132,17 @@ class CM_DB {
 		update_option( 'cm_db_version', self::DB_VERSION );
 	}
 
+	/** Couleur de remplacement des modules (répartition des couleurs par partie) : reprise de data/seed.json si vide. */
+	public static function fill_zone2() {
+		global $wpdb;
+		$seed = json_decode( (string) @file_get_contents( CM_DIR . 'data/seed.json' ), true ); // phpcs:ignore
+		foreach ( (array) ( $seed['modules'] ?? array() ) as $m ) {
+			if ( ! empty( $m['zone2'] ) ) {
+				$wpdb->query( $wpdb->prepare( 'UPDATE ' . self::t( 'modules' ) . " SET zone2 = %s WHERE code = %s AND zone2 = ''", $m['zone2'], $m['code'] ) ); // phpcs:ignore
+			}
+		}
+	}
+
 	/**
 	 * Importe data/seed.json. Les lignes déjà présentes (modifiées par le formateur) ne sont jamais écrasées.
 	 */
@@ -157,6 +171,7 @@ class CM_DB {
 					'annee'       => $m['annee'],
 					'orientation' => $m['orientation'],
 					'zone'        => $m['zone'],
+					'zone2'       => $m['zone2'] ?? '',
 				)
 			);
 		}
