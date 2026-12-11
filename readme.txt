@@ -1,7 +1,7 @@
 === LogiTour – jeu de révision ===
 Requires at least: 6.5
 Requires PHP: 8.1
-Stable tag: 1.6.3
+Stable tag: 1.7.0
 
 Application du jeu de plateau LogiTour pour les apprentis logisticiens CFC.
 
@@ -32,6 +32,13 @@ Les questions restent dans Sensei LMS : le plugin les lit sans jamais les modifi
 Le détail est dans LogiTour › Guide de l'enseignant.
 
 == Changelog ==
+
+= 1.7.0 =
+* LogiTour lit ses questions dans LogiBanque, la banque commune à tous les jeux de LogiProf : une correction dans LogiBanque s'applique aussitôt. Tirages et verdicts alimentent les statistiques communes. Les questions propres de LogiBanque sont jouables.
+* Les pages « Banque de questions » et « Modules » de LogiTour renvoient vers LogiBanque.
+* Sans LogiBanque, LogiTour garde sa propre copie de la banque et affiche un avis pour l'installer.
+* Les questions marquées comme doublons ne sont plus tirées.
+* Le fichier des titres de questions (data/seed.json) n'est plus livré avec l'extension.
 
 = 1.6.3 =
 * Plateau A3 : signature « Un jeu conçu par Carlos Fontes · LogiProf » en bas à droite.

@@ -17,8 +17,10 @@ class CM_Draw {
 	public static function question( $partie, $zone, $niveau ) {
 		global $wpdb;
 		$tt = CM_DB::t( 'tirages' );
-		$tq = CM_DB::t( 'questions' );
-		$tm = CM_DB::t( 'modules' );
+		$tq = CM_DB::bq();
+		$tm = CM_DB::bm();
+		$zc = 'q.' . CM_DB::col( 'zone' );
+		$nc = 'q.' . CM_DB::col( 'niveau' );
 		$s  = cm_settings();
 
 		// Le chrono de la partie démarre au premier tirage, sur n'importe quel plateau.
@@ -47,14 +49,15 @@ class CM_Draw {
 		if ( $map ) {
 			$here = array_keys( $map, $zone, true );
 			$all  = array_keys( $map );
-			$cond = $wpdb->prepare( "(q.module IN ('" . implode( "','", array_map( 'esc_sql', $here ? $here : array( '' ) ) ) . "') OR (q.module NOT IN ('" . implode( "','", array_map( 'esc_sql', $all ) ) . "') AND q.zone = %s))", $zone ); // phpcs:ignore
+			$cond = $wpdb->prepare( "(q.module IN ('" . implode( "','", array_map( 'esc_sql', $here ? $here : array( '' ) ) ) . "') OR (q.module NOT IN ('" . implode( "','", array_map( 'esc_sql', $all ) ) . "') AND $zc = %s))", $zone ); // phpcs:ignore
 		} else {
-			$cond = $wpdb->prepare( 'q.zone = %s', $zone );
+			$cond = $wpdb->prepare( "$zc = %s", $zone ); // phpcs:ignore
 		}
 		$where = array(
 			$cond,
-			$wpdb->prepare( 'q.niveau = %d', $niveau ),
+			$wpdb->prepare( "$nc = %d", $niveau ), // phpcs:ignore
 			"q.statut <> 'exclu'",
+			'q.doublon_de = 0',
 			CM_DB::bank_where( $partie['annee'], explode( ',', $partie['orientations'] ), (int) $partie['maths'], 'm', cm_modules_of( $partie ) ),
 		);
 		if ( ! $s['include_context'] ) {
@@ -104,13 +107,20 @@ class CM_Draw {
 			)
 		);
 		$row = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM $tt WHERE id = %d", $wpdb->insert_id ), ARRAY_A ); // phpcs:ignore
+		// Statistiques communes de LogiBanque : un tirage de plus pour cette question.
+		if ( CM_DB::bank() && function_exists( 'lb_record' ) ) {
+			lb_record( $pick, 'logitour' );
+		}
 		return self::result( $row, false, $partie );
 	}
 
 	public static function result( $tirage, $with_answer = false, $partie = null ) {
 		global $wpdb;
-		$q   = $wpdb->get_row( $wpdb->prepare( 'SELECT q.*, m.titre AS module_titre FROM ' . CM_DB::t( 'questions' ) . ' q LEFT JOIN ' . CM_DB::t( 'modules' ) . ' m ON m.code = q.module WHERE q.question_id = %d', $tirage['item_id'] ), ARRAY_A ); // phpcs:ignore
-		$out = CM_Sensei::payload( (int) $tirage['item_id'], $with_answer, (int) $tirage['id'], $q ? $q : array() );
+		$q   = $wpdb->get_row( $wpdb->prepare( 'SELECT q.question_id, q.module, q.titre, q.categorie, q.statut, q.' . CM_DB::col( 'zone' ) . ' AS zone, q.' . CM_DB::col( 'niveau' ) . ' AS niveau, m.titre AS module_titre FROM ' . CM_DB::bq() . ' q LEFT JOIN ' . CM_DB::bm() . ' m ON m.code = q.module WHERE q.question_id = %d', $tirage['item_id'] ), ARRAY_A ); // phpcs:ignore
+		// LogiBanque lit aussi ses questions propres ; sinon, lecture directe de Sensei.
+		$out = CM_DB::bank() && function_exists( 'lb_question' )
+			? self::from_bank( (int) $tirage['item_id'], $with_answer, (int) $tirage['id'] )
+			: CM_Sensei::payload( (int) $tirage['item_id'], $with_answer, (int) $tirage['id'], $q ? $q : array() );
 		// Sans QCM, les propositions d'un choix multiple sont cachées : réponse libre, et la correction sans lettre.
 		$qcm = $partie ? (int) ( $partie['qcm'] ?? 1 ) : 1;
 		if ( ! $qcm && 'multiple-choice' === $out['type'] ) {
@@ -137,6 +147,17 @@ class CM_Draw {
 			'zone_question' => $q && ( $partie ? cm_zone_of( $partie, $q['module'], $q['zone'] ) : $q['zone'] ) !== $tirage['zone'] ? ( $partie ? cm_zone_of( $partie, $q['module'], $q['zone'] ) : $q['zone'] ) : '',
 			'duo'       => (int) ( $tirage['duo_id'] ?? 0 ),
 		);
+	}
+
+	/** Contenu d'une question lu par LogiBanque, avec les seules clés utilisées par l'appli. */
+	private static function from_bank( $id, $with_answer, $seed ) {
+		$q   = lb_question( $id, $with_answer, $seed );
+		$out = array_intersect_key( $q, array_flip( array( 'id', 'type', 'texte', 'contenu', 'image', 'choix' ) ) );
+		if ( $with_answer ) {
+			$out['reponse']     = $q['reponse'] ?? array();
+			$out['explication'] = $q['explication'] ?? '';
+		}
+		return $out;
 	}
 
 	private static function neighbours( $partie, $zone ) {

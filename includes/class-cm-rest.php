@@ -177,6 +177,9 @@ class CM_REST {
 			return new WP_Error( 'cm_deja', 'annule' === $t['verdict'] ? 'Ce tirage a été remplacé sur un autre téléphone.' : 'Le verdict a déjà été donné sur un autre téléphone.', array( 'status' => 409 ) );
 		}
 		$wpdb->update( CM_DB::t( 'tirages' ), array( 'verdict' => $v ), array( 'id' => $t['id'] ) );
+		if ( CM_DB::bank() && function_exists( 'lb_record' ) && 'question' === ( $t['type'] ?? 'question' ) ) {
+			lb_record( (int) $t['item_id'], 'logitour', 'juste' === $v );
+		}
 		$out = array( 'ok' => true, 'avance' => 'juste' === $v ? (int) $t['niveau'] : 0 );
 		if ( (int) $t['duo_id'] ) {
 			$d = null;

@@ -14,6 +14,7 @@ class CM_Admin {
 
 	public static function init() {
 		add_action( 'admin_menu', array( __CLASS__, 'menu' ) );
+		add_action( 'admin_menu', array( __CLASS__, 'old_bank_pages' ), 999 );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'assets' ) );
 		add_action( 'admin_post_cm_create', array( __CLASS__, 'create_partie' ) );
 		add_action( 'admin_post_cm_end', array( __CLASS__, 'end_partie' ) );
@@ -27,6 +28,7 @@ class CM_Admin {
 		add_action( 'admin_post_cm_restore', array( __CLASS__, 'restore' ) );
 		add_action( 'admin_post_cm_purge', array( __CLASS__, 'purge' ) );
 		add_action( 'admin_post_cm_print', array( __CLASS__, 'print_boards' ) );
+		add_action( 'admin_notices', array( __CLASS__, 'bank_notice' ) );
 		add_action( 'admin_post_cm_save_bank', array( __CLASS__, 'save_bank' ) );
 		add_action( 'admin_post_cm_save_modules', array( __CLASS__, 'save_modules' ) );
 		add_action( 'admin_post_cm_save_imprevus', array( __CLASS__, 'save_imprevus' ) );
@@ -47,8 +49,13 @@ class CM_Admin {
 		add_submenu_page( 'logitour', 'Nouvelle partie', 'Nouvelle partie', self::cap(), 'logitour-nouvelle', array( __CLASS__, 'page_parties' ) );
 		add_submenu_page( 'logitour', 'Guide de l’enseignant', 'Guide de l’enseignant', self::cap(), 'logitour-guide', array( __CLASS__, 'page_guide' ) );
 		add_submenu_page( 'logitour', 'Fiche des règles', 'Fiche des règles', self::cap(), 'logitour-regles', array( __CLASS__, 'page_rules' ) );
-		add_submenu_page( 'logitour', 'Banque de questions', 'Banque de questions', 'logitour_admin', 'logitour-banque', array( __CLASS__, 'page_bank' ) );
-		add_submenu_page( 'logitour', 'Modules', 'Modules', 'logitour_admin', 'logitour-modules', array( __CLASS__, 'page_modules' ) );
+		if ( CM_DB::bank() ) {
+			// La banque commune se gère dans LogiBanque.
+			add_submenu_page( 'logitour', 'Banque de questions', 'Banque de questions ↗', 'logitour_admin', 'admin.php?page=logibanque' );
+		} else {
+			add_submenu_page( 'logitour', 'Banque de questions', 'Banque de questions', 'logitour_admin', 'logitour-banque', array( __CLASS__, 'page_bank' ) );
+			add_submenu_page( 'logitour', 'Modules', 'Modules', 'logitour_admin', 'logitour-modules', array( __CLASS__, 'page_modules' ) );
+		}
 		add_submenu_page( 'logitour', 'Imprévus', 'Imprévus', 'logitour_admin', 'logitour-imprevus', array( __CLASS__, 'page_imprevus' ) );
 		add_submenu_page( 'logitour', 'Réglages', 'Réglages', 'logitour_admin', 'logitour-reglages', array( __CLASS__, 'page_settings' ) );
 	}
@@ -307,7 +314,9 @@ class CM_Admin {
 		$s     = cm_settings();
 		$extra = ( $s['include_context'] ? '' : ' AND q.contexte = 0' ) . ( $s['include_review'] ? '' : " AND q.statut <> 'a_revoir'" );
 		$in    = "'" . implode( "','", array_map( 'esc_sql', $codes ) ) . "'";
-		return (array) $wpdb->get_results( 'SELECT m.code, m.titre, m.zone, m.zone2, COUNT(q.question_id) AS n FROM ' . CM_DB::t( 'modules' ) . ' m LEFT JOIN ' . CM_DB::t( 'questions' ) . " q ON q.module = m.code AND q.statut <> 'exclu'$extra WHERE m.code IN ($in) GROUP BY m.code, m.titre, m.zone, m.zone2 ORDER BY m.code", ARRAY_A ); // phpcs:ignore
+		$z     = 'm.' . CM_DB::col( 'zone' );
+		$z2    = 'm.' . CM_DB::col( 'zone2' );
+		return (array) $wpdb->get_results( "SELECT m.code, m.titre, $z AS zone, $z2 AS zone2, COUNT(q.question_id) AS n FROM " . CM_DB::bm() . ' m LEFT JOIN ' . CM_DB::bq() . " q ON q.module = m.code AND q.statut <> 'exclu' AND q.doublon_de = 0$extra WHERE m.code IN ($in) GROUP BY m.code, m.titre, $z, $z2 ORDER BY m.code", ARRAY_A ); // phpcs:ignore
 	}
 
 	/** Répartition envoyée par le formulaire, complétée par la répartition automatique. */
@@ -357,7 +366,7 @@ class CM_Admin {
 		if ( ! $mods ) {
 			return array();
 		}
-		$math = $wpdb->get_col( 'SELECT code FROM ' . CM_DB::t( 'modules' ) . " WHERE zone = 'maths'" ); // phpcs:ignore
+		$math = $wpdb->get_col( 'SELECT code FROM ' . CM_DB::bm() . ' WHERE ' . CM_DB::col( 'zone' ) . " = 'maths'" ); // phpcs:ignore
 		return array_values( array_diff( $mods, $math ) );
 	}
 
@@ -373,6 +382,38 @@ class CM_Admin {
 		$map = self::colors_from_post( $mods, ! empty( $_POST['auto'] ) ); // phpcs:ignore
 		$wpdb->update( CM_DB::t( 'parties' ), array( 'couleurs' => wp_json_encode( $map ) ), array( 'groupe' => $g ) );
 		self::go_to( 'partie', array( 'groupe' => $g, 'cm_msg' => rawurlencode( 'Couleurs enregistrées. Si les plateaux sont déjà imprimés, réimprimez-les : la légende indique les modules de chaque couleur.' ) ) );
+	}
+
+	/** LogiBanque absente : LogiTour garde sa propre banque, mais l'administrateur est invité à installer LogiBanque. */
+	public static function bank_notice() {
+		if ( CM_DB::bank() || ! current_user_can( 'logitour_admin' ) ) {
+			return;
+		}
+		$screen = get_current_screen();
+		if ( ! $screen || ( false === strpos( (string) $screen->id, 'logitour' ) && 'plugins' !== $screen->id && 'dashboard' !== $screen->id ) ) {
+			return;
+		}
+		$active = function_exists( 'logibanque_ready' );
+		echo '<div class="notice notice-warning"><p><strong>LogiTour</strong> lit ses questions dans <strong>LogiBanque</strong>, la banque commune à tous les jeux de LogiProf. ' . ( $active ? 'LogiBanque est active mais encore vide : ouvrez LogiBanque › Importer / exporter.' : 'Installez et activez LogiBanque (<a href="https://github.com/logiprof/LogiBanque/releases/latest" target="_blank" rel="noopener">télécharger logibanque.zip</a>) : elle reprend automatiquement les questions classées de LogiTour. En attendant, LogiTour utilise sa propre copie de la banque.' ) . '</p></div>';
+	}
+
+	/** Ancienne page Banque ou Modules ouverte alors que LogiBanque est active : on renvoie vers elle. */
+	/** Anciens liens vers la banque ou les modules de LogiTour : on ouvre LogiBanque. */
+	public static function old_bank_pages() {
+		$page = sanitize_key( wp_unslash( $_GET['page'] ?? '' ) ); // phpcs:ignore WordPress.Security.NonceVerification
+		if ( CM_DB::bank() && in_array( $page, array( 'logitour-banque', 'logitour-modules' ), true ) && 'admin.php' === ( $GLOBALS['pagenow'] ?? '' ) ) {
+			wp_safe_redirect( admin_url( 'logitour-modules' === $page ? 'admin.php?page=lb-modules' : 'admin.php?page=logibanque' ) );
+			exit;
+		}
+	}
+
+	private static function bank_moved() {
+		if ( ! CM_DB::bank() ) {
+			return false;
+		}
+		self::header( 'Banque de questions', 'Elle est maintenant commune à tous les jeux' );
+		echo '<div class="cm-card"><p>LogiTour utilise <b>LogiBanque</b>, la banque de questions commune à tous les jeux de LogiProf. Questions, modules, domaines, charges et statuts se gèrent maintenant dans LogiBanque, et chaque modification s’applique aussitôt à LogiTour et aux autres jeux.</p><p><a class="button button-primary" href="' . esc_url( admin_url( 'admin.php?page=logibanque' ) ) . '">Ouvrir LogiBanque</a></p></div></div>';
+		return true;
 	}
 
 	/* ---------- Corbeille ---------- */
@@ -623,8 +664,10 @@ class CM_Admin {
 		if ( ! $s['include_review'] ) {
 			$where[] = "q.statut <> 'a_revoir'";
 		}
-		$rows = $wpdb->get_results( 'SELECT m.code AS module, m.annee, m.orientation, q.zone, q.niveau, COUNT(*) AS n FROM ' . CM_DB::t( 'questions' ) . ' q JOIN ' . CM_DB::t( 'modules' ) . ' m ON m.code = q.module WHERE ' . implode( ' AND ', $where ) . ' GROUP BY m.code, m.annee, m.orientation, q.zone, q.niveau', ARRAY_A ); // phpcs:ignore
-		$mods = $wpdb->get_results( 'SELECT code, titre, annee, orientation, zone, zone2 FROM ' . CM_DB::t( 'modules' ) . ' ORDER BY code', ARRAY_A ); // phpcs:ignore
+		$qz   = 'q.' . CM_DB::col( 'zone' );
+		$qn   = 'q.' . CM_DB::col( 'niveau' );
+		$rows = $wpdb->get_results( "SELECT m.code AS module, m.annee, m.orientation, $qz AS zone, $qn AS niveau, COUNT(*) AS n FROM " . CM_DB::bq() . ' q JOIN ' . CM_DB::bm() . ' m ON m.code = q.module WHERE ' . implode( ' AND ', $where ) . " AND q.doublon_de = 0 GROUP BY m.code, m.annee, m.orientation, $qz, $qn", ARRAY_A ); // phpcs:ignore
+		$mods = $wpdb->get_results( 'SELECT code, titre, annee, orientation, ' . CM_DB::col( 'zone' ) . ' AS zone, ' . CM_DB::col( 'zone2' ) . ' AS zone2 FROM ' . CM_DB::bm() . ( CM_DB::bank() ? ' WHERE actif = 1' : '' ) . ' ORDER BY code', ARRAY_A ); // phpcs:ignore
 		$zones = array();
 		foreach ( cm_zones() as $k => $z ) {
 			$zones[] = array( 'key' => $k, 'label' => $z['label'], 'color' => $z['color'] );
@@ -665,7 +708,7 @@ class CM_Admin {
 		$mods = array();
 		if ( 'choix' === ( $_POST['mods_mode'] ?? '' ) ) { // phpcs:ignore
 			$want  = array_map( 'sanitize_text_field', (array) ( $_POST['modules'] ?? array() ) ); // phpcs:ignore
-			$avail = $wpdb->get_col( 'SELECT code FROM ' . CM_DB::t( 'modules' ) . ' m WHERE ' . CM_DB::bank_where( $annee, $or, $maths ) ); // phpcs:ignore
+			$avail = $wpdb->get_col( 'SELECT code FROM ' . CM_DB::bm() . ' m WHERE ' . CM_DB::bank_where( $annee, $or, $maths ) ); // phpcs:ignore
 			$mods  = array_values( array_intersect( $want, $avail ) );
 		}
 		$titre = sanitize_text_field( wp_unslash( $_POST['titre'] ?? '' ) );
@@ -717,7 +760,7 @@ class CM_Admin {
 			return 'Tous les modules de l’année' . ( $p['maths'] ? ', avec les mathématiques' : '' ) . ' · ' . cm_duree( $p ) . ' min de jeu';
 		}
 		$in     = "'" . implode( "','", array_map( 'esc_sql', $mods ) ) . "'";
-		$titres = $wpdb->get_results( 'SELECT code, titre FROM ' . CM_DB::t( 'modules' ) . " WHERE code IN ($in) ORDER BY code", OBJECT_K ); // phpcs:ignore
+		$titres = $wpdb->get_results( 'SELECT code, titre FROM ' . CM_DB::bm() . " WHERE code IN ($in) ORDER BY code", OBJECT_K ); // phpcs:ignore
 		$parts  = array();
 		foreach ( $mods as $c ) {
 			$t       = isset( $titres[ $c ] ) ? $titres[ $c ]->titre : '';
@@ -847,7 +890,7 @@ window.addEventListener("afterprint", fit);
 		global $wpdb;
 		$tp     = CM_DB::t( 'parties' );
 		$tt     = CM_DB::t( 'tirages' );
-		$tq     = CM_DB::t( 'questions' );
+		$tq     = CM_DB::bq();
 		$tables = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM $tp WHERE groupe = %s ORDER BY table_no", $groupe ), ARRAY_A ); // phpcs:ignore
 		if ( $tables && ! self::can_manage( $tables[0] ) ) {
 			$tables = array();
@@ -1017,7 +1060,7 @@ window.addEventListener("afterprint", fit);
 		check_admin_referer( 'cm_export_bilan' );
 		$g    = sanitize_key( wp_unslash( $_GET['groupe'] ?? '' ) );
 		self::own_group( $g );
-		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT p.table_no, d.nom, t.drawn_at, t.zone, t.niveau, t.verdict, q.question_id, q.module, q.categorie, q.titre FROM ' . CM_DB::t( 'tirages' ) . ' t JOIN ' . CM_DB::t( 'parties' ) . ' p ON p.id = t.partie_id LEFT JOIN ' . CM_DB::t( 'duos' ) . ' d ON d.id = t.duo_id LEFT JOIN ' . CM_DB::t( 'questions' ) . " q ON q.question_id = t.item_id WHERE p.groupe = %s AND t.type = 'question' ORDER BY t.drawn_at", $g ), ARRAY_N ); // phpcs:ignore
+		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT p.table_no, d.nom, t.drawn_at, t.zone, t.niveau, t.verdict, q.question_id, q.module, q.categorie, q.titre FROM ' . CM_DB::t( 'tirages' ) . ' t JOIN ' . CM_DB::t( 'parties' ) . ' p ON p.id = t.partie_id LEFT JOIN ' . CM_DB::t( 'duos' ) . ' d ON d.id = t.duo_id LEFT JOIN ' . CM_DB::bq() . " q ON q.question_id = t.item_id WHERE p.groupe = %s AND t.type = 'question' ORDER BY t.drawn_at", $g ), ARRAY_N ); // phpcs:ignore
 		self::csv( 'bilan-logitour-' . $g . '.csv', array( 'plateau', 'duo', 'tire_le_utc', 'zone', 'charge', 'verdict', 'id_sensei', 'module', 'categorie', 'question' ), $rows );
 	}
 
@@ -1046,6 +1089,9 @@ window.addEventListener("afterprint", fit);
 	/* ---------- Banque ---------- */
 
 	public static function page_bank() {
+		if ( self::bank_moved() ) {
+			return;
+		}
 		global $wpdb;
 		self::header( 'Banque de questions', 'Un niveau, une couleur et un statut par question. Les questions restent dans Sensei.' );
 		$tq = CM_DB::t( 'questions' );
@@ -1146,6 +1192,10 @@ window.addEventListener("afterprint", fit);
 	}
 
 	public static function save_bank() {
+		if ( CM_DB::bank() ) {
+			wp_safe_redirect( admin_url( 'admin.php?page=logibanque' ) );
+			exit;
+		}
 		global $wpdb;
 		self::check( 'cm_save_bank', 'logitour_admin' );
 		$tq    = CM_DB::t( 'questions' );
@@ -1172,6 +1222,9 @@ window.addEventListener("afterprint", fit);
 	/* ---------- Modules ---------- */
 
 	public static function page_modules() {
+		if ( self::bank_moved() ) {
+			return;
+		}
 		global $wpdb;
 		self::header( 'Modules', 'L’année et l’orientation décident de la banque utilisée par une partie.' );
 		$rows = $wpdb->get_results( 'SELECT m.*, COUNT(q.question_id) AS n, SUM(q.statut<>\'exclu\') AS ok FROM ' . CM_DB::t( 'modules' ) . ' m LEFT JOIN ' . CM_DB::t( 'questions' ) . ' q ON q.module = m.code GROUP BY m.code ORDER BY m.code', ARRAY_A ); // phpcs:ignore
@@ -1199,6 +1252,10 @@ window.addEventListener("afterprint", fit);
 	}
 
 	public static function save_modules() {
+		if ( CM_DB::bank() ) {
+			wp_safe_redirect( admin_url( 'admin.php?page=logibanque' ) );
+			exit;
+		}
 		global $wpdb;
 		self::check( 'cm_save_modules', 'logitour_admin' );
 		$zones = cm_zones();
@@ -1336,6 +1393,10 @@ window.addEventListener("afterprint", fit);
 	}
 
 	public static function export_csv() {
+		if ( CM_DB::bank() ) {
+			wp_safe_redirect( admin_url( 'admin.php?page=logibanque' ) );
+			exit;
+		}
 		global $wpdb;
 		if ( ! current_user_can( 'logitour_admin' ) ) {
 			wp_die( 'Accès refusé.' );
@@ -1346,6 +1407,10 @@ window.addEventListener("afterprint", fit);
 	}
 
 	public static function import_csv() {
+		if ( CM_DB::bank() ) {
+			wp_safe_redirect( admin_url( 'admin.php?page=logibanque' ) );
+			exit;
+		}
 		global $wpdb;
 		self::check( 'cm_import', 'logitour_admin' );
 		$file = $_FILES['csv']['tmp_name'] ?? ''; // phpcs:ignore

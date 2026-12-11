@@ -24,6 +24,36 @@ class CM_DB {
 		flush_rewrite_rules();
 	}
 
+	/* ---------- Banque de questions : LogiBanque si elle est active, sinon les tables de LogiTour ---------- */
+
+	/** LogiBanque est active et contient des questions : LogiTour lit la banque commune. */
+	public static function bank() {
+		static $on = null;
+		if ( null === $on ) {
+			$on = function_exists( 'logibanque_ready' ) && class_exists( 'LB_DB' ) && logibanque_ready();
+		}
+		return $on;
+	}
+
+	/** Table des questions à lire (LogiBanque ou LogiTour). */
+	public static function bq() {
+		return self::bank() ? LB_DB::t( 'questions' ) : self::t( 'questions' );
+	}
+
+	/** Table des modules à lire (LogiBanque ou LogiTour). */
+	public static function bm() {
+		return self::bank() ? LB_DB::t( 'modules' ) : self::t( 'modules' );
+	}
+
+	/** Nom d'une colonne de la banque : zone, niveau et zone2 s'appellent domaine, charge et domaine2 dans LogiBanque. */
+	public static function col( $c ) {
+		if ( ! self::bank() ) {
+			return $c;
+		}
+		$map = array( 'zone' => 'domaine', 'niveau' => 'charge', 'zone2' => 'domaine2' );
+		return $map[ $c ] ?? $c;
+	}
+
 	public static function maybe_upgrade() {
 		if ( get_option( 'cm_db_version' ) !== self::DB_VERSION ) {
 			self::create_tables();
@@ -256,7 +286,7 @@ class CM_DB {
 	public static function matrix( $annee = null, $orientations = array(), $maths = 1, $modules = array() ) {
 		global $wpdb;
 		$s     = cm_settings();
-		$where = array( "q.statut <> 'exclu'" );
+		$where = array( "q.statut <> 'exclu'", 'q.doublon_de = 0' );
 		if ( ! $s['include_context'] ) {
 			$where[] = 'q.contexte = 0';
 		}
@@ -266,7 +296,9 @@ class CM_DB {
 		if ( null !== $annee ) {
 			$where[] = self::bank_where( $annee, $orientations, $maths, 'm', $modules );
 		}
-		$sql  = 'SELECT q.zone, q.niveau, COUNT(*) AS n FROM ' . self::t( 'questions' ) . ' q JOIN ' . self::t( 'modules' ) . ' m ON m.code = q.module WHERE ' . implode( ' AND ', $where ) . ' GROUP BY q.zone, q.niveau';
+		$z    = 'q.' . self::col( 'zone' );
+		$n    = 'q.' . self::col( 'niveau' );
+		$sql  = "SELECT $z AS zone, $n AS niveau, COUNT(*) AS n FROM " . self::bq() . ' q JOIN ' . self::bm() . ' m ON m.code = q.module WHERE ' . implode( ' AND ', $where ) . " GROUP BY $z, $n";
 		$out  = array();
 		foreach ( array_keys( cm_zones() ) as $z ) {
 			$out[ $z ] = array( 1 => 0, 2 => 0, 3 => 0, 4 => 0 );

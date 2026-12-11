@@ -2,7 +2,7 @@
 /**
  * Plugin Name: LogiTour – jeu de révision
  * Description: Application du jeu de plateau LogiTour : tirage de questions Sensei par couleur et par charge (1 à 4), sans répétition pendant la partie, sur smartphone en plein écran. Banque de 6 233 questions déjà classée (modules M101 à M809 et mathématiques).
- * Version: 1.6.3
+ * Version: 1.7.0
  * Author: LogiProf – Fontes Carlos
  * Text Domain: logitour
  * Requires at least: 6.5
@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'CM_VERSION', '1.6.3' );
+define( 'CM_VERSION', '1.7.0' );
 define( 'CM_FILE', __FILE__ );
 define( 'CM_DIR', plugin_dir_path( __FILE__ ) );
 define( 'CM_URL', plugin_dir_url( __FILE__ ) );
@@ -176,7 +176,7 @@ function cm_color_modules( $p ) {
 	if ( ! $map ) {
 		return array();
 	}
-	$titles = $wpdb->get_results( 'SELECT code, titre FROM ' . CM_DB::t( 'modules' ) . " WHERE code IN ('" . implode( "','", array_map( 'esc_sql', array_keys( $map ) ) ) . "')", OBJECT_K ); // phpcs:ignore
+	$titles = $wpdb->get_results( 'SELECT code, titre FROM ' . CM_DB::bm() . " WHERE code IN ('" . implode( "','", array_map( 'esc_sql', array_keys( $map ) ) ) . "')", OBJECT_K ); // phpcs:ignore
 	$out    = array_fill_keys( cm_pro_zones(), array() );
 	ksort( $map );
 	foreach ( $map as $code => $zone ) {
@@ -187,7 +187,7 @@ function cm_color_modules( $p ) {
 	// Les maths gardent leur couleur : les modules de maths choisis, s'il y en a.
 	if ( ! empty( $p['maths'] ) ) {
 		$mods          = cm_modules_of( $p );
-		$out['maths'] = $mods ? (array) $wpdb->get_results( 'SELECT code, titre FROM ' . CM_DB::t( 'modules' ) . " WHERE zone = 'maths' AND code IN ('" . implode( "','", array_map( 'esc_sql', $mods ) ) . "') ORDER BY code", ARRAY_A ) : array(); // phpcs:ignore
+		$out['maths'] = $mods ? (array) $wpdb->get_results( 'SELECT code, titre FROM ' . CM_DB::bm() . ' WHERE ' . CM_DB::col( 'zone' ) . " = 'maths' AND code IN ('" . implode( "','", array_map( 'esc_sql', $mods ) ) . "') ORDER BY code", ARRAY_A ) : array(); // phpcs:ignore
 	}
 	return $out;
 }
