@@ -5,7 +5,8 @@
  * WordPress lit l'en-tête « Update URI » de l'extension et demande au filtre
  * update_plugins_github.com si une version plus récente existe. La dernière
  * « release » GitHub (avec logitour.zip) ou, à défaut, la dernière étiquette
- * vX.Y.Z fournit le numéro de version et l'archive à installer.
+ * vX.Y.Z, ou à défaut la version écrite dans logitour.php sur la branche main,
+ * fournit le numéro de version et l'archive à installer.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -15,7 +16,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 class CM_Updater {
 
 	const REPO  = 'logiprof/LogiTour';
-	const CACHE = 'logitour_github_release';
+	const CACHE  = 'logitour_github_release';
+	const BRANCH = 'main';
 
 	public static function init() {
 		add_filter( 'update_plugins_github.com', array( __CLASS__, 'check' ), 10, 4 );
@@ -45,7 +47,9 @@ class CM_Updater {
 	/**
 	 * Dernière version publiée sur GitHub, gardée 6 heures.
 	 * 1. Une « release » avec le fichier logitour.zip ;
-	 * 2. sinon l'étiquette vX.Y.Z la plus récente, installée depuis l'archive GitHub.
+	 * 2. l'étiquette vX.Y.Z la plus récente, installée depuis l'archive GitHub ;
+	 * 3. la version de logitour.php sur la branche main.
+	 * La plus récente des trois l'emporte.
 	 */
 	public static function release( $force = false ) {
 		$r = $force ? false : get_site_transient( self::CACHE );
@@ -86,12 +90,26 @@ class CM_Updater {
 				);
 			}
 		}
+		// 3. Sinon (ou si elle est plus récente) : la version écrite dans logitour.php sur la branche main.
+		$f = self::get( '/contents/logitour.php?ref=' . self::BRANCH );
+		if ( is_array( $f ) && ! empty( $f['content'] ) ) {
+			$php = base64_decode( str_replace( array( "\n", "\r" ), '', (string) $f['content'] ) );
+			if ( preg_match( '/^[ \t\/*#@]*Version:\s*([0-9][0-9.]*)/mi', (string) $php, $m ) && ( ! $r || version_compare( $m[1], $r['version'], '>' ) ) ) {
+				$r = array(
+					'version' => $m[1],
+					'package' => 'https://github.com/' . self::REPO . '/archive/refs/heads/' . self::BRANCH . '.zip',
+					'url'     => 'https://github.com/' . self::REPO . '/commits/' . self::BRANCH,
+					'notes'   => '',
+					'date'    => '',
+				);
+			}
+		}
 		// En cas d'échec, on réessaie dans 1 heure seulement.
 		set_site_transient( self::CACHE, $r ? $r : '', $r ? 6 * HOUR_IN_SECONDS : HOUR_IN_SECONDS );
 		return $r ? $r : null;
 	}
 
-	/** L'archive GitHub se décompresse dans « LogiTour-1.5.0 » : on la renomme « logitour ». */
+	/** L'archive GitHub se décompresse dans « LogiTour-main » : on la renomme « logitour ». */
 	public static function fix_folder( $source, $remote_source, $upgrader, $hook_extra = array() ) {
 		global $wp_filesystem;
 		if ( ( $hook_extra['plugin'] ?? '' ) !== plugin_basename( CM_FILE ) || ! $wp_filesystem ) {

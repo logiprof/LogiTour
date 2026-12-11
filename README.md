@@ -9,14 +9,15 @@ Jeu de révision en duo pour les logisticien·ne·s CFC (LogiProf). Un plateau A
 
 ## Mises à jour automatiques
 
-L’extension lit ce dépôt. Dès qu’une nouvelle étiquette `vX.Y.Z` (ou une version GitHub) est publiée ici, WordPress la propose dans **Extensions** et dans **Tableau de bord › Mises à jour**, comme pour une extension du répertoire officiel. Le lien « Rechercher une mise à jour », sous l’extension, force la vérification.
+L’extension surveille ce dépôt. Dès que le numéro `Version:` de `logitour.php` augmente sur la branche `main`, WordPress propose la mise à jour dans **Extensions** et dans **Tableau de bord › Mises à jour**, comme pour une extension du répertoire officiel (vérification toutes les 6 heures ; le lien « Rechercher une mise à jour », sous l’extension, force la vérification). L’archive GitHub est renommée en `logitour/` pendant l’installation, et les réglages et les parties sont conservés.
+
+Les versions GitHub avec `logitour.zip` et les étiquettes `vX.Y.Z` sont aussi reconnues : la plus récente des trois sources l’emporte.
 
 ## Publier une nouvelle version
 
 1. Augmentez le numéro dans l’en-tête de `logitour.php` (`Version:` et `CM_VERSION`) et dans `readme.txt` (`Stable tag`), puis ajoutez une ligne au journal des modifications.
-2. Poussez sur `main`.
-3. Poussez l’étiquette : `git tag v1.5.1 && git push origin v1.5.1`. C’est suffisant : les sites proposent la mise à jour dans les 6 heures.
-4. Facultatif : créez une version GitHub sur cette étiquette pour y écrire les notes ; le workflow y joint `logitour.zip`.
+2. Poussez sur `main`. C’est tout.
+3. Facultatif : créez une version GitHub pour y écrire les notes ; le workflow y joint `logitour.zip`.
 
 ## Espace enseignant
 
