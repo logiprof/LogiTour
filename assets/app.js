@@ -115,17 +115,17 @@
     var T = {
       home: { step: 0, t: 'Bienvenue dans LogiTour', p: [
         'Saisis le <b>code à 4 lettres</b> de ton plateau, donné par l’enseignant, ou scanne son QR code.',
-        'Plusieurs téléphones peuvent rejoindre le même plateau. Le <b>duo lecteur</b>, assis à gauche du duo qui joue, tient le téléphone qui tire les questions.'],
-        tip: 'Sur les autres téléphones, la réponse ne s’affiche que si l’on touche « Voir la réponse ».' },
+        '<b>Un seul téléphone par plateau.</b> Le <b>duo lecteur</b>, assis à gauche du duo qui joue, le tient et tire les questions. Il passe de main en main à chaque tour.'],
+        tip: 'Les autres téléphones restent rangés. Téléphone déchargé ? Un autre scanne le QR code : la partie reprend où elle en était.' },
       duos: { step: 0, t: 'Qui joue sur ce plateau ?', p: [
         'Écris les prénoms de chaque duo, dans l’ordre où vous êtes assis (sens des aiguilles d’une montre).',
         'L’appli suit ensuite la case de chaque duo, ses questions et ses réponses justes, et indique à qui c’est le tour.'],
-        tip: 'Un seul téléphone par plateau a besoin de le faire : les autres le voient aussitôt.' },
+        tip: 'Si vous changez de téléphone en cours de partie, les duos et leurs cases sont gardés.' },
       colors: { step: 1, t: 'Choisis la couleur de la case', p: [
         'L’appli indique <b>le duo dont c’est le tour</b> et entoure la couleur de sa case. Vérifie sur le plateau, puis touche la couleur.',
         'Case jaune hachurée ? Touche <b>Imprévu</b> et lis la carte.',
         'Pion au quai d’expédition ? C’est le <b>contrôle final</b> : l’enseignant choisit la couleur, la charge 3 est imposée.'].concat((S.zones || []).some(function (z) { return z.modules; }) ? ['Sous chaque couleur : les modules qu’elle couvre dans cette partie, choisis par ton enseignant.'] : []),
-        tip: 'Une question est en cours sur un autre téléphone ? « Voir la question » l’ouvre ici, sans sa réponse.' },
+        tip: 'Changement de téléphone en pleine question ? « Voir la question » la rouvre ici, sans sa réponse.' },
       charge: { step: 2, t: 'Le duo annonce sa charge', p: [
         'Le duo actif se concerte <b>' + esc(r.concertation) + ' secondes</b> au plus, puis annonce sa charge de 1 à 4.',
         'Touche la charge annoncée : <b>la question s’affiche aussitôt</b>. Elle ne change plus ensuite.'],
@@ -191,7 +191,7 @@
         '<ol class="cm-ol">' + li(1, 'Annonce ta charge', 'De 1 à 4. Plus tu charges, plus la question est difficile.') + li(2, 'Réponds en ' + esc(r.minuteur) + ' s', 'Le duo se concerte, un seul joueur répond.') + li(3, 'Avance… ou surcharge', 'Juste : tu avances d’autant de cases que ta charge. Faux : tu restes sur place.') + '</ol>' +
         '<div class="cm-goal"><b>But du jeu</b><span>Être le premier duo à atteindre le quai d’expédition, puis réussir le contrôle final.</span></div>' +
         '<div class="cm-facts"><div><b>2 à 4</b>duos par plateau</div><div><b>4 à 8</b>joueurs par plateau</div><div><b>' + esc(r.duree) + ' min</b>de jeu (réglable)</div><div><b>30</b>cases</div></div>'],
-      ['place', 'Mise en place', '<ul class="cm-ul"><li><b>Le plateau A3</b> : 30 cases sur 3 allées, du quai de réception (Départ) au quai d’expédition (Arrivée).</li><li><b>Un pion par duo</b> : un aimant, un bouchon, une mini-palette.</li><li><b>Un téléphone par plateau</b>, ouvert sur LogiTour avec le QR code du plateau. Aucune carte à imprimer.</li><li>Plus de 8 joueurs ? On installe plusieurs plateaux : chacun a son code.</li></ul>' +
+      ['place', 'Mise en place', '<ul class="cm-ul"><li><b>Le plateau A3</b> : 30 cases sur 3 allées, du quai de réception (Départ) au quai d’expédition (Arrivée).</li><li><b>Un pion par duo</b> : un aimant, un bouchon, une mini-palette.</li><li><b>Un seul téléphone par plateau</b>, ouvert sur LogiTour avec le QR code du plateau. Les autres téléphones restent rangés. Aucune carte à imprimer.</li><li>Plus de 8 joueurs ? On installe plusieurs plateaux : chacun a son code.</li></ul>' +
         '<h3>Les couleurs des cases</h3><div class="cm-legend">' + zones.map(function (z) { return '<div><i style="background:' + z[0] + '"></i><b>' + z[1] + '</b><span>' + z[2] + '</span></div>'; }).join('') +
         '<div><i class="hz"></i><b>Imprévu</b><span>une carte bonus, malus ou mini-défi</span></div></div>' + colorNote() +
         '<h3>En 4 gestes</h3><ol class="cm-ol">' + li(1, 'Les duos', 'Formez des duos, puis réunissez 2 à 4 duos autour de chaque plateau.') + li(2, 'Les pions', 'Posez-les sur le Départ, au quai de réception.') + li(3, 'L’appli', 'Un joueur scanne le QR code du plateau : l’appli rejoint la partie. Sans QR code, on tape le code de 4 lettres imprimé sur le plateau.') + li(4, 'C’est parti', 'L’appli demande les prénoms des duos et tire au sort celui qui commence. On joue ensuite dans le sens des aiguilles d’une montre.') + '</ol>'],
@@ -199,7 +199,7 @@
         '<ol class="cm-ol">' + li(1, 'Couleur', 'Le lecteur touche la couleur de la case du duo actif.') + li(2, 'Charge', 'Le duo actif se concerte ' + esc(r.concertation) + ' secondes, puis annonce sa charge de 1 à 4.') + li(3, 'Question', 'Le lecteur touche la charge : l’appli affiche aussitôt une question de ce niveau. Il la lit et lance le minuteur.') +
         li(4, 'Réponse', esc(r.minuteur) + ' secondes, une seule réponse. Dans le duo, le porte-parole change à chaque tour.') + li(5, 'Verdict', 'Le lecteur affiche la réponse. Juste : le pion avance d’autant de cases que la charge. Faux : surcharge, le pion reste.') + '</ol>' +
         '<p class="cm-note">L’appli suit la case de chaque duo et indique à qui c’est le tour. Aucune question ne revient pendant la partie, et le temps de jeu restant s’affiche sur l’écran des couleurs.</p>' +
-        '<h3>Plusieurs téléphones</h3><p>Tous les téléphones qui ont rejoint le plateau (QR code ou code) voient le tour en cours et peuvent ouvrir la question. La réponse ne s’affiche que sur le téléphone où l’on touche « Voir la réponse ».</p>'],
+        '<h3>Un seul téléphone</h3><p>On joue avec <b>un seul téléphone par plateau</b> : c’est lui qui tire les questions. Il passe au duo lecteur suivant à chaque tour, et la réponse reste cachée. Les autres téléphones restent rangés.</p><p>Téléphone déchargé ou verrouillé ? Un autre téléphone scanne le QR code du plateau : la partie reprend où elle en était, avec les duos et leurs cases.</p>'],
       ['charge', 'L’échelle de charge', '<p>Chaque question de la banque a un seul niveau. Plus la charge est haute, plus la question est difficile… et plus le pion avance si la réponse est juste. Faux : il reste sur place, quelle que soit la charge.</p><div class="cm-scale">' +
         lv.map(function (l) { return '<div><i style="background:' + LEVEL_BG[l[0]] + '">' + l[0] + '</i><div><b>' + l[1] + '</b><span>' + l[2] + '</span><q>' + l[3].replace(/[«»]/g, '').trim() + '</q></div></div>'; }).join('') +
         '</div><div class="cm-goal"><b>Le bon réflexe</b><span>Charge ce que tu sais vraiment. Bien s’évaluer fait autant gagner que bien répondre.</span></div>'],
