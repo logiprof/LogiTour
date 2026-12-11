@@ -236,7 +236,9 @@ class CM_DB {
 			$or = array( 'tc' );
 		}
 		$in   = "'" . implode( "','", $or ) . "'";
-		$part = $wpdb->prepare( "($alias_m.annee = %s AND $alias_m.orientation IN ($in))", (string) $annee ); // phpcs:ignore
+		// Une ou plusieurs années (« 1,2 »).
+		$yin  = "'" . implode( "','", cm_years( $annee ) ) . "'";
+		$part = "($alias_m.annee IN ($yin) AND $alias_m.orientation IN ($in))";
 		if ( $maths ) {
 			$part = "($part OR $alias_m.annee = 'all')";
 		}

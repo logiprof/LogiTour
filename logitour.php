@@ -2,7 +2,7 @@
 /**
  * Plugin Name: LogiTour – jeu de révision
  * Description: Application du jeu de plateau LogiTour : tirage de questions Sensei par couleur et par charge (1 à 4), sans répétition pendant la partie, sur smartphone en plein écran. Banque de 6 233 questions déjà classée (modules M101 à M809 et mathématiques).
- * Version: 1.6.0
+ * Version: 1.6.1
  * Author: LogiProf – Fontes Carlos
  * Text Domain: logitour
  * Requires at least: 6.5
@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'CM_VERSION', '1.6.0' );
+define( 'CM_VERSION', '1.6.1' );
 define( 'CM_FILE', __FILE__ );
 define( 'CM_DIR', plugin_dir_path( __FILE__ ) );
 define( 'CM_URL', plugin_dir_url( __FILE__ ) );
@@ -293,7 +293,20 @@ function cm_default_title( $annee, $orientations, $maths ) {
 	return 'Programme de ' . cm_year_label( $annee ) . ' · ' . implode( ' + ', $or ) . ( $maths ? ' + maths' : '' );
 }
 
+/** Années d'une partie : « 1,2 » → array( '1', '2' ). */
+function cm_years( $annee ) {
+	$y = array_values( array_intersect( array( '1', '2', '3' ), explode( ',', (string) $annee ) ) );
+	return $y ? $y : array( '1' );
+}
+
 function cm_year_label( $annee ) {
+	if ( false !== strpos( (string) $annee, ',' ) ) {
+		// Plusieurs années : « 1re et 2e années », « 1re, 2e et 3e années ».
+		$s    = array( '1' => '1re', '2' => '2e', '3' => '3e' );
+		$y    = array_map( function ( $v ) use ( $s ) { return $s[ $v ]; }, cm_years( $annee ) );
+		$last = array_pop( $y );
+		return ( $y ? implode( ', ', $y ) . ' et ' : '' ) . $last . ' année' . ( $y ? 's' : '' );
+	}
 	$labels = array(
 		'1'   => '1re année',
 		'2'   => '2e année',

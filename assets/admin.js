@@ -25,13 +25,19 @@
   titre.addEventListener('input', function () { touched = titre.value.trim() !== ''; });
   function opts() {
     return {
-      annee: (form.querySelector('[name="annee"]:checked') || {}).value || '1',
+      annee: Array.prototype.map.call(form.querySelectorAll('[name="annee[]"]:checked'), function (x) { return x.value; }),
       or: Array.prototype.map.call(form.querySelectorAll('[name="orientations[]"]:checked'), function (i) { return i.value; }),
       maths: form.querySelector('[name="maths"]').checked,
       choix: (form.querySelector('[name="mods_mode"]:checked') || {}).value === 'choix'
     };
   }
-  function inBank(m, o) { return (m.annee === o.annee && o.or.indexOf(m.orientation) > -1) || (o.maths && m.annee === 'all'); }
+  function inBank(m, o) { return (o.annee.indexOf(m.annee) > -1 && o.or.indexOf(m.orientation) > -1) || (o.maths && m.annee === 'all'); }
+  // « 1re année », « 1re et 2e années », « 1re, 2e et 3e années »
+  function yearsLabel(y) {
+    if (y.length < 2) return D.years[y[0] || '1'];
+    var s = { '1': '1re', '2': '2e', '3': '3e' }, l = y.map(function (v) { return s[v]; }), last = l.pop();
+    return l.join(', ') + ' et ' + last + ' années';
+  }
   var checked = {};
   function drawMods(o) {
     var box = document.getElementById('cm-mods'), list = document.getElementById('cm-mods-list');
@@ -128,13 +134,15 @@
     var w = document.getElementById('cm-mx-warn');
     if (low) { w.hidden = false; w.textContent = low + ' case' + (low > 1 ? 's ont' : ' a') + ' moins de 6 questions : ' + (sel ? 'une couleur vide pioche dans les autres couleurs, à la même charge.' : 'l’appli y reprendra les questions tirées il y a le plus longtemps, ou proposera une autre charge si la case est vide.'); } else { w.hidden = true; }
     if (!touched) {
-      var t = 'Programme de ' + D.years[o.annee] + ' · ' + (o.or.length ? o.or : ['tc']).map(function (x) { return D.ors[x]; }).join(' + ') + (o.maths ? ' + maths' : '');
-      if (sel) { var k = Object.keys(sel); if (k.length && k.length <= 4) t = D.years[o.annee] + ' · ' + k.join(', '); }
+      var t = 'Programme de ' + yearsLabel(o.annee) + ' · ' + (o.or.length ? o.or : ['tc']).map(function (x) { return D.ors[x]; }).join(' + ') + (o.maths ? ' + maths' : '');
+      if (sel) { var k = Object.keys(sel); if (k.length && k.length <= 4) t = yearsLabel(o.annee) + ' · ' + k.join(', '); }
       titre.value = t;
     }
   }
   form.addEventListener('change', function (e) {
     var t = e.target, k = t.name && t.name.match(/^couleurs\[(.+)\]$/);
+    // Au moins une année reste cochée.
+    if (t.name === 'annee[]' && !form.querySelector('[name="annee[]"]:checked')) t.checked = true;
     if (k) manual[k[1]] = t.value;
     draw();
   });

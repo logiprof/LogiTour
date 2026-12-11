@@ -588,9 +588,9 @@ class CM_Admin {
 		echo '<p><label for="cm-nom">Nom</label><input id="cm-nom" name="nom" type="text" class="regular-text" placeholder="LOG2B – révision avant l’examen" required></p>';
 		echo '<fieldset><legend>Banque de questions</legend><div class="cm-seg">';
 		foreach ( array( '1' => '1re année', '2' => '2e année', '3' => '3e année' ) as $v => $l ) {
-			echo '<label><input type="radio" name="annee" value="' . esc_attr( $v ) . '"' . checked( $v, '1', false ) . '><span>' . esc_html( $l ) . '</span></label>';
+			echo '<label><input type="checkbox" name="annee[]" value="' . esc_attr( $v ) . '"' . checked( $v, '1', false ) . '><span>' . esc_html( $l ) . '</span></label>';
 		}
-		echo '</div></fieldset><fieldset><legend>Modules inclus</legend>';
+		echo '</div><p class="description">Une ou plusieurs années : cochez-en autant que vous voulez.</p></fieldset><fieldset><legend>Modules inclus</legend>';
 		echo '<label class="cm-check"><input type="checkbox" name="orientations[]" value="tc" checked> Tronc commun</label>';
 		echo '<label class="cm-check"><input type="checkbox" name="orientations[]" value="stockage"> Orientation stockage</label>';
 		echo '<label class="cm-check"><input type="checkbox" name="maths" value="1" checked> Maths <span class="cm-muted">· commun aux 3 années</span></label></fieldset>';
@@ -653,7 +653,7 @@ class CM_Admin {
 		global $wpdb;
 		self::check( 'cm_create' );
 		$nom    = sanitize_text_field( wp_unslash( $_POST['nom'] ?? '' ) );
-		$annee  = in_array( $_POST['annee'] ?? '1', array( '1', '2', '3' ), true ) ? $_POST['annee'] : '1'; // phpcs:ignore
+		$annee  = implode( ',', cm_years( implode( ',', array_map( 'sanitize_key', (array) ( $_POST['annee'] ?? array( '1' ) ) ) ) ) ); // phpcs:ignore
 		$or     = array_intersect( array_map( 'sanitize_key', (array) ( $_POST['orientations'] ?? array() ) ), array( 'tc', 'stockage' ) );
 		$or     = $or ? $or : array( 'tc' );
 		$maths  = empty( $_POST['maths'] ) ? 0 : 1;
