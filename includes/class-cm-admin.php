@@ -9,6 +9,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class CM_Admin {
 
+	/** Jours passés dans la corbeille avant l'effacement définitif. */
+	const BIN_DAYS = 30;
+
 	public static function init() {
 		add_action( 'admin_menu', array( __CLASS__, 'menu' ) );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'assets' ) );
@@ -19,6 +22,9 @@ class CM_Admin {
 		add_action( 'admin_post_cm_titre', array( __CLASS__, 'save_title' ) );
 		add_action( 'admin_post_cm_relancer', array( __CLASS__, 'relancer' ) );
 		add_action( 'admin_post_cm_reset', array( __CLASS__, 'reinitialiser' ) );
+		add_action( 'admin_post_cm_trash', array( __CLASS__, 'trash' ) );
+		add_action( 'admin_post_cm_restore', array( __CLASS__, 'restore' ) );
+		add_action( 'admin_post_cm_purge', array( __CLASS__, 'purge' ) );
 		add_action( 'admin_post_cm_print', array( __CLASS__, 'print_boards' ) );
 		add_action( 'admin_post_cm_save_bank', array( __CLASS__, 'save_bank' ) );
 		add_action( 'admin_post_cm_save_modules', array( __CLASS__, 'save_modules' ) );
@@ -189,6 +195,9 @@ class CM_Admin {
 		$etat   = sanitize_key( $_GET['etat'] ?? '' ); // phpcs:ignore
 		$search = sanitize_text_field( wp_unslash( $_GET['s'] ?? '' ) ); // phpcs:ignore
 		$where  = array( '1=1' );
+		$bin    = 'corbeille' === $etat;
+		self::purge_old();
+		$where[] = $bin ? 'p.supprime IS NOT NULL' : 'p.supprime IS NULL';
 		// Chaque enseignant ne voit que ses parties ; un administrateur peut afficher toutes les parties.
 		if ( ! cm_is_admin() ) {
 			$where[] = $wpdb->prepare( 'p.auteur = %d', get_current_user_id() );
@@ -210,7 +219,7 @@ class CM_Admin {
 		$total = (int) $wpdb->get_var( "SELECT COUNT(*) FROM (SELECT p.groupe $base) x" ); // phpcs:ignore
 		$per   = 20;
 		$paged = max( 1, (int) ( $_GET['paged'] ?? 1 ) ); // phpcs:ignore
-		$rows  = $wpdb->get_results( $wpdb->prepare( "SELECT p.groupe, MIN(p.nom) AS nom, MIN(p.titre) AS titre, MIN(p.annee) AS annee, MIN(p.orientations) AS orientations, MAX(p.maths) AS maths, MIN(p.modules) AS modules, MIN(p.duree) AS duree, MIN(p.created) AS created, MAX(p.expires) AS expires, COUNT(*) AS tables, MIN(p.statut) AS statut, MAX(p.auteur) AS auteur $base ORDER BY created DESC LIMIT %d OFFSET %d", $per, ( $paged - 1 ) * $per ), ARRAY_A ); // phpcs:ignore
+		$rows  = $wpdb->get_results( $wpdb->prepare( "SELECT p.groupe, MAX(p.supprime) AS supprime, MIN(p.nom) AS nom, MIN(p.titre) AS titre, MIN(p.annee) AS annee, MIN(p.orientations) AS orientations, MAX(p.maths) AS maths, MIN(p.modules) AS modules, MIN(p.duree) AS duree, MIN(p.created) AS created, MAX(p.expires) AS expires, COUNT(*) AS tables, MIN(p.statut) AS statut, MAX(p.auteur) AS auteur $base ORDER BY created DESC LIMIT %d OFFSET %d", $per, ( $paged - 1 ) * $per ), ARRAY_A ); // phpcs:ignore
 		$stats = array();
 		if ( $rows ) {
 			$in    = "'" . implode( "','", array_map( 'esc_sql', wp_list_pluck( $rows, 'groupe' ) ) ) . "'";
@@ -222,11 +231,15 @@ class CM_Admin {
 		if ( cm_is_admin() ) {
 			echo '<select name="qui" aria-label="Auteur"><option value="moi"' . selected( $qui, 'moi', false ) . '>Mes parties</option><option value="tous"' . selected( $qui, 'tous', false ) . '>Toutes les parties (administrateur)</option></select>';
 		}
-		echo '<select name="etat" aria-label="État"><option value="">En cours et terminées</option><option value="cours"' . selected( $etat, 'cours', false ) . '>En cours</option><option value="finies"' . selected( $etat, 'finies', false ) . '>Terminées</option></select>';
+		echo '<select name="etat" aria-label="État"><option value="">En cours et terminées</option><option value="cours"' . selected( $etat, 'cours', false ) . '>En cours</option><option value="finies"' . selected( $etat, 'finies', false ) . '>Terminées</option><option value="corbeille"' . selected( $etat, 'corbeille', false ) . '>Corbeille</option></select>';
 		echo '<input type="search" name="s" value="' . esc_attr( $search ) . '" placeholder="Nom, titre ou module"><button class="button">Filtrer</button></form>';
-		echo '<a class="button button-primary cm-yellow" href="' . esc_url( self::link( 'nouvelle' ) ) . '">Nouvelle partie</a></div>';
+		$nbin = self::bin_count();
+		echo '<div class="cm-head-actions">' . ( $bin ? '<a class="button" href="' . esc_url( self::link( 'parties' ) ) . '">← Retour aux parties</a>' : '<a class="button cm-bin-link" href="' . esc_url( self::link( 'parties', array( 'etat' => 'corbeille' ) ) ) . '">' . self::icon_bin() . 'Corbeille' . ( $nbin ? ' (' . $nbin . ')' : '' ) . '</a>' ) . ' <a class="button button-primary cm-yellow" href="' . esc_url( self::link( 'nouvelle' ) ) . '">Nouvelle partie</a></div></div>'; // phpcs:ignore
+		if ( $bin ) {
+			echo '<p class="cm-bin-note">' . self::icon_bin() . 'Les parties supprimées restent ' . self::BIN_DAYS . ' jours dans la corbeille, puis sont effacées définitivement. Tant qu’elles y sont, leurs codes ne fonctionnent plus ; « Restaurer » les remet dans « Mes parties de jeu », avec leurs résultats.</p>'; // phpcs:ignore
+		}
 		if ( ! $rows ) {
-			echo '<p class="cm-muted">Aucune partie' . ( $search || $etat ? ' pour ces filtres.' : ' pour le moment : créez-en une avec « Nouvelle partie ».' ) . '</p></div></div>';
+			echo '<p class="cm-muted">' . ( $bin ? 'La corbeille est vide.' : 'Aucune partie' . ( $search || $etat ? ' pour ces filtres.' : ' pour le moment : créez-en une avec « Nouvelle partie ».' ) ) . '</p></div></div>';
 			return;
 		}
 		echo '<table class="widefat striped cm-table cm-list"><thead><tr><th>Partie</th><th>Programme</th><th>Plateaux</th><th>Résultats</th><th>État</th><th>Actions</th></tr></thead><tbody>';
@@ -245,6 +258,12 @@ class CM_Admin {
 			echo '<td>' . (int) $g['tables'] . '<br><span class="cm-muted">' . (int) $g['duree'] . ' min</span></td>';
 			echo '<td>' . ( $q ? '<strong>' . round( 100 * $j / $q ) . ' %</strong> de réussite<br><span class="cm-muted">' . $j . ' juste' . ( $j > 1 ? 's' : '' ) . ' sur ' . $q . ' question' . ( $q > 1 ? 's' : '' ) . ( $nd ? ' · ' . $nd . ' duos' : '' ) . '</span>' : '<span class="cm-muted">Pas encore jouée</span>' ) . '</td>';
 			$archived = 'archive' === $g['statut'];
+			if ( $g['supprime'] ) {
+				$left = max( 0, self::BIN_DAYS - (int) floor( ( time() - strtotime( $g['supprime'] . ' UTC' ) ) / DAY_IN_SECONDS ) );
+				echo '<td><span class="cm-pill" style="background:#b04a34">Supprimée</span><br><span class="cm-muted" style="font-size:12px">le ' . esc_html( get_date_from_gmt( $g['supprime'], 'd.m.Y' ) ) . ' · effacée dans ' . $left . ' jour' . ( $left > 1 ? 's' : '' ) . '</span></td>';
+				echo '<td class="cm-row-actions">' . self::restore_form( $g['groupe'] ) . self::purge_form( $g['groupe'], $g['nom'] ) . '</td></tr>'; // phpcs:ignore
+				continue;
+			}
 			echo '<td>' . ( $archived ? '<span class="cm-pill" style="background:#8b95a1">Archivée</span><br><span class="cm-muted" style="font-size:12px">classe précédente</span>' : ( $active ? '<span class="cm-pill" style="background:#067030">En cours</span>' : '<span class="cm-pill" style="background:#5b6672">Terminée</span>' ) ) . '</td>';
 			echo '<td class="cm-row-actions"><a class="button" href="' . esc_url( $link ) . '">Résultats</a>';
 			if ( ! $archived ) {
@@ -253,7 +272,7 @@ class CM_Admin {
 			}
 			echo '<details class="cm-relance"><summary class="button">Dupliquer</summary><form method="post" action="' . esc_url( self::post_url() ) . '">';
 			wp_nonce_field( 'cm_relancer' );
-			echo '<input type="hidden" name="action" value="cm_relancer"><input type="hidden" name="groupe" value="' . esc_attr( $g['groupe'] ) . '"><label>Nom de la nouvelle partie<input type="text" name="nom" value="' . esc_attr( $g['nom'] ) . ' – autre classe"></label><span class="cm-muted">Mêmes réglages, mais nouveaux codes : il faudra imprimer de nouveaux plateaux. Pour réutiliser les plateaux déjà imprimés, choisissez plutôt « Réinitialiser ».</span><button class="button button-primary">Créer la copie</button></form></details></td></tr>';
+			echo '<input type="hidden" name="action" value="cm_relancer"><input type="hidden" name="groupe" value="' . esc_attr( $g['groupe'] ) . '"><label>Nom de la nouvelle partie<input type="text" name="nom" value="' . esc_attr( $g['nom'] ) . ' – autre classe"></label><span class="cm-muted">Mêmes réglages, mais nouveaux codes : il faudra imprimer de nouveaux plateaux. Pour réutiliser les plateaux déjà imprimés, choisissez plutôt « Réinitialiser ».</span><button class="button button-primary">Créer la copie</button></form></details>' . self::trash_form( $g['groupe'], $active ) . '</td></tr>';
 		}
 		echo '</tbody></table>';
 		$pages = (int) ceil( $total / $per );
@@ -277,6 +296,99 @@ class CM_Admin {
 		$h .= '<input type="hidden" name="action" value="cm_reset"><input type="hidden" name="groupe" value="' . esc_attr( $groupe ) . '"><label>Nom pour la nouvelle classe<input type="text" name="nom" value="' . esc_attr( $nom ) . '"></label>';
 		$h .= '<span class="cm-muted">Mêmes codes et QR codes : les plateaux déjà imprimés resservent. Pions au Départ, duos et chrono remis à zéro ; les résultats actuels sont archivés.</span><button class="button button-primary">Réinitialiser la partie</button></form></details>';
 		return $h;
+	}
+
+	/* ---------- Corbeille ---------- */
+
+	private static function icon_bin() {
+		return '<svg class="cm-bin-ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"/></svg>';
+	}
+
+	/** Nombre de parties dans la corbeille de l'enseignant (toutes pour un administrateur qui affiche tout). */
+	private static function bin_count() {
+		global $wpdb;
+		$w = 'supprime IS NOT NULL';
+		if ( ! cm_is_admin() ) {
+			$w .= $wpdb->prepare( ' AND auteur = %d', get_current_user_id() );
+		} elseif ( 'tous' !== sanitize_key( $_GET['qui'] ?? 'moi' ) ) { // phpcs:ignore
+			$w .= $wpdb->prepare( ' AND (auteur = %d OR auteur = 0)', get_current_user_id() );
+		}
+		return (int) $wpdb->get_var( 'SELECT COUNT(DISTINCT groupe) FROM ' . CM_DB::t( 'parties' ) . ' WHERE ' . $w ); // phpcs:ignore
+	}
+
+	private static function group_form( $action, $groupe, $inner ) {
+		return '<form method="post" action="' . esc_url( self::post_url() ) . '">' . wp_nonce_field( $action, '_wpnonce', true, false ) . '<input type="hidden" name="action" value="' . esc_attr( $action ) . '"><input type="hidden" name="groupe" value="' . esc_attr( $groupe ) . '">' . $inner . '</form>';
+	}
+
+	/** « Supprimer » : envoie la partie dans la corbeille, après confirmation. */
+	private static function trash_form( $groupe, $active ) {
+		$h  = '<details class="cm-relance cm-trash"><summary class="button cm-danger">Supprimer</summary>';
+		$h .= self::group_form( 'cm_trash', $groupe, '<span><strong>Mettre cette partie à la corbeille ?</strong></span><span class="cm-muted">' . ( $active ? 'Elle est en cours : ses codes cesseront aussitôt de fonctionner. ' : '' ) . 'Vous pourrez la restaurer pendant ' . self::BIN_DAYS . ' jours, avec ses résultats.</span><button class="button button-primary cm-danger-fill">Mettre à la corbeille</button>' );
+		return $h . '</details>';
+	}
+
+	private static function restore_form( $groupe ) {
+		return self::group_form( 'cm_restore', $groupe, '<button class="button button-primary">Restaurer</button>' );
+	}
+
+	/** « Supprimer définitivement » : irréversible, on demande de confirmer. */
+	private static function purge_form( $groupe, $nom ) {
+		$h  = '<details class="cm-relance cm-trash"><summary class="button cm-danger">Supprimer définitivement</summary>';
+		$h .= self::group_form( 'cm_purge', $groupe, '<span><strong>Effacer « ' . esc_html( $nom ) . ' » pour toujours ?</strong></span><span class="cm-muted">La partie, ses duos et ses résultats seront effacés. Impossible de revenir en arrière.</span><button class="button button-primary cm-danger-fill">Effacer définitivement</button>' );
+		return $h . '</details>';
+	}
+
+	public static function trash() {
+		global $wpdb;
+		self::check( 'cm_trash' );
+		$g = sanitize_key( wp_unslash( $_POST['groupe'] ?? '' ) );
+		$rows = self::own_group( $g );
+		$wpdb->query( $wpdb->prepare( 'UPDATE ' . CM_DB::t( 'parties' ) . ' SET supprime = %s WHERE groupe = %s', gmdate( 'Y-m-d H:i:s' ), $g ) ); // phpcs:ignore
+		self::go_to( 'parties', array( 'cm_msg' => rawurlencode( '« ' . $rows[0]['nom'] . ' » est dans la corbeille. Vous pouvez la restaurer pendant ' . self::BIN_DAYS . ' jours.' ) ) );
+	}
+
+	public static function restore() {
+		global $wpdb;
+		self::check( 'cm_restore' );
+		$g = sanitize_key( wp_unslash( $_POST['groupe'] ?? '' ) );
+		$rows = self::own_group( $g );
+		$wpdb->query( $wpdb->prepare( 'UPDATE ' . CM_DB::t( 'parties' ) . ' SET supprime = NULL WHERE groupe = %s', $g ) ); // phpcs:ignore
+		$active = 'active' === $rows[0]['statut'] && strtotime( $rows[0]['expires'] . ' UTC' ) > time();
+		self::go_to( 'partie', array( 'groupe' => $g, 'cm_msg' => rawurlencode( 'Partie restaurée.' . ( $active || 'archive' === $rows[0]['statut'] ? '' : ' Pour la rejouer, cliquez sur « Réinitialiser » : les mêmes plateaux resservent.' ) ) ) );
+	}
+
+	public static function purge() {
+		self::check( 'cm_purge' );
+		$g    = sanitize_key( wp_unslash( $_POST['groupe'] ?? '' ) );
+		$rows = self::own_group( $g );
+		if ( empty( $rows[0]['supprime'] ) ) {
+			wp_die( 'Mettez d’abord la partie à la corbeille.', 'LogiTour', array( 'response' => 400 ) );
+		}
+		self::delete_groups( array( $g ) );
+		self::go_to( 'parties', array( 'etat' => 'corbeille', 'cm_msg' => rawurlencode( '« ' . $rows[0]['nom'] . ' » a été effacée définitivement.' ) ) );
+	}
+
+	/** Efface les parties restées plus de BIN_DAYS jours dans la corbeille. */
+	public static function purge_old() {
+		global $wpdb;
+		$limit = gmdate( 'Y-m-d H:i:s', time() - self::BIN_DAYS * DAY_IN_SECONDS );
+		$old   = $wpdb->get_col( $wpdb->prepare( 'SELECT DISTINCT groupe FROM ' . CM_DB::t( 'parties' ) . ' WHERE supprime IS NOT NULL AND supprime < %s', $limit ) ); // phpcs:ignore
+		if ( $old ) {
+			self::delete_groups( $old );
+		}
+	}
+
+	private static function delete_groups( $groupes ) {
+		global $wpdb;
+		$tp  = CM_DB::t( 'parties' );
+		$gin = "'" . implode( "','", array_map( 'esc_sql', $groupes ) ) . "'";
+		$ids = array_map( 'intval', $wpdb->get_col( "SELECT id FROM $tp WHERE groupe IN ($gin)" ) ); // phpcs:ignore
+		if ( $ids ) {
+			$in = implode( ',', $ids );
+			$wpdb->query( 'DELETE FROM ' . CM_DB::t( 'tirages' ) . " WHERE partie_id IN ($in)" ); // phpcs:ignore
+			$wpdb->query( 'DELETE FROM ' . CM_DB::t( 'duos' ) . " WHERE partie_id IN ($in)" ); // phpcs:ignore
+			$wpdb->query( "DELETE FROM $tp WHERE id IN ($in)" ); // phpcs:ignore
+		}
 	}
 
 	public static function reinitialiser() {
@@ -648,6 +760,12 @@ window.addEventListener("afterprint", fit);
 		}
 		$p      = $tables[0];
 		$active = 'active' === $p['statut'] && strtotime( $p['expires'] . ' UTC' ) > time();
+		if ( $p['supprime'] ) {
+			self::header( $p['nom'], 'Partie dans la corbeille' );
+			echo '<p><a href="' . esc_url( self::link( 'parties', array( 'etat' => 'corbeille' ) ) ) . '">← Corbeille</a></p>';
+			echo '<div class="cm-card cm-bin-card"><h2>' . self::icon_bin() . 'Cette partie est dans la corbeille</h2><p class="cm-muted">Supprimée le ' . esc_html( get_date_from_gmt( $p['supprime'], 'd.m.Y à H:i' ) ) . '. Ses codes ne fonctionnent plus. Elle sera effacée définitivement ' . self::BIN_DAYS . ' jours après sa suppression.</p><div class="cm-row-actions">' . self::restore_form( $groupe ) . self::purge_form( $groupe, $p['nom'] ) . '</div></div></div>'; // phpcs:ignore
+			return;
+		}
 		self::header( $p['nom'], cm_year_label( $p['annee'] ) . ' · ' . implode( ' + ', array_map( 'cm_orientation_label', explode( ',', $p['orientations'] ) ) ) . ( $p['maths'] ? ' + maths' : '' ) );
 		echo '<p><a href="' . esc_url( self::link( 'parties' ) ) . '">← Mes parties de jeu</a></p>';
 
@@ -777,7 +895,9 @@ window.addEventListener("afterprint", fit);
 			}
 			echo '</tbody></table>';
 		}
-		echo '</div></div>';
+		echo '</div>';
+		echo '<div class="cm-card cm-bin-card"><div class="cm-card-head"><div><h2>Supprimer la partie</h2><p class="cm-muted" style="margin:4px 0 0">Elle part dans la corbeille ' . self::BIN_DAYS . ' jours : vous pourrez la restaurer avec ses résultats.</p></div>' . self::trash_form( $groupe, $active ) . '</div></div>'; // phpcs:ignore
+		echo '</div>';
 	}
 
 	public static function export_bilan() {

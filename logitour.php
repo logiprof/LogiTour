@@ -2,7 +2,7 @@
 /**
  * Plugin Name: LogiTour – jeu de révision
  * Description: Application du jeu de plateau LogiTour : tirage de questions Sensei par couleur et par charge (1 à 4), sans répétition pendant la partie, sur smartphone en plein écran. Banque de 6 233 questions déjà classée (modules M101 à M809 et mathématiques).
- * Version: 1.5.0
+ * Version: 1.5.1
  * Author: LogiProf – Fontes Carlos
  * Text Domain: logitour
  * Requires at least: 6.5
@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'CM_VERSION', '1.5.0' );
+define( 'CM_VERSION', '1.5.1' );
 define( 'CM_FILE', __FILE__ );
 define( 'CM_DIR', plugin_dir_path( __FILE__ ) );
 define( 'CM_URL', plugin_dir_url( __FILE__ ) );

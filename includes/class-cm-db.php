@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class CM_DB {
 
-	const DB_VERSION = '7';
+	const DB_VERSION = '8';
 
 	public static function t( $name ) {
 		global $wpdb;
@@ -86,6 +86,7 @@ class CM_DB {
 			titre varchar(190) NOT NULL DEFAULT '',
 			auteur bigint(20) unsigned NOT NULL DEFAULT 0,
 			modules text,
+			supprime datetime DEFAULT NULL,
 			debut datetime DEFAULT NULL,
 			created datetime NOT NULL,
 			expires datetime NOT NULL,
@@ -200,7 +201,7 @@ class CM_DB {
 	public static function partie_by( $field, $value ) {
 		global $wpdb;
 		$field = 'code' === $field ? 'code' : 'token';
-		$row   = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM ' . self::t( 'parties' ) . " WHERE $field = %s AND statut <> 'archive' ORDER BY id DESC LIMIT 1", $value ), ARRAY_A ); // phpcs:ignore
+		$row   = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM ' . self::t( 'parties' ) . " WHERE $field = %s AND statut <> 'archive' AND supprime IS NULL ORDER BY id DESC LIMIT 1", $value ), ARRAY_A ); // phpcs:ignore
 		if ( ! $row ) {
 			return null;
 		}

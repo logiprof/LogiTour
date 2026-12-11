@@ -118,3 +118,18 @@
 .cm-reset-card { border-left: 6px solid var(--green); }
 .cm-reset-card .cm-card-head { align-items: flex-start; }
 .cm-relance + .cm-relance { margin-left: 4px; }
+
+/* Corbeille */
+.cm-head-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.cm-bin-link { display: inline-flex !important; align-items: center; gap: 6px; }
+.cm-bin-ico { flex-shrink: 0; vertical-align: -3px; }
+.cm-danger { color: #b04a34 !important; border-color: #b04a34 !important; }
+.cm-danger:hover, .cm-danger:focus { background: #fbeee9 !important; }
+.cm-danger-fill { background: #b04a34 !important; border-color: #b04a34 !important; color: #fff !important; }
+.cm-danger-fill:hover, .cm-danger-fill:focus { background: #8f3a28 !important; }
+.cm-bin-note { display: flex; gap: 8px; align-items: flex-start; background: #fbeee9; border: 1px solid #ebc8bd; border-radius: 8px; padding: 10px 12px; color: #7a3322; margin: 0 0 14px; }
+.cm-bin-note .cm-bin-ico { margin-top: 2px; }
+.cm-row-actions > form { display: inline-block; margin: 0; }
+.cm-bin-card h2 { display: flex; align-items: center; gap: 8px; }
+.cm-bin-card .cm-row-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.lt-guide h3 { font-size: 15px; margin: 20px 0 6px; color: #313a45; }

@@ -1,7 +1,7 @@
 === LogiTour – jeu de révision ===
 Requires at least: 6.5
 Requires PHP: 8.1
-Stable tag: 1.5.0
+Stable tag: 1.5.1
 
 Application du jeu de plateau LogiTour pour les apprentis logisticiens CFC.
 
@@ -32,6 +32,9 @@ Les questions restent dans Sensei LMS : le plugin les lit sans jamais les modifi
 Le détail est dans LogiTour › Guide de l'enseignant.
 
 == Changelog ==
+
+= 1.5.1 =
+* Supprimer une partie : elle part dans une corbeille 30 jours (Restaurer ou Supprimer définitivement), puis elle est effacée automatiquement.
 
 = 1.5.0 =
 * Espace enseignant sur une page du site : code court [logitour_enseignant], réservé aux enseignants de logistique et aux administrateurs ; parties privées. Fiche des règles A4. Guide de l'enseignant réécrit.

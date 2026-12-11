@@ -62,6 +62,9 @@ class CM_Shortcode {
 			'cm_titre'    => 'save_title',
 			'cm_relancer' => 'relancer',
 			'cm_reset'    => 'reinitialiser',
+			'cm_trash'    => 'trash',
+			'cm_restore'  => 'restore',
+			'cm_purge'    => 'purge',
 		);
 		$a = sanitize_key( wp_unslash( $_POST['action'] ) ); // phpcs:ignore
 		if ( isset( $map[ $a ] ) ) {
