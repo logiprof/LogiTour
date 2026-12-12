@@ -1,0 +1,122 @@
+[
+ {
+  "fr": "Livraison express",
+  "fr_texte": "Le camion arrive en avance : ton duo avance de 2 cases.",
+  "titre": "Expresslieferung",
+  "texte": "Der Lastwagen kommt zu früh: Dein Duo rückt 2 Felder vor."
+ },
+ {
+  "fr": "Inventaire parfait",
+  "fr_texte": "Zéro écart à l'inventaire tournant : avance de 1 case.",
+  "titre": "Perfekte Inventur",
+  "texte": "Null Abweichungen bei der rollenden Inventur: 1 Feld vorrücken."
+ },
+ {
+  "fr": "Quai libéré",
+  "fr_texte": "Le quai se libère plus tôt que prévu : avance de 2 cases.",
+  "titre": "Rampe frei",
+  "texte": "Die Rampe wird früher als geplant frei: 2 Felder vorrücken."
+ },
+ {
+  "fr": "Client satisfait",
+  "fr_texte": "Le client félicite ton duo pour la préparation : avance de 1 case.",
+  "titre": "Zufriedene Kundschaft",
+  "texte": "Die Kundschaft lobt dein Duo für die Kommissionierung: 1 Feld vorrücken."
+ },
+ {
+  "fr": "Palette bien filmée",
+  "fr_texte": "Ta palette arrive intacte malgré la route : avance de 2 cases.",
+  "titre": "Gut gestretchte Palette",
+  "texte": "Deine Palette kommt trotz der Fahrt unversehrt an: 2 Felder vorrücken."
+ },
+ {
+  "fr": "Rangement FIFO",
+  "fr_texte": "Ton stock tourne parfaitement : avance de 1 case.",
+  "titre": "FIFO-Einlagerung",
+  "texte": "Dein Lager dreht perfekt: 1 Feld vorrücken."
+ },
+ {
+  "fr": "Chariot en panne",
+  "fr_texte": "La batterie est à plat en pleine allée : recule de 2 cases.",
+  "titre": "Stapler defekt",
+  "texte": "Die Batterie ist mitten im Gang leer: 2 Felder zurück."
+ },
+ {
+  "fr": "Erreur de picking",
+  "fr_texte": "Mauvais article dans le colis : recule de 1 case.",
+  "titre": "Kommissionierfehler",
+  "texte": "Falscher Artikel im Paket: 1 Feld zurück."
+ },
+ {
+  "fr": "Bon de livraison égaré",
+  "fr_texte": "Impossible de contrôler la livraison : recule de 2 cases.",
+  "titre": "Lieferschein verloren",
+  "texte": "Die Lieferung kann nicht kontrolliert werden: 2 Felder zurück."
+ },
+ {
+  "fr": "Allée encombrée",
+  "fr_texte": "Une palette bloque le passage : recule de 1 case.",
+  "titre": "Gang versperrt",
+  "texte": "Eine Palette blockiert den Durchgang: 1 Feld zurück."
+ },
+ {
+  "fr": "Colis endommagé",
+  "fr_texte": "Réserve à noter sur le bon : recule de 1 case.",
+  "titre": "Beschädigtes Paket",
+  "texte": "Vorbehalt auf dem Lieferschein notieren: 1 Feld zurück."
+ },
+ {
+  "fr": "Surcharge du rayonnage",
+  "fr_texte": "Le rayonnage dépasse sa charge admissible : recule de 2 cases.",
+  "titre": "Regal überladen",
+  "texte": "Das Regal überschreitet seine zulässige Last: 2 Felder zurück."
+ },
+ {
+  "fr": "Pictogramme mystère",
+  "fr_texte": "Le formateur montre un pictogramme de danger : nomme-le en 30 s. Réussi : avance de 2 cases.",
+  "titre": "Geheimes Piktogramm",
+  "texte": "Die Lehrperson zeigt ein Gefahrenpiktogramm: Benenne es in 30 s. Geschafft: 2 Felder vorrücken."
+ },
+ {
+  "fr": "Calcul éclair",
+  "fr_texte": "Une palette de 120 × 80 cm sur 1,5 m de haut : volume en 30 s ? Réussi : avance de 2 cases.",
+  "titre": "Blitzrechnung",
+  "texte": "Eine Palette 120 × 80 cm, 1,5 m hoch: Volumen in 30 s? Geschafft: 2 Felder vorrücken."
+ },
+ {
+  "fr": "Sigle express",
+  "fr_texte": "Que signifie FIFO ? Réponse en 10 s. Réussi : avance de 1 case.",
+  "titre": "Abkürzung express",
+  "texte": "Was bedeutet FIFO? Antwort in 10 s. Geschafft: 1 Feld vorrücken."
+ },
+ {
+  "fr": "Trois documents",
+  "fr_texte": "Cite trois documents d'une livraison en 30 s. Réussi : avance de 2 cases.",
+  "titre": "Drei Dokumente",
+  "texte": "Nenne drei Dokumente einer Lieferung in 30 s. Geschafft: 2 Felder vorrücken."
+ },
+ {
+  "fr": "Équipement de protection",
+  "fr_texte": "Cite quatre EPI de l'entrepôt en 30 s. Réussi : avance de 2 cases.",
+  "titre": "Schutzausrüstung",
+  "texte": "Nenne vier PSA im Lager in 30 s. Geschafft: 2 Felder vorrücken."
+ },
+ {
+  "fr": "Le bon engin",
+  "fr_texte": "Quel engin pour gerber à 6 m de haut ? Réussi : avance de 1 case.",
+  "titre": "Das richtige Gerät",
+  "texte": "Welches Gerät, um auf 6 m Höhe zu stapeln? Geschafft: 1 Feld vorrücken."
+ },
+ {
+  "fr": "Conversion rapide",
+  "fr_texte": "2,4 tonnes en kilos ? Réponse en 10 s. Réussi : avance de 1 case.",
+  "titre": "Schnelle Umrechnung",
+  "texte": "2,4 Tonnen in Kilo? Antwort in 10 s. Geschafft: 1 Feld vorrücken."
+ },
+ {
+  "fr": "Incoterm",
+  "fr_texte": "Que signifie EXW ? Réponse en 15 s. Réussi : avance de 2 cases.",
+  "titre": "Incoterm",
+  "texte": "Was bedeutet EXW? Antwort in 15 s. Geschafft: 2 Felder vorrücken."
+ }
+]

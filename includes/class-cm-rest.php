@@ -40,37 +40,41 @@ class CM_REST {
 	 * @return array|WP_Error
 	 */
 	private static function partie( WP_REST_Request $req, $polling = false ) {
-		$token = preg_replace( '/[^a-f0-9]/', '', (string) $req->get_param( 'token' ) );
+		CM_I18N::$lang = CM_I18N::clean( $req->get_param( 'lang' ) );
+		$token         = preg_replace( '/[^a-f0-9]/', '', (string) $req->get_param( 'token' ) );
 		if ( strlen( $token ) < 32 ) {
-			return new WP_Error( 'cm_token', 'Session invalide : rejoins la partie à nouveau.', array( 'status' => 401 ) );
+			return new WP_Error( 'cm_token', CM_I18N::t( 'Session invalide : rejoins la partie à nouveau.' ), array( 'status' => 401 ) );
 		}
 		$p = CM_DB::partie_by( 'token', $token );
 		if ( ! $p ) {
-			return new WP_Error( 'cm_token', 'Session invalide : rejoins la partie à nouveau.', array( 'status' => 401 ) );
+			return new WP_Error( 'cm_token', CM_I18N::t( 'Session invalide : rejoins la partie à nouveau.' ), array( 'status' => 401 ) );
 		}
+		CM_I18N::$lang = CM_I18N::of( $p );
 		if ( ! empty( $p['expired'] ) ) {
-			return new WP_Error( 'cm_expire', 'Cette partie est terminée.', array( 'status' => 410 ) );
+			return new WP_Error( 'cm_expire', CM_I18N::t( 'Cette partie est terminée.' ), array( 'status' => 410 ) );
 		}
 		$s   = cm_settings();
 		// Les téléphones d'un plateau consultent l'état toutes les quelques secondes : limite à part, plus large.
 		$key = 'cm_rl_' . substr( $token, 0, 16 ) . ( $polling ? 's' : '' ) . '_' . gmdate( 'YmdHi' );
 		$n   = (int) get_transient( $key );
 		if ( $n >= (int) $s['rate_per_min'] * ( $polling ? 4 : 1 ) ) {
-			return new WP_Error( 'cm_rate', 'Trop de demandes : patiente quelques secondes.', array( 'status' => 429 ) );
+			return new WP_Error( 'cm_rate', CM_I18N::t( 'Trop de demandes : patiente quelques secondes.' ), array( 'status' => 429 ) );
 		}
 		set_transient( $key, $n + 1, 120 );
 		return $p;
 	}
 
 	private static function public_partie( $p ) {
-		$or = array_filter( explode( ',', $p['orientations'] ) );
+		$or   = array_filter( explode( ',', $p['orientations'] ) );
+		$lang = CM_I18N::of( $p );
 		return array(
 			'nom'          => $p['nom'],
 			'code'         => $p['code'],
+			'langue'       => $lang,
 			'table'        => (int) $p['table_no'],
 			'annee'        => $p['annee'],
-			'annee_label'  => cm_year_label( $p['annee'] ),
-			'orientations' => implode( ' + ', array_map( 'cm_orientation_label', $or ) ),
+			'annee_label'  => CM_I18N::year_label( $p['annee'], $lang ),
+			'orientations' => implode( ' + ', array_map( function ( $o ) use ( $lang ) { return CM_I18N::orientation_label( $o, $lang ); }, $or ) ),
 			'maths'        => (bool) $p['maths'],
 			'qcm'          => (bool) ( $p['qcm'] ?? 1 ),
 			'duree'        => cm_duree( $p ),
@@ -79,29 +83,31 @@ class CM_REST {
 	}
 
 	public static function join( WP_REST_Request $req ) {
-		$code = strtoupper( preg_replace( '/[^A-Za-z]/', '', (string) $req->get_param( 'code' ) ) );
+		CM_I18N::$lang = CM_I18N::clean( $req->get_param( 'lang' ) );
+		$code          = strtoupper( preg_replace( '/[^A-Za-z]/', '', (string) $req->get_param( 'code' ) ) );
 		if ( strlen( $code ) !== 4 ) {
-			return new WP_Error( 'cm_code', 'Le code compte 4 lettres.', array( 'status' => 400 ) );
+			return new WP_Error( 'cm_code', CM_I18N::t( 'Le code compte 4 lettres.' ), array( 'status' => 400 ) );
 		}
 		$p = CM_DB::partie_by( 'code', $code );
 		if ( ! $p ) {
-			return new WP_Error( 'cm_code', 'Code inconnu. Vérifie-le auprès de ton enseignant.', array( 'status' => 404 ) );
+			return new WP_Error( 'cm_code', CM_I18N::t( 'Code inconnu. Vérifie-le auprès de ton enseignant.' ), array( 'status' => 404 ) );
 		}
 		if ( ! empty( $p['expired'] ) ) {
-			return new WP_Error( 'cm_expire', 'Cette partie est terminée.', array( 'status' => 410 ) );
+			return new WP_Error( 'cm_expire', CM_I18N::t( 'Cette partie est terminée.' ), array( 'status' => 410 ) );
 		}
-		$zones = array();
+		CM_I18N::$lang = CM_I18N::of( $p );
+		$zones         = array();
 		$cmods = cm_color_modules( $p );
 		foreach ( cm_zones() as $k => $z ) {
 			if ( 'maths' === $k && ! $p['maths'] ) {
 				continue;
 			}
 			// Partie à modules choisis : les modules couverts par chaque couleur, affichés sous le bouton.
-			$zones[] = array( 'key' => $k, 'label' => $z['label'], 'color' => $z['color'], 'modules' => isset( $cmods[ $k ] ) ? wp_list_pluck( $cmods[ $k ], 'code' ) : null );
+			$zones[] = array( 'key' => $k, 'label' => CM_I18N::t( $z['label'] ), 'color' => $z['color'], 'modules' => isset( $cmods[ $k ] ) ? wp_list_pluck( $cmods[ $k ], 'code' ) : null );
 		}
 		$levels = array();
 		foreach ( cm_levels() as $n => $l ) {
-			$levels[] = array( 'n' => $n, 'label' => $l['label'], 'hint' => $l['hint'] );
+			$levels[] = array( 'n' => $n, 'label' => CM_I18N::t( $l['label'] ), 'hint' => CM_I18N::t( $l['hint'] ) );
 		}
 		$s = cm_settings();
 		return self::nocache(
@@ -130,10 +136,10 @@ class CM_REST {
 		$zone   = sanitize_key( (string) $req->get_param( 'zone' ) );
 		$niveau = (int) $req->get_param( 'niveau' );
 		if ( ! isset( cm_zones()[ $zone ] ) || $niveau < 1 || $niveau > 4 ) {
-			return new WP_Error( 'cm_param', 'Couleur ou charge invalide.', array( 'status' => 400 ) );
+			return new WP_Error( 'cm_param', CM_I18N::t( 'Couleur ou charge invalide.' ), array( 'status' => 400 ) );
 		}
 		if ( 'maths' === $zone && ! $p['maths'] ) {
-			return new WP_Error( 'cm_param', 'Les maths ne font pas partie de cette partie.', array( 'status' => 400 ) );
+			return new WP_Error( 'cm_param', CM_I18N::t( 'Les maths ne font pas partie de cette partie.' ), array( 'status' => 400 ) );
 		}
 		return self::nocache( CM_Draw::question( $p, $zone, $niveau ) );
 	}
@@ -150,7 +156,7 @@ class CM_REST {
 		}
 		$t = self::own_tirage( $p, (int) $req->get_param( 'tirage' ) );
 		if ( ! $t ) {
-			return new WP_Error( 'cm_tirage', 'Tirage introuvable.', array( 'status' => 404 ) );
+			return new WP_Error( 'cm_tirage', CM_I18N::t( 'Tirage introuvable.' ), array( 'status' => 404 ) );
 		}
 		$r = CM_Draw::result( $t, true, $p );
 		return self::nocache(
@@ -171,10 +177,10 @@ class CM_REST {
 		$t = self::own_tirage( $p, (int) $req->get_param( 'tirage' ) );
 		$v = (string) $req->get_param( 'verdict' );
 		if ( ! $t || ! in_array( $v, array( 'juste', 'faux' ), true ) ) {
-			return new WP_Error( 'cm_param', 'Verdict invalide.', array( 'status' => 400 ) );
+			return new WP_Error( 'cm_param', CM_I18N::t( 'Verdict invalide.' ), array( 'status' => 400 ) );
 		}
 		if ( '' !== $t['verdict'] ) {
-			return new WP_Error( 'cm_deja', 'annule' === $t['verdict'] ? 'Ce tirage a été remplacé sur un autre téléphone.' : 'Le verdict a déjà été donné sur un autre téléphone.', array( 'status' => 409 ) );
+			return new WP_Error( 'cm_deja', CM_I18N::t( 'annule' ) === $t['verdict'] ? 'Ce tirage a été remplacé sur un autre téléphone.' : 'Le verdict a déjà été donné sur un autre téléphone.', array( 'status' => 409 ) );
 		}
 		$wpdb->update( CM_DB::t( 'tirages' ), array( 'verdict' => $v ), array( 'id' => $t['id'] ) );
 		if ( CM_DB::bank() && function_exists( 'lb_record' ) && 'question' === ( $t['type'] ?? 'question' ) ) {
@@ -219,7 +225,7 @@ class CM_REST {
 		}
 		$names = (array) $req->get_param( 'duos' );
 		if ( count( array_filter( array_map( 'trim', array_map( 'strval', $names ) ), 'strlen' ) ) < 2 ) {
-			return new WP_Error( 'cm_duos', 'Il faut au moins 2 duos.', array( 'status' => 400 ) );
+			return new WP_Error( 'cm_duos', CM_I18N::t( 'Il faut au moins 2 duos.' ), array( 'status' => 400 ) );
 		}
 		CM_Game::set_duos( $p, $names, (bool) $req->get_param( 'hasard' ) );
 		return self::nocache( CM_Game::state( CM_DB::partie_by( 'token', $p['token'] ) ) );
@@ -231,7 +237,7 @@ class CM_REST {
 			return $p;
 		}
 		if ( ! CM_Game::set_turn( $p, (int) $req->get_param( 'duo' ) ) ) {
-			return new WP_Error( 'cm_duos', 'Duo inconnu.', array( 'status' => 404 ) );
+			return new WP_Error( 'cm_duos', CM_I18N::t( 'Duo inconnu.' ), array( 'status' => 404 ) );
 		}
 		return self::nocache( CM_Game::state( CM_DB::partie_by( 'token', $p['token'] ) ) );
 	}
@@ -247,10 +253,10 @@ class CM_REST {
 		}
 		$t = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM ' . CM_DB::t( 'tirages' ) . " WHERE id = %d AND partie_id = %d AND type = 'imprevu'", (int) $req->get_param( 'tirage' ), $p['id'] ), ARRAY_A ); // phpcs:ignore
 		if ( ! $t ) {
-			return new WP_Error( 'cm_tirage', 'Carte introuvable.', array( 'status' => 404 ) );
+			return new WP_Error( 'cm_tirage', CM_I18N::t( 'Carte introuvable.' ), array( 'status' => 404 ) );
 		}
 		if ( '' !== $t['verdict'] ) {
-			return new WP_Error( 'cm_deja', 'Cette carte a déjà été appliquée sur un autre téléphone.', array( 'status' => 409 ) );
+			return new WP_Error( 'cm_deja', CM_I18N::t( 'Cette carte a déjà été appliquée sur un autre téléphone.' ), array( 'status' => 409 ) );
 		}
 		$cards = (array) get_option( 'cm_imprevus', array() );
 		$c     = $cards[ (int) $t['item_id'] ] ?? array( 'type' => 'bonus', 'effet' => 0 );

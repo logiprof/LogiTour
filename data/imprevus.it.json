@@ -1,0 +1,122 @@
+[
+ {
+  "fr": "Livraison express",
+  "fr_texte": "Le camion arrive en avance : ton duo avance de 2 cases.",
+  "titre": "Consegna espressa",
+  "texte": "Il camion arriva in anticipo: il tuo duo avanza di 2 caselle."
+ },
+ {
+  "fr": "Inventaire parfait",
+  "fr_texte": "Zéro écart à l'inventaire tournant : avance de 1 case.",
+  "titre": "Inventario perfetto",
+  "texte": "Zero differenze all’inventario rotativo: avanza di 1 casella."
+ },
+ {
+  "fr": "Quai libéré",
+  "fr_texte": "Le quai se libère plus tôt que prévu : avance de 2 cases.",
+  "titre": "Rampa libera",
+  "texte": "La rampa si libera prima del previsto: avanza di 2 caselle."
+ },
+ {
+  "fr": "Client satisfait",
+  "fr_texte": "Le client félicite ton duo pour la préparation : avance de 1 case.",
+  "titre": "Cliente soddisfatto",
+  "texte": "Il cliente si complimenta con il tuo duo per la preparazione: avanza di 1 casella."
+ },
+ {
+  "fr": "Palette bien filmée",
+  "fr_texte": "Ta palette arrive intacte malgré la route : avance de 2 cases.",
+  "titre": "Pallet ben filmato",
+  "texte": "Il tuo pallet arriva intatto nonostante il viaggio: avanza di 2 caselle."
+ },
+ {
+  "fr": "Rangement FIFO",
+  "fr_texte": "Ton stock tourne parfaitement : avance de 1 case.",
+  "titre": "Stoccaggio FIFO",
+  "texte": "Le tue scorte ruotano alla perfezione: avanza di 1 casella."
+ },
+ {
+  "fr": "Chariot en panne",
+  "fr_texte": "La batterie est à plat en pleine allée : recule de 2 cases.",
+  "titre": "Carrello in panne",
+  "texte": "La batteria è scarica in mezzo alla corsia: arretra di 2 caselle."
+ },
+ {
+  "fr": "Erreur de picking",
+  "fr_texte": "Mauvais article dans le colis : recule de 1 case.",
+  "titre": "Errore di picking",
+  "texte": "Articolo sbagliato nel collo: arretra di 1 casella."
+ },
+ {
+  "fr": "Bon de livraison égaré",
+  "fr_texte": "Impossible de contrôler la livraison : recule de 2 cases.",
+  "titre": "Bolla di consegna smarrita",
+  "texte": "Impossibile controllare la consegna: arretra di 2 caselle."
+ },
+ {
+  "fr": "Allée encombrée",
+  "fr_texte": "Une palette bloque le passage : recule de 1 case.",
+  "titre": "Corsia ingombra",
+  "texte": "Un pallet blocca il passaggio: arretra di 1 casella."
+ },
+ {
+  "fr": "Colis endommagé",
+  "fr_texte": "Réserve à noter sur le bon : recule de 1 case.",
+  "titre": "Collo danneggiato",
+  "texte": "Riserva da annotare sulla bolla: arretra di 1 casella."
+ },
+ {
+  "fr": "Surcharge du rayonnage",
+  "fr_texte": "Le rayonnage dépasse sa charge admissible : recule de 2 cases.",
+  "titre": "Scaffale sovraccarico",
+  "texte": "Lo scaffale supera il suo carico ammissibile: arretra di 2 caselle."
+ },
+ {
+  "fr": "Pictogramme mystère",
+  "fr_texte": "Le formateur montre un pictogramme de danger : nomme-le en 30 s. Réussi : avance de 2 cases.",
+  "titre": "Pittogramma misterioso",
+  "texte": "Il docente mostra un pittogramma di pericolo: nominalo in 30 s. Riuscito: avanza di 2 caselle."
+ },
+ {
+  "fr": "Calcul éclair",
+  "fr_texte": "Une palette de 120 × 80 cm sur 1,5 m de haut : volume en 30 s ? Réussi : avance de 2 cases.",
+  "titre": "Calcolo lampo",
+  "texte": "Un pallet di 120 × 80 cm alto 1,5 m: volume in 30 s? Riuscito: avanza di 2 caselle."
+ },
+ {
+  "fr": "Sigle express",
+  "fr_texte": "Que signifie FIFO ? Réponse en 10 s. Réussi : avance de 1 case.",
+  "titre": "Sigla espressa",
+  "texte": "Che cosa significa FIFO? Risposta in 10 s. Riuscito: avanza di 1 casella."
+ },
+ {
+  "fr": "Trois documents",
+  "fr_texte": "Cite trois documents d'une livraison en 30 s. Réussi : avance de 2 cases.",
+  "titre": "Tre documenti",
+  "texte": "Cita tre documenti di una consegna in 30 s. Riuscito: avanza di 2 caselle."
+ },
+ {
+  "fr": "Équipement de protection",
+  "fr_texte": "Cite quatre EPI de l'entrepôt en 30 s. Réussi : avance de 2 cases.",
+  "titre": "Equipaggiamento di protezione",
+  "texte": "Cita quattro DPI del magazzino in 30 s. Riuscito: avanza di 2 caselle."
+ },
+ {
+  "fr": "Le bon engin",
+  "fr_texte": "Quel engin pour gerber à 6 m de haut ? Réussi : avance de 1 case.",
+  "titre": "Il mezzo giusto",
+  "texte": "Quale mezzo per impilare a 6 m di altezza? Riuscito: avanza di 1 casella."
+ },
+ {
+  "fr": "Conversion rapide",
+  "fr_texte": "2,4 tonnes en kilos ? Réponse en 10 s. Réussi : avance de 1 case.",
+  "titre": "Conversione rapida",
+  "texte": "2,4 tonnellate in chili? Risposta in 10 s. Riuscito: avanza di 1 casella."
+ },
+ {
+  "fr": "Incoterm",
+  "fr_texte": "Que signifie EXW ? Réponse en 15 s. Réussi : avance de 2 cases.",
+  "titre": "Incoterm",
+  "texte": "Che cosa significa EXW? Risposta in 15 s. Riuscito: avanza di 2 caselle."
+ }
+]

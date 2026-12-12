@@ -75,7 +75,7 @@ class CM_Draw {
 			$pool     = array_map( 'intval', (array) $wpdb->get_col( "SELECT q.question_id FROM $tq q JOIN $tm m ON m.code = q.module WHERE " . implode( ' AND ', $where ) ) ); // phpcs:ignore
 		}
 		if ( ! $pool ) {
-			return new WP_Error( 'cm_vide', 'Aucune question à ce niveau pour cette couleur.', array( 'status' => 404, 'voisins' => self::neighbours( $partie, $zone ) ) );
+			return new WP_Error( 'cm_vide', CM_I18N::t( 'Aucune question à ce niveau pour cette couleur.' ), array( 'status' => 404, 'voisins' => self::neighbours( $partie, $zone ) ) );
 		}
 
 		$since  = gmdate( 'Y-m-d H:i:s', time() - 60 * cm_duree( $partie ) );
@@ -119,8 +119,9 @@ class CM_Draw {
 		global $wpdb;
 		$q   = $wpdb->get_row( $wpdb->prepare( 'SELECT q.question_id, q.module, q.titre, q.categorie, q.statut, q.' . CM_DB::col( 'zone' ) . ' AS zone, q.' . CM_DB::col( 'niveau' ) . ' AS niveau, m.titre AS module_titre FROM ' . CM_DB::bq() . ' q LEFT JOIN ' . CM_DB::bm() . ' m ON m.code = q.module WHERE q.question_id = %d', $tirage['item_id'] ), ARRAY_A ); // phpcs:ignore
 		// LogiBanque lit aussi ses questions propres ; sinon, lecture directe de Sensei.
-		$out = CM_DB::bank() && function_exists( 'lb_question' )
-			? self::from_bank( (int) $tirage['item_id'], $with_answer, (int) $tirage['id'] )
+		$lang = $partie ? CM_I18N::of( $partie ) : 'fr';
+		$out  = CM_DB::bank() && function_exists( 'lb_question' )
+			? self::from_bank( (int) $tirage['item_id'], $with_answer, (int) $tirage['id'], $lang )
 			: CM_Sensei::payload( (int) $tirage['item_id'], $with_answer, (int) $tirage['id'], $q ? $q : array() );
 		// Sans QCM, les propositions d'un choix multiple sont cachées : réponse libre, et la correction sans lettre.
 		$qcm = $partie ? (int) ( $partie['qcm'] ?? 1 ) : 1;
@@ -142,7 +143,7 @@ class CM_Draw {
 			'niveau'    => (int) $tirage['niveau'],
 			'deja_vue'  => (bool) $tirage['deja_vue'],
 			'module'    => $q ? $q['module'] : '',
-			'source'    => $q ? trim( ( $q['module_titre'] ?? '' ) . ( $q['categorie'] ? ' · ' . $q['categorie'] : '' ) ) : '',
+			'source'    => isset( $out['module_titre'] ) ? trim( $out['module_titre'] . ( $out['theme'] && $out['theme'] !== $out['module_titre'] ? ' · ' . $out['theme'] : '' ) ) : ( $q ? trim( ( $q['module_titre'] ?? '' ) . ( $q['categorie'] ? ' · ' . $q['categorie'] : '' ) ) : '' ),
 			'question'  => $out,
 			'final'     => ! empty( $tirage['final'] ),
 			'zone_question' => $q && ( $partie ? cm_zone_of( $partie, $q['module'], $q['zone'] ) : $q['zone'] ) !== $tirage['zone'] ? ( $partie ? cm_zone_of( $partie, $q['module'], $q['zone'] ) : $q['zone'] ) : '',
@@ -151,9 +152,9 @@ class CM_Draw {
 	}
 
 	/** Contenu d'une question lu par LogiBanque, avec les seules clés utilisées par l'appli. */
-	private static function from_bank( $id, $with_answer, $seed ) {
-		$q   = lb_question( $id, $with_answer, $seed );
-		$out = array_intersect_key( $q, array_flip( array( 'id', 'type', 'texte', 'contenu', 'image', 'choix' ) ) );
+	private static function from_bank( $id, $with_answer, $seed, $lang = 'fr' ) {
+		$q   = lb_question( $id, $with_answer, $seed, $lang ); // dans la langue de la partie (le français si la traduction manque)
+		$out = array_intersect_key( $q, array_flip( array( 'id', 'type', 'texte', 'contenu', 'image', 'choix', 'langue', 'module_titre', 'theme' ) ) );
 		if ( $with_answer ) {
 			$out['reponse']     = $q['reponse'] ?? array();
 			$out['explication'] = $q['explication'] ?? '';
@@ -183,7 +184,7 @@ class CM_Draw {
 		$tt    = CM_DB::t( 'tirages' );
 		$cards = (array) get_option( 'cm_imprevus', array() );
 		if ( ! $cards ) {
-			return new WP_Error( 'cm_vide', 'Aucune carte Imprévu.', array( 'status' => 404 ) );
+			return new WP_Error( 'cm_vide', CM_I18N::t( 'Aucune carte Imprévu.' ), array( 'status' => 404 ) );
 		}
 		$used = array_map( 'intval', (array) $wpdb->get_col( $wpdb->prepare( "SELECT item_id FROM $tt WHERE partie_id = %d AND type = 'imprevu'", $partie['id'] ) ) ); // phpcs:ignore
 		$free = array_values( array_diff( array_keys( $cards ), array_slice( $used, -1 * ( count( $cards ) - 1 ) ) ) );
@@ -201,6 +202,6 @@ class CM_Draw {
 				'duo_id'    => (int) ( $duo['id'] ?? 0 ),
 			)
 		);
-		return array_merge( $cards[ $pick ], array( 'tirage' => (int) $wpdb->insert_id, 'duo' => $duo ? $duo['nom'] : '' ) );
+		return array_merge( CM_I18N::card( $cards[ $pick ], CM_I18N::of( $partie ) ), array( 'tirage' => (int) $wpdb->insert_id, 'duo' => $duo ? $duo['nom'] : '' ) );
 	}
 }

@@ -134,8 +134,11 @@
     var w = document.getElementById('cm-mx-warn');
     if (low) { w.hidden = false; w.textContent = low + ' case' + (low > 1 ? 's ont' : ' a') + ' moins de 6 questions : ' + (sel ? 'une couleur vide pioche dans les autres couleurs, à la même charge.' : 'l’appli y reprendra les questions tirées il y a le plus longtemps, ou proposera une autre charge si la case est vide.'); } else { w.hidden = true; }
     if (!touched) {
-      var t = 'Programme de ' + yearsLabel(o.annee) + ' · ' + (o.or.length ? o.or : ['tc']).map(function (x) { return D.ors[x]; }).join(' + ') + (o.maths ? ' + maths' : '');
-      if (sel) { var k = Object.keys(sel); if (k.length && k.length <= 4) t = yearsLabel(o.annee) + ' · ' + k.join(', '); }
+      // Titre proposé dans la langue choisie pour la partie.
+      var L = (D.tl || {})[(form.querySelector('[name="langue"]:checked') || {}).value || 'fr'];
+      var yl = L ? L['y' + (o.annee.length ? o.annee.slice().sort().join('') : '1')] : yearsLabel(o.annee);
+      var t = (L ? L.prog : 'Programme de ') + yl + ' · ' + (o.or.length ? o.or : ['tc']).map(function (x) { return L ? L.ors[x] : D.ors[x]; }).join(' + ') + (o.maths ? (L ? L.maths : ' + maths') : '');
+      if (sel) { var k = Object.keys(sel); if (k.length && k.length <= 4) t = yl + ' · ' + k.join(', '); }
       titre.value = t;
     }
   }

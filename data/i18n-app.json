@@ -1,0 +1,978 @@
+{
+ " : au quai, contrôle final au prochain tour !": {
+  "de": ": an der Rampe, Schlusskontrolle in der nächsten Runde!",
+  "it": ": alla rampa, controllo finale al prossimo turno!"
+ },
+ " : case ": {
+  "de": ": Feld ",
+  "it": ": casella "
+ },
+ " : dernier tour bientôt !": {
+  "de": ": bald letzte Runde!",
+  "it": ": ultimo giro tra poco!"
+ },
+ " <em>facultatif</em>": {
+  "de": " <em>freiwillig</em>",
+  "it": " <em>facoltativo</em>"
+ },
+ " case": {
+  "de": " Feld",
+  "it": " casella"
+ },
+ " cases": {
+  "de": " Felder",
+  "it": " caselle"
+ },
+ " en ": {
+  "de": " in ",
+  "it": " in "
+ },
+ " et les propositions": {
+  "de": " und die Antwortmöglichkeiten",
+  "it": " e le proposte"
+ },
+ " juste": {
+  "de": " richtig",
+  "it": " giusta"
+ },
+ " justes": {
+  "de": " richtig",
+  "it": " giuste"
+ },
+ " min</b><span>de jeu restant": {
+  "de": " Min.</b><span>Spielzeit übrig",
+  "it": " min</b><span>di gioco rimanenti"
+ },
+ " min</b><span>de jeu. Le chrono démarre au premier tirage.</span></div>": {
+  "de": " Min.</b><span>Spielzeit. Die Uhr startet bei der ersten Ziehung.</span></div>",
+  "it": " min</b><span>di gioco. Il cronometro parte alla prima estrazione.</span></div>"
+ },
+ " min</b>de jeu (réglable)</div><div><b>30</b>cases</div></div>": {
+  "de": " Min.</b>Spielzeit (einstellbar)</div><div><b>30</b>Felder</div></div>",
+  "it": " min</b>di gioco (regolabile)</div><div><b>30</b>caselle</div></div>"
+ },
+ " passe en case ": {
+  "de": " rückt auf Feld ",
+  "it": " passa alla casella "
+ },
+ " pour cette partie.</div>": {
+  "de": " für diese Partie.</div>",
+  "it": " per questa partita.</div>"
+ },
+ " question": {
+  "de": " Frage",
+  "it": " domanda"
+ },
+ " questions": {
+  "de": " Fragen",
+  "it": " domande"
+ },
+ " reste en case ": {
+  "de": " bleibt auf Feld ",
+  "it": " resta sulla casella "
+ },
+ " secondes au plus. Touche la charge annoncée : la question s’affiche aussitôt.</p><div class=\"cm-levels\">": {
+  "de": " Sekunden. Tippe auf die genannte Ladung: Die Frage erscheint sofort.</p><div class=\"cm-levels\">",
+  "it": " secondi. Tocca il carico annunciato: la domanda appare subito.</p><div class=\"cm-levels\">"
+ },
+ " secondes pour répondre": {
+  "de": " Sekunden zum Antworten",
+  "it": " secondi per rispondere"
+ },
+ " secondes, puis annonce sa charge de 1 à 4.": {
+  "de": " Sekunden und nennt dann seine Ladung von 1 bis 4.",
+  "it": " secondi, poi annuncia il suo carico da 1 a 4."
+ },
+ " secondes, une seule réponse. Dans le duo, le porte-parole change à chaque tour.": {
+  "de": " Sekunden, eine einzige Antwort. Im Duo wechselt die Sprecherrolle jede Runde.",
+  "it": " secondi, una sola risposta. Nel duo il portavoce cambia a ogni turno."
+ },
+ " secondes, une seule réponse</span></div>": {
+  "de": " Sekunden, eine einzige Antwort</span></div>",
+  "it": " secondi, una sola risposta</span></div>"
+ },
+ " secondes</b> au plus, puis annonce sa charge de 1 à 4.": {
+  "de": " Sekunden</b> und nennt dann seine Ladung von 1 bis 4.",
+  "it": " secondi</b>, poi annuncia il suo carico da 1 a 4."
+ },
+ " secondes</b>, une seule réponse, donnée par le porte-parole du duo.": {
+  "de": " Sekunden</b>, eine einzige Antwort, gegeben von der Sprecherin oder dem Sprecher des Duos.",
+  "it": " secondi</b>, una sola risposta, data dal portavoce del duo."
+ },
+ " sur ": {
+  "de": " von ",
+  "it": " su "
+ },
+ " sur 5": {
+  "de": " von 5",
+  "it": " di 5"
+ },
+ " · charge ": {
+  "de": " · Ladung ",
+  "it": " · carico "
+ },
+ " » !</b><span>Les autres duos peuvent continuer pour le classement.</span></div>": {
+  "de": "»!</b><span>Die anderen Duos können um die Rangliste weiterspielen.</span></div>",
+  "it": "»!</b><span>Gli altri duo possono continuare per la classifica.</span></div>"
+ },
+ " » a-t-il répondu juste ?": {
+  "de": "» richtig geantwortet?",
+  "it": "» ha risposto giusto?"
+ },
+ "\" alt=\"Logo LogiTour\"><div class=\"cm-brand\">Logi<span>Tour</span></div><p class=\"cm-muted\" style=\"font-size:16px\">Annonce ta charge. Livre la bonne réponse.</p></div>": {
+  "de": "\" alt=\"Logo LogiTour\"><div class=\"cm-brand\">Logi<span>Tour</span></div><p class=\"cm-muted\" style=\"font-size:16px\">Nenne deine Ladung. Liefere die richtige Antwort.</p></div>",
+  "it": "\" alt=\"Logo LogiTour\"><div class=\"cm-brand\">Logi<span>Tour</span></div><p class=\"cm-muted\" style=\"font-size:16px\">Annuncia il tuo carico. Consegna la risposta giusta.</p></div>"
+ },
+ ", <b>sans montrer l’écran</b>.": {
+  "de": " vor, <b>ohne den Bildschirm zu zeigen</b>.",
+  "it": ", <b>senza mostrare lo schermo</b>."
+ },
+ ". Les modules sont aussi écrits sous les boutons de couleur et sur le plateau.</div>": {
+  "de": ". Die Module stehen auch unter den Farbknöpfen und auf dem Spielbrett.</div>",
+  "it": ". I moduli sono scritti anche sotto i pulsanti dei colori e sul tabellone.</div>"
+ },
+ ";color:#313a45\">Charge ": {
+  "de": ";color:#313a45\">Ladung ",
+  "it": ";color:#313a45\">Carico "
+ },
+ "</b></div><button type=\"button\" data-a=\"back\">Changer</button></div>": {
+  "de": "</b></div><button type=\"button\" data-a=\"back\">Ändern</button></div>",
+  "it": "</b></div><button type=\"button\" data-a=\"back\">Cambia</button></div>"
+ },
+ "</b><span>case ": {
+  "de": "</b><span>Feld ",
+  "it": "</b><span>casella "
+ },
+ "</b><span>disponible en ": {
+  "de": "</b><span>verfügbar in ",
+  "it": "</b><span>disponibile in "
+ },
+ "</b>réponses justes</div><div><b>": {
+  "de": "</b>richtige Antworten</div><div><b>",
+  "it": "</b>risposte giuste</div><div><b>"
+ },
+ "</button><button type=\"button\" class=\"cm-cta outline\" data-a=\"imp-done\" data-r=\"0\">Défi raté</button>": {
+  "de": "</button><button type=\"button\" class=\"cm-cta outline\" data-a=\"imp-done\" data-r=\"0\">Challenge verpasst</button>",
+  "it": "</button><button type=\"button\" class=\"cm-cta outline\" data-a=\"imp-done\" data-r=\"0\">Sfida fallita</button>"
+ },
+ "</button><button type=\"button\" class=\"cm-link\" data-a=\"quit\">Quitter la partie</button></div></div></main>": {
+  "de": "</button><button type=\"button\" class=\"cm-link\" data-a=\"quit\">Partie verlassen</button></div></div></main>",
+  "it": "</button><button type=\"button\" class=\"cm-link\" data-a=\"quit\">Esci dalla partita</button></div></div></main>"
+ },
+ "</button><div class=\"t\"><b>Règles du jeu</b><span>LogiTour · le jeu de révision des logisticien·ne·s CFC</span></div></header>": {
+  "de": "</button><div class=\"t\"><b>Spielregeln</b><span>LogiTour · das Repetitionsspiel für Logistiker/innen EFZ</span></div></header>",
+  "it": "</button><div class=\"t\"><b>Regole del gioco</b><span>LogiTour · il gioco di ripasso per logistici AFC</span></div></header>"
+ },
+ "</div><div class=\"cm-goal\"><b>Le bon réflexe</b><span>Charge ce que tu sais vraiment. Bien s’évaluer fait autant gagner que bien répondre.</span></div>": {
+  "de": "</div><div class=\"cm-goal\"><b>Der richtige Reflex</b><span>Lade, was du wirklich weisst. Sich gut einzuschätzen bringt so viel wie gut zu antworten.</span></div>",
+  "it": "</div><div class=\"cm-goal\"><b>Il riflesso giusto</b><span>Carica ciò che sai davvero. Valutarsi bene fa vincere quanto rispondere bene.</span></div>"
+ },
+ "</div><div><b>Charge ": {
+  "de": "</div><div><b>Ladung ",
+  "it": "</div><div><b>Carico "
+ },
+ "</div><h1 class=\"cm-h\">Imprévu !</h1></div><div class=\"cm-hz\"><div><div class=\"ic\" style=\"background:": {
+  "de": "</div><h1 class=\"cm-h\">Zwischenfall!</h1></div><div class=\"cm-hz\"><div><div class=\"ic\" style=\"background:",
+  "it": "</div><h1 class=\"cm-h\">Imprevisto!</h1></div><div class=\"cm-hz\"><div><div class=\"ic\" style=\"background:"
+ },
+ "</div><p class=\"cm-muted\">questions déjà tirées. Elles ne reviendront pas pendant la partie.</p></div>": {
+  "de": "</div><p class=\"cm-muted\">bereits gezogene Fragen. Sie kommen während der Partie nicht wieder.</p></div>",
+  "it": "</div><p class=\"cm-muted\">domande già estratte. Non torneranno durante la partita.</p></div>"
+ },
+ "<b>Juste</b> : l’appli avance le pion d’autant de cases que la charge. <b>Faux</b> : surcharge, le pion reste. Puis c’est au duo suivant.": {
+  "de": "<b>Richtig</b>: Die App rückt die Spielfigur um so viele Felder vor, wie die Ladung beträgt. <b>Falsch</b>: Überladung, die Spielfigur bleibt stehen. Dann ist das nächste Duo an der Reihe.",
+  "it": "<b>Giusto</b>: l’app fa avanzare la pedina di tante caselle quanto il carico. <b>Sbagliato</b>: sovraccarico, la pedina resta ferma. Poi tocca al duo seguente."
+ },
+ "<b>Un seul téléphone par plateau.</b> Le <b>duo lecteur</b>, assis à gauche du duo qui joue, le tient et tire les questions. Il passe de main en main à chaque tour.": {
+  "de": "<b>Ein einziges Handy pro Spielbrett.</b> Das <b>Leseduo</b> sitzt links vom spielenden Duo, hält das Handy und zieht die Fragen. Es geht in jeder Runde von Hand zu Hand.",
+  "it": "<b>Un solo telefono per tabellone.</b> Il <b>duo lettore</b>, seduto a sinistra del duo che gioca, lo tiene ed estrae le domande. Passa di mano in mano a ogni turno."
+ },
+ "<button type=\"button\" class=\"cm-cta green\" data-a=\"imp-done\" data-r=\"1\">Défi réussi · avance de ": {
+  "de": "<button type=\"button\" class=\"cm-cta green\" data-a=\"imp-done\" data-r=\"1\">Challenge geschafft · vorrücken: ",
+  "it": "<button type=\"button\" class=\"cm-cta green\" data-a=\"imp-done\" data-r=\"1\">Sfida riuscita · avanza di "
+ },
+ "<button type=\"button\" class=\"cm-cta outline\" data-a=\"verdict\" data-v=\"faux\">Faux · surcharge</button></div></main>": {
+  "de": "<button type=\"button\" class=\"cm-cta outline\" data-a=\"verdict\" data-v=\"faux\">Falsch · Überladung</button></div></main>",
+  "it": "<button type=\"button\" class=\"cm-cta outline\" data-a=\"verdict\" data-v=\"faux\">Sbagliato · sovraccarico</button></div></main>"
+ },
+ "<button type=\"button\" class=\"cm-link sm\" data-a=\"pickturn\">Changer</button>": {
+  "de": "<button type=\"button\" class=\"cm-link sm\" data-a=\"pickturn\">Ändern</button>",
+  "it": "<button type=\"button\" class=\"cm-link sm\" data-a=\"pickturn\">Cambia</button>"
+ },
+ "<button type=\"button\" class=\"cm-link\" data-a=\"back\">Retour au jeu</button>": {
+  "de": "<button type=\"button\" class=\"cm-link\" data-a=\"back\">Zurück zum Spiel</button>",
+  "it": "<button type=\"button\" class=\"cm-link\" data-a=\"back\">Torna al gioco</button>"
+ },
+ "<button type=\"button\" class=\"cm-link\" data-a=\"full\" style=\"align-self:center\">Passer en plein écran</button>": {
+  "de": "<button type=\"button\" class=\"cm-link\" data-a=\"full\" style=\"align-self:center\">Vollbild</button>",
+  "it": "<button type=\"button\" class=\"cm-link\" data-a=\"full\" style=\"align-self:center\">Schermo intero</button>"
+ },
+ "<button type=\"button\" class=\"cm-link\" data-a=\"noduos\">Jouer sans suivre les duos</button>": {
+  "de": "<button type=\"button\" class=\"cm-link\" data-a=\"noduos\">Ohne Duo-Verfolgung spielen</button>",
+  "it": "<button type=\"button\" class=\"cm-link\" data-a=\"noduos\">Gioca senza seguire i duo</button>"
+ },
+ "<button type=\"button\" class=\"cm-mini\" data-a=\"open-pending\">Voir la question</button></div>": {
+  "de": "<button type=\"button\" class=\"cm-mini\" data-a=\"open-pending\">Frage anzeigen</button></div>",
+  "it": "<button type=\"button\" class=\"cm-mini\" data-a=\"open-pending\">Vedi la domanda</button></div>"
+ },
+ "<div class=\"cm-bubble-actions\"><button type=\"button\" class=\"cm-mini dark\" data-a=\"help-close\">Compris</button><button type=\"button\" class=\"cm-mini\" data-a=\"rules\">Toutes les règles</button></div>": {
+  "de": "<div class=\"cm-bubble-actions\"><button type=\"button\" class=\"cm-mini dark\" data-a=\"help-close\">Verstanden</button><button type=\"button\" class=\"cm-mini\" data-a=\"rules\">Alle Regeln</button></div>",
+  "it": "<div class=\"cm-bubble-actions\"><button type=\"button\" class=\"cm-mini dark\" data-a=\"help-close\">Capito</button><button type=\"button\" class=\"cm-mini\" data-a=\"rules\">Tutte le regole</button></div>"
+ },
+ "<div class=\"cm-card\"><b>Explication</b><p>": {
+  "de": "<div class=\"cm-card\"><b>Erklärung</b><p>",
+  "it": "<div class=\"cm-card\"><b>Spiegazione</b><p>"
+ },
+ "<div class=\"cm-clock over\" role=\"status\"><b>Temps écoulé</b><span>Le duo le plus avancé gagne. Égalité : une question éclair départage.</span></div>": {
+  "de": "<div class=\"cm-clock over\" role=\"status\"><b>Zeit abgelaufen</b><span>Das Duo, das am weitesten ist, gewinnt. Gleichstand: Eine Blitzfrage entscheidet.</span></div>",
+  "it": "<div class=\"cm-clock over\" role=\"status\"><b>Tempo scaduto</b><span>Vince il duo più avanti. In caso di parità decide una domanda lampo.</span></div>"
+ },
+ "<div class=\"cm-eyebrow\">Contrôle final</div>": {
+  "de": "<div class=\"cm-eyebrow\">Schlusskontrolle</div>",
+  "it": "<div class=\"cm-eyebrow\">Controllo finale</div>"
+ },
+ "<div class=\"cm-facts\"><div><b>2 à 4</b>duos par plateau</div><div><b>4 à 8</b>joueurs par plateau</div><div><b>": {
+  "de": "<div class=\"cm-facts\"><div><b>2 bis 4</b>Duos pro Spielbrett</div><div><b>4 bis 8</b>Spielende pro Spielbrett</div><div><b>",
+  "it": "<div class=\"cm-facts\"><div><b>da 2 a 4</b>duo per tabellone</div><div><b>da 4 a 8</b>giocatori per tabellone</div><div><b>"
+ },
+ "<div class=\"cm-goal\"><b>But du jeu</b><span>Être le premier duo à atteindre le quai d’expédition, puis réussir le contrôle final.</span></div>": {
+  "de": "<div class=\"cm-goal\"><b>Ziel des Spiels</b><span>Als erstes Duo die Versandrampe erreichen und dann die Schlusskontrolle bestehen.</span></div>",
+  "it": "<div class=\"cm-goal\"><b>Scopo del gioco</b><span>Essere il primo duo a raggiungere la rampa di spedizione, poi superare il controllo finale.</span></div>"
+ },
+ "<div class=\"cm-goal\"><b>En cas de doute</b><span>L’enseignant a toujours le dernier mot.</span></div>": {
+  "de": "<div class=\"cm-goal\"><b>Im Zweifelsfall</b><span>Die Lehrperson hat immer das letzte Wort.</span></div>",
+  "it": "<div class=\"cm-goal\"><b>In caso di dubbio</b><span>Il docente ha sempre l’ultima parola.</span></div>"
+ },
+ "<div class=\"cm-good\" role=\"note\"><small>Bonne réponse</small><b>": {
+  "de": "<div class=\"cm-good\" role=\"note\"><small>Richtige Antwort</small><b>",
+  "it": "<div class=\"cm-good\" role=\"note\"><small>Risposta giusta</small><b>"
+ },
+ "<div class=\"cm-nogood\" role=\"note\"><b>Pas de réponse enregistrée pour cette question</b><span>L’enseignant tranche à partir de l’explication ci-dessous ou du cours.</span></div>": {
+  "de": "<div class=\"cm-nogood\" role=\"note\"><b>Keine Antwort für diese Frage hinterlegt</b><span>Die Lehrperson entscheidet anhand der Erklärung unten oder des Unterrichts.</span></div>",
+  "it": "<div class=\"cm-nogood\" role=\"note\"><b>Nessuna risposta registrata per questa domanda</b><span>Il docente decide in base alla spiegazione qui sotto o al corso.</span></div>"
+ },
+ "<div class=\"cm-note\"><b>Dans cette partie</b>, ton enseignant a choisi les modules révisés. Chaque couleur en couvre une partie : ": {
+  "de": "<div class=\"cm-note\"><b>In dieser Partie</b> hat deine Lehrperson die Module zum Repetieren ausgewählt. Jede Farbe deckt einen Teil davon ab: ",
+  "it": "<div class=\"cm-note\"><b>In questa partita</b> il tuo docente ha scelto i moduli da ripassare. Ogni colore ne copre una parte: "
+ },
+ "<div class=\"cm-pending\"><div><span class=\"cm-eyebrow\" style=\"color:#fff\">Question en cours sur ce plateau</span><b>": {
+  "de": "<div class=\"cm-pending\"><div><span class=\"cm-eyebrow\" style=\"color:#fff\">Offene Frage auf diesem Spielbrett</span><b>",
+  "it": "<div class=\"cm-pending\"><div><span class=\"cm-eyebrow\" style=\"color:#fff\">Domanda in corso su questo tabellone</span><b>"
+ },
+ "<div class=\"cm-push\"><button type=\"button\" class=\"cm-cta dark\" data-a=\"answer\">Voir la réponse</button><button type=\"button\" class=\"cm-link\" data-a=\"cancel\">Annuler ce tirage</button></div></main>": {
+  "de": "<div class=\"cm-push\"><button type=\"button\" class=\"cm-cta dark\" data-a=\"answer\">Antwort anzeigen</button><button type=\"button\" class=\"cm-link\" data-a=\"cancel\">Diese Ziehung abbrechen</button></div></main>",
+  "it": "<div class=\"cm-push\"><button type=\"button\" class=\"cm-cta dark\" data-a=\"answer\">Vedi la risposta</button><button type=\"button\" class=\"cm-link\" data-a=\"cancel\">Annulla questa estrazione</button></div></main>"
+ },
+ "<div class=\"cm-push\"><button type=\"button\" class=\"cm-cta dark\" data-a=\"back\">Retour aux couleurs</button></div></main>": {
+  "de": "<div class=\"cm-push\"><button type=\"button\" class=\"cm-cta dark\" data-a=\"back\">Zurück zu den Farben</button></div></main>",
+  "it": "<div class=\"cm-push\"><button type=\"button\" class=\"cm-cta dark\" data-a=\"back\">Torna ai colori</button></div></main>"
+ },
+ "<div class=\"cm-roles\"><div><b>Le duo actif</b><span>annonce sa charge et répond.</span></div><div><b>Le duo lecteur</b><span>est assis à sa gauche, tient le téléphone et garde la réponse cachée. Le téléphone tourne avec le jeu.</span></div></div>": {
+  "de": "<div class=\"cm-roles\"><div><b>Das aktive Duo</b><span>nennt seine Ladung und antwortet.</span></div><div><b>Das Leseduo</b><span>sitzt links davon, hält das Handy und hält die Antwort geheim. Das Handy wandert mit dem Spiel weiter.</span></div></div>",
+  "it": "<div class=\"cm-roles\"><div><b>Il duo attivo</b><span>annuncia il suo carico e risponde.</span></div><div><b>Il duo lettore</b><span>è seduto alla sua sinistra, tiene il telefono e tiene nascosta la risposta. Il telefono gira con il gioco.</span></div></div>"
+ },
+ "<div class=\"cm-timer-txt\"><b id=\"cm-tl\">Lancer le minuteur</b><span id=\"cm-ts\">": {
+  "de": "<div class=\"cm-timer-txt\"><b id=\"cm-tl\">Timer starten</b><span id=\"cm-ts\">",
+  "it": "<div class=\"cm-timer-txt\"><b id=\"cm-tl\">Avvia il timer</b><span id=\"cm-ts\">"
+ },
+ "<div class=\"cm-win\" role=\"status\"><b>Victoire du duo « ": {
+  "de": "<div class=\"cm-win\" role=\"status\"><b>Sieg für das Duo «",
+  "it": "<div class=\"cm-win\" role=\"status\"><b>Vittoria del duo «"
+ },
+ "<div><div class=\"cm-eyebrow\">Au tour du duo suivant</div><h1 class=\"cm-h\">Quelle est la couleur de la case ?</h1></div>": {
+  "de": "<div><div class=\"cm-eyebrow\">Das nächste Duo ist an der Reihe</div><h1 class=\"cm-h\">Welche Farbe hat das Feld?</h1></div>",
+  "it": "<div><div class=\"cm-eyebrow\">Tocca al duo seguente</div><h1 class=\"cm-h\">Di che colore è la casella?</h1></div>"
+ },
+ "<div><i class=\"hz\"></i><b>Imprévu</b><span>une carte bonus, malus ou mini-défi</span></div></div>": {
+  "de": "<div><i class=\"hz\"></i><b>Zwischenfall</b><span>eine Bonus-, Malus- oder Mini-Challenge-Karte</span></div></div>",
+  "it": "<div><i class=\"hz\"></i><b>Imprevisto</b><span>una carta bonus, malus o mini-sfida</span></div></div>"
+ },
+ "<form data-a=\"join\" style=\"display:flex;flex-direction:column;gap:10px\"><label class=\"cm-label\" for=\"cm-code\">Code du plateau</label>": {
+  "de": "<form data-a=\"join\" style=\"display:flex;flex-direction:column;gap:10px\"><label class=\"cm-label\" for=\"cm-code\">Code des Spielbretts</label>",
+  "it": "<form data-a=\"join\" style=\"display:flex;flex-direction:column;gap:10px\"><label class=\"cm-label\" for=\"cm-code\">Codice del tabellone</label>"
+ },
+ "<h1 class=\"cm-h\">Quelle est ta charge ?</h1><p class=\"cm-muted\">Le duo se concerte ": {
+  "de": "<h1 class=\"cm-h\">Welche Ladung wählst du?</h1><p class=\"cm-muted\">Das Duo bespricht sich höchstens ",
+  "it": "<h1 class=\"cm-h\">Qual è il tuo carico?</h1><p class=\"cm-muted\">Il duo si consulta al massimo "
+ },
+ "<h2 id=\"cm-pick-t\">À quel duo est-ce le tour ?</h2><div class=\"cm-levels\">": {
+  "de": "<h2 id=\"cm-pick-t\">Welches Duo ist an der Reihe?</h2><div class=\"cm-levels\">",
+  "it": "<h2 id=\"cm-pick-t\">A quale duo tocca?</h2><div class=\"cm-levels\">"
+ },
+ "<h3>En 4 gestes</h3><ol class=\"cm-ol\">": {
+  "de": "<h3>In 4 Schritten</h3><ol class=\"cm-ol\">",
+  "it": "<h3>In 4 gesti</h3><ol class=\"cm-ol\">"
+ },
+ "<h3>Les couleurs des cases</h3><div class=\"cm-legend\">": {
+  "de": "<h3>Die Farben der Felder</h3><div class=\"cm-legend\">",
+  "it": "<h3>I colori delle caselle</h3><div class=\"cm-legend\">"
+ },
+ "<h3>Un seul téléphone</h3><p>On joue avec <b>un seul téléphone par plateau</b> : c’est lui qui tire les questions. Il passe au duo lecteur suivant à chaque tour, et la réponse reste cachée. Les autres téléphones restent rangés.</p><p>Téléphone déchargé ou verrouillé ? Un autre téléphone scanne le QR code du plateau : la partie reprend où elle en était, avec les duos et leurs cases.</p>": {
+  "de": "<h3>Ein einziges Handy</h3><p>Man spielt mit <b>einem einzigen Handy pro Spielbrett</b>: Es zieht die Fragen. Es geht in jeder Runde zum nächsten Leseduo, und die Antwort bleibt geheim. Die anderen Handys bleiben weggeräumt.</p><p>Akku leer oder Handy gesperrt? Ein anderes Handy scannt den QR-Code des Spielbretts: Die Partie geht dort weiter, wo sie war, mit den Duos und ihren Feldern.</p>",
+  "it": "<h3>Un solo telefono</h3><p>Si gioca con <b>un solo telefono per tabellone</b>: è lui che estrae le domande. A ogni turno passa al duo lettore seguente, e la risposta resta nascosta. Gli altri telefoni restano riposti.</p><p>Batteria scarica o telefono bloccato? Un altro telefono scansiona il codice QR del tabellone: la partita riprende da dove era, con i duo e le loro caselle.</p>"
+ },
+ "<label class=\"cm-check-row\"><input type=\"checkbox\" name=\"hasard\" checked> Tirer au sort le duo qui commence</label>": {
+  "de": "<label class=\"cm-check-row\"><input type=\"checkbox\" name=\"hasard\" checked> Auslosen, welches Duo beginnt</label>",
+  "it": "<label class=\"cm-check-row\"><input type=\"checkbox\" name=\"hasard\" checked> Sorteggiare il duo che comincia</label>"
+ },
+ "<label class=\"cm-duo-in\"><span>Duo ": {
+  "de": "<label class=\"cm-duo-in\"><span>Duo ",
+  "it": "<label class=\"cm-duo-in\"><span>Duo "
+ },
+ "<main class=\"cm-body\"><div><div class=\"cm-eyebrow\">Avant le premier tour</div><h1 class=\"cm-h\">Qui joue sur ce plateau ?</h1></div>": {
+  "de": "<main class=\"cm-body\"><div><div class=\"cm-eyebrow\">Vor der ersten Runde</div><h1 class=\"cm-h\">Wer spielt an diesem Spielbrett?</h1></div>",
+  "it": "<main class=\"cm-body\"><div><div class=\"cm-eyebrow\">Prima del primo turno</div><h1 class=\"cm-h\">Chi gioca su questo tabellone?</h1></div>"
+ },
+ "<main class=\"cm-body\"><h1 class=\"cm-h\">Pas de question ici</h1><div class=\"cm-err\">Il n’y a aucune question de charge ": {
+  "de": "<main class=\"cm-body\"><h1 class=\"cm-h\">Hier keine Frage</h1><div class=\"cm-err\">Es gibt keine Frage mit Ladung ",
+  "it": "<main class=\"cm-body\"><h1 class=\"cm-h\">Nessuna domanda qui</h1><div class=\"cm-err\">Non c’è nessuna domanda di carico "
+ },
+ "<p class=\"cm-muted\" style=\"font-size:15px\">Écrivez les prénoms de chaque duo, dans l’ordre où vous êtes assis. L’appli suivra la case et les réponses de chaque duo.</p>": {
+  "de": "<p class=\"cm-muted\" style=\"font-size:15px\">Schreibt die Vornamen jedes Duos in der Reihenfolge, in der ihr sitzt. Die App verfolgt das Feld und die Antworten jedes Duos.</p>",
+  "it": "<p class=\"cm-muted\" style=\"font-size:15px\">Scrivete i nomi di ogni duo, nell’ordine in cui siete seduti. L’app seguirà la casella e le risposte di ogni duo.</p>"
+ },
+ "<p class=\"cm-muted\" style=\"text-align:center\">L’enseignant donne le code au début de la partie.</p><button class=\"cm-cta\" type=\"submit\">Rejoindre la partie</button></form>": {
+  "de": "<p class=\"cm-muted\" style=\"text-align:center\">Die Lehrperson gibt den Code zu Beginn der Partie bekannt.</p><button class=\"cm-cta\" type=\"submit\">Partie beitreten</button></form>",
+  "it": "<p class=\"cm-muted\" style=\"text-align:center\">Il docente dà il codice all’inizio della partita.</p><button class=\"cm-cta\" type=\"submit\">Entra nella partita</button></form>"
+ },
+ "<p class=\"cm-muted\" style=\"text-align:center\">Un pion ne recule jamais derrière le Départ.</p><div class=\"cm-push\">": {
+  "de": "<p class=\"cm-muted\" style=\"text-align:center\">Eine Spielfigur geht nie hinter den Start zurück.</p><div class=\"cm-push\">",
+  "it": "<p class=\"cm-muted\" style=\"text-align:center\">Una pedina non torna mai dietro la Partenza.</p><div class=\"cm-push\">"
+ },
+ "<p class=\"cm-muted\">Choisis une autre charge :</p><div class=\"cm-levels\">": {
+  "de": "<p class=\"cm-muted\">Wähle eine andere Ladung:</p><div class=\"cm-levels\">",
+  "it": "<p class=\"cm-muted\">Scegli un altro carico:</p><div class=\"cm-levels\">"
+ },
+ "<p class=\"cm-muted\">Réponse libre : le porte-parole répond à voix haute.</p>": {
+  "de": "<p class=\"cm-muted\">Freie Antwort: Die Sprecherin oder der Sprecher antwortet laut.</p>",
+  "it": "<p class=\"cm-muted\">Risposta libera: il portavoce risponde ad alta voce.</p>"
+ },
+ "<p class=\"cm-note\">Le temps de jeu est écoulé avant ? Le duo le plus avancé gagne. Égalité : une question éclair départage.</p>": {
+  "de": "<p class=\"cm-note\">Ist die Spielzeit vorher abgelaufen? Das Duo, das am weitesten ist, gewinnt. Gleichstand: Eine Blitzfrage entscheidet.</p>",
+  "it": "<p class=\"cm-note\">Il tempo di gioco scade prima? Vince il duo più avanti. In caso di parità decide una domanda lampo.</p>"
+ },
+ "<p class=\"cm-note\">L’appli suit la case de chaque duo et indique à qui c’est le tour. Aucune question ne revient pendant la partie, et le temps de jeu restant s’affiche sur l’écran des couleurs.</p>": {
+  "de": "<p class=\"cm-note\">Die App verfolgt das Feld jedes Duos und zeigt an, wer an der Reihe ist. Keine Frage kommt während der Partie zweimal, und die restliche Spielzeit steht auf dem Farbbildschirm.</p>",
+  "it": "<p class=\"cm-note\">L’app segue la casella di ogni duo e indica a chi tocca. Nessuna domanda si ripete durante la partita, e il tempo di gioco rimanente appare sulla schermata dei colori.</p>"
+ },
+ "<p class=\"cm-note\">Un pion ne recule jamais derrière le Départ, et un imprévu n’en déclenche jamais un second.</p>": {
+  "de": "<p class=\"cm-note\">Eine Spielfigur geht nie hinter den Start zurück, und ein Zwischenfall löst nie einen zweiten aus.</p>",
+  "it": "<p class=\"cm-note\">Una pedina non torna mai dietro la Partenza, e un imprevisto non ne provoca mai un secondo.</p>"
+ },
+ "<p class=\"cm-other\">Modules choisis : pas de question de cette couleur, en voici une de ": {
+  "de": "<p class=\"cm-other\">Gewählte Module: keine Frage in dieser Farbe, hier eine aus ",
+  "it": "<p class=\"cm-other\">Moduli scelti: nessuna domanda di questo colore, eccone una di "
+ },
+ "<p class=\"cm-turn-note\">L’enseignant choisit la couleur. Charge 3 imposée : juste, le duo gagne.</p>": {
+  "de": "<p class=\"cm-turn-note\">Die Lehrperson wählt die Farbe. Ladung 3 vorgegeben: Richtig, und das Duo gewinnt.</p>",
+  "it": "<p class=\"cm-turn-note\">Il docente sceglie il colore. Carico 3 imposto: giusto, il duo vince.</p>"
+ },
+ "<p>Chaque question de la banque a un seul niveau. Plus la charge est haute, plus la question est difficile… et plus le pion avance si la réponse est juste. Faux : il reste sur place, quelle que soit la charge.</p><div class=\"cm-scale\">": {
+  "de": "<p>Jede Frage der Fragenbank hat ein einziges Niveau. Je höher die Ladung, desto schwieriger die Frage… und desto weiter rückt die Spielfigur bei einer richtigen Antwort vor. Falsch: Sie bleibt stehen, egal wie hoch die Ladung ist.</p><div class=\"cm-scale\">",
+  "it": "<p>Ogni domanda della banca ha un solo livello. Più il carico è alto, più la domanda è difficile… e più la pedina avanza se la risposta è giusta. Sbagliato: resta ferma, qualunque sia il carico.</p><div class=\"cm-scale\">"
+ },
+ "<p>LogiTour se joue <b>en duo</b> : 2 à 4 duos s’affrontent autour d’un plateau qui représente un entrepôt. À chaque tour, le duo dit lui-même à quel point il se sent fort sur la couleur de sa case : c’est sa <b>charge</b>. L’appli lui pose une question de ce niveau.</p>": {
+  "de": "<p>LogiTour spielt man <b>im Duo</b>: 2 bis 4 Duos treten an einem Spielbrett gegeneinander an, das ein Lager darstellt. In jeder Runde sagt das Duo selbst, wie stark es sich in der Farbe seines Feldes fühlt: Das ist seine <b>Ladung</b>. Die App stellt ihm eine Frage dieses Niveaus.</p>",
+  "it": "<p>LogiTour si gioca <b>in duo</b>: da 2 a 4 duo si sfidano attorno a un tabellone che rappresenta un magazzino. A ogni turno il duo dice da sé quanto si sente forte sul colore della sua casella: è il suo <b>carico</b>. L’app gli pone una domanda di quel livello.</p>"
+ },
+ "<p>Ton pion s’arrête sur une case jaune hachurée ? Le lecteur touche <b>Imprévu</b> et lit la carte tirée.</p><ul class=\"cm-ul\"><li><b>Bonus</b> : par exemple « Livraison express : avance de 2 cases ».</li><li><b>Malus</b> : par exemple « Chariot en panne : recule de 2 cases ».</li><li><b>Mini-défi</b> : une petite épreuve, réussie elle fait avancer.</li></ul>": {
+  "de": "<p>Deine Spielfigur bleibt auf einem gelb schraffierten Feld stehen? Die lesende Person tippt auf <b>Zwischenfall</b> und liest die gezogene Karte.</p><ul class=\"cm-ul\"><li><b>Bonus</b>: zum Beispiel «Expresslieferung: 2 Felder vorrücken».</li><li><b>Malus</b>: zum Beispiel «Stapler defekt: 2 Felder zurück».</li><li><b>Mini-Challenge</b>: eine kleine Aufgabe; gelingt sie, rückt man vor.</li></ul>",
+  "it": "<p>La tua pedina si ferma su una casella gialla tratteggiata? Il lettore tocca <b>Imprevisto</b> e legge la carta estratta.</p><ul class=\"cm-ul\"><li><b>Bonus</b>: per esempio «Consegna espressa: avanza di 2 caselle».</li><li><b>Malus</b>: per esempio «Carrello in panne: arretra di 2 caselle».</li><li><b>Mini-sfida</b>: una piccola prova; se riesce, si avanza.</li></ul>"
+ },
+ "<small>sa case</small>": {
+  "de": "<small>sein Feld</small>",
+  "it": "<small>la sua casella</small>"
+ },
+ "<span class=\"cm-badge win\">gagnant</span>": {
+  "de": "<span class=\"cm-badge win\">Sieger</span>",
+  "it": "<span class=\"cm-badge win\">vincitore</span>"
+ },
+ "<span class=\"cm-badge\">au quai</span>": {
+  "de": "<span class=\"cm-badge\">an der Rampe</span>",
+  "it": "<span class=\"cm-badge\">alla rampa</span>"
+ },
+ "<span class=\"cm-duo-pos\">case ": {
+  "de": "<span class=\"cm-duo-pos\">Feld ",
+  "it": "<span class=\"cm-duo-pos\">casella "
+ },
+ "<span class=\"cm-seen\">Déjà vue</span>": {
+  "de": "<span class=\"cm-seen\">Schon gesehen</span>",
+  "it": "<span class=\"cm-seen\">Già vista</span>"
+ },
+ "<span class=\"tag\">Plateau ": {
+  "de": "<span class=\"tag\">Spielbrett ",
+  "it": "<span class=\"tag\">Tabellone "
+ },
+ "<span>Fiche des règles en une page (A4)</span></a>": {
+  "de": "<span>Spielregeln auf einer Seite (A4)</span></a>",
+  "it": "<span>Regole del gioco in una pagina (A4)</span></a>"
+ },
+ "<span>Lire les règles du jeu</span></button>": {
+  "de": "<span>Spielregeln lesen</span></button>",
+  "it": "<span>Leggi le regole del gioco</span></button>"
+ },
+ "<ul class=\"cm-ul\"><li><b>Le plateau A3</b> : 30 cases sur 3 allées, du quai de réception (Départ) au quai d’expédition (Arrivée).</li><li><b>Un pion par duo</b> : un aimant, un bouchon, une mini-palette.</li><li><b>Un seul téléphone par plateau</b>, ouvert sur LogiTour avec le QR code du plateau. Les autres téléphones restent rangés. Aucune carte à imprimer.</li><li>Plus de 8 joueurs ? On installe plusieurs plateaux : chacun a son code.</li></ul>": {
+  "de": "<ul class=\"cm-ul\"><li><b>Das A3-Spielbrett</b>: 30 Felder in 3 Gängen, von der Annahmerampe (Start) bis zur Versandrampe (Ziel).</li><li><b>Eine Spielfigur pro Duo</b>: ein Magnet, ein Deckel, eine Mini-Palette.</li><li><b>Ein einziges Handy pro Spielbrett</b>, mit dem QR-Code des Spielbretts auf LogiTour geöffnet. Die anderen Handys bleiben weggeräumt. Keine Karten zum Ausdrucken.</li><li>Mehr als 8 Spielende? Man stellt mehrere Spielbretter auf: Jedes hat seinen eigenen Code.</li></ul>",
+  "it": "<ul class=\"cm-ul\"><li><b>Il tabellone A3</b>: 30 caselle su 3 corsie, dalla rampa di ricezione (Partenza) alla rampa di spedizione (Arrivo).</li><li><b>Una pedina per duo</b>: un magnete, un tappo, un mini-pallet.</li><li><b>Un solo telefono per tabellone</b>, aperto su LogiTour con il codice QR del tabellone. Gli altri telefoni restano riposti. Nessuna carta da stampare.</li><li>Più di 8 giocatori? Si preparano più tabelloni: ognuno ha il suo codice.</li></ul>"
+ },
+ "<ul class=\"cm-ul\"><li><b>Rebond</b> : après une réponse fausse, le duo suivant peut tenter la même question pour 1 case.</li><li><b>Partie courte</b> : l’enseignant coche « Partie courte » : tous les pions partent de la case 6. Idéal pour une partie de 30 minutes.</li><li><b>Tour d’essai</b> : un premier tour sans avancer les pions, pour découvrir l’appli.</li></ul>": {
+  "de": "<ul class=\"cm-ul\"><li><b>Rebound</b>: Nach einer falschen Antwort darf das nächste Duo dieselbe Frage für 1 Feld versuchen.</li><li><b>Kurze Partie</b>: Die Lehrperson kreuzt «Kurze Partie» an: Alle Spielfiguren starten auf Feld 6. Ideal für eine Partie von 30 Minuten.</li><li><b>Proberunde</b>: eine erste Runde ohne Vorrücken, um die App kennenzulernen.</li></ul>",
+  "it": "<ul class=\"cm-ul\"><li><b>Rimbalzo</b>: dopo una risposta sbagliata, il duo seguente può tentare la stessa domanda per 1 casella.</li><li><b>Partita breve</b>: il docente spunta «Partita breve»: tutte le pedine partono dalla casella 6. Ideale per una partita di 30 minuti.</li><li><b>Turno di prova</b>: un primo turno senza far avanzare le pedine, per scoprire l’app.</li></ul>"
+ },
+ "Annonce ta charge": {
+  "de": "Nenne deine Ladung",
+  "it": "Annuncia il tuo carico"
+ },
+ "Atteins ou dépasse la case 30 : ton pion va au quai d’expédition. Pas besoin de tomber pile.": {
+  "de": "Erreiche oder überschreite Feld 30: Deine Spielfigur kommt an die Versandrampe. Du musst nicht genau landen.",
+  "it": "Raggiungi o supera la casella 30: la tua pedina va alla rampa di spedizione. Non serve arrivarci esatti."
+ },
+ "Au Départ · couleur au choix": {
+  "de": "Am Start · Farbe frei wählbar",
+  "it": "Alla Partenza · colore a scelta"
+ },
+ "Au quai": {
+  "de": "An der Rampe",
+  "it": "Alla rampa"
+ },
+ "Au quai d’expédition": {
+  "de": "An der Versandrampe",
+  "it": "Alla rampa di spedizione"
+ },
+ "Au tour de": {
+  "de": "An der Reihe:",
+  "it": "Tocca a"
+ },
+ "Au tour suivant : une question de charge 3, dans la couleur choisie par l’enseignant.": {
+  "de": "In der nächsten Runde: eine Frage mit Ladung 3, in der Farbe, die die Lehrperson wählt.",
+  "it": "Al turno seguente: una domanda di carico 3, nel colore scelto dal docente."
+ },
+ "Avancer de ": {
+  "de": "Vorrücken: ",
+  "it": "Avanza di "
+ },
+ "Avance… ou surcharge": {
+  "de": "Vorrücken… oder Überladung",
+  "it": "Avanza… o sovraccarico"
+ },
+ "Avant de jouer": {
+  "de": "Vor dem Spiel",
+  "it": "Prima di giocare"
+ },
+ "Bienvenue dans LogiTour": {
+  "de": "Willkommen bei LogiTour",
+  "it": "Benvenuto in LogiTour"
+ },
+ "Bonus": {
+  "de": "Bonus",
+  "it": "Bonus"
+ },
+ "Bravo ! Avance de ": {
+  "de": "Bravo! Vorrücken: ",
+  "it": "Bravo! Avanza di "
+ },
+ "Bravo ! Victoire du duo": {
+  "de": "Bravo! Sieg für das Duo",
+  "it": "Bravo! Vittoria del duo"
+ },
+ "Bravo, ": {
+  "de": "Bravo, ",
+  "it": "Bravo, "
+ },
+ "Calcul, procédure": {
+  "de": "Rechnung, Ablauf",
+  "it": "Calcolo, procedura"
+ },
+ "Case ": {
+  "de": "Feld ",
+  "it": "Casella "
+ },
+ "Case jaune hachurée": {
+  "de": "Gelb schraffiertes Feld",
+  "it": "Casella gialla tratteggiata"
+ },
+ "Case jaune hachurée ? Touche <b>Imprévu</b> et lis la carte.": {
+  "de": "Gelb schraffiertes Feld? Tippe auf <b>Zwischenfall</b> und lies die Karte.",
+  "it": "Casella gialla tratteggiata? Tocca <b>Imprevisto</b> e leggi la carta."
+ },
+ "Ce tour a été réglé sur un autre téléphone.": {
+  "de": "Diese Runde wurde auf einem anderen Handy erledigt.",
+  "it": "Questo turno è stato concluso su un altro telefono."
+ },
+ "Cette couleur n’a aucune question de cette charge dans la banque de la partie.": {
+  "de": "Diese Farbe hat in der Fragenbank der Partie keine Frage mit dieser Ladung.",
+  "it": "Questo colore non ha nessuna domanda con questo carico nella banca della partita."
+ },
+ "Changement de téléphone en pleine question ? « Voir la question » la rouvre ici, sans sa réponse.": {
+  "de": "Handywechsel mitten in einer Frage? «Frage anzeigen» öffnet sie hier wieder, ohne die Antwort.",
+  "it": "Cambio di telefono durante una domanda? «Vedi la domanda» la riapre qui, senza la risposta."
+ },
+ "Charge": {
+  "de": "Ladung",
+  "it": "Carico"
+ },
+ "Charge 1 : je connais. 2 : je comprends. 3 : j’applique. 4 : j’analyse et je décide.": {
+  "de": "Ladung 1: Ich kenne. 2: Ich verstehe. 3: Ich wende an. 4: Ich analysiere und entscheide.",
+  "it": "Carico 1: conosco. 2: capisco. 3: applico. 4: analizzo e decido."
+ },
+ "Choisis la couleur de la case": {
+  "de": "Wähle die Farbe des Feldes",
+  "it": "Scegli il colore della casella"
+ },
+ "Commencer la partie": {
+  "de": "Partie starten",
+  "it": "Inizia la partita"
+ },
+ "Compare la réponse du duo à la bonne réponse et lis l’explication à voix haute.": {
+  "de": "Vergleiche die Antwort des Duos mit der richtigen Antwort und lies die Erklärung laut vor.",
+  "it": "Confronta la risposta del duo con quella giusta e leggi la spiegazione ad alta voce."
+ },
+ "Connexion impossible, réessaie.": {
+  "de": "Keine Verbindung, versuch es nochmals.",
+  "it": "Connessione impossibile, riprova."
+ },
+ "Contrôle final": {
+  "de": "Schlusskontrolle",
+  "it": "Controllo finale"
+ },
+ "Contrôle final pour": {
+  "de": "Schlusskontrolle für",
+  "it": "Controllo finale per"
+ },
+ "Contrôle final · ": {
+  "de": "Schlusskontrolle · ",
+  "it": "Controllo finale · "
+ },
+ "Couleur": {
+  "de": "Farbe",
+  "it": "Colore"
+ },
+ "Couleur choisie": {
+  "de": "Gewählte Farbe",
+  "it": "Colore scelto"
+ },
+ "C’est parti": {
+  "de": "Los geht’s",
+  "it": "Si parte"
+ },
+ "C’est parti !": {
+  "de": "Los!",
+  "it": "Via!"
+ },
+ "De 1 à 4. Plus tu charges, plus la question est difficile.": {
+  "de": "Von 1 bis 4. Je höher die Ladung, desto schwieriger die Frage.",
+  "it": "Da 1 a 4. Più carichi, più la domanda è difficile."
+ },
+ "Donne le verdict": {
+  "de": "Gib das Urteil",
+  "it": "Dai il verdetto"
+ },
+ "Déplace aussi le pion sur le plateau. Réponse douteuse ? L’enseignant tranche.": {
+  "de": "Zieh die Spielfigur auch auf dem Spielbrett. Antwort unklar? Die Lehrperson entscheidet.",
+  "it": "Sposta la pedina anche sul tabellone. Risposta dubbia? Decide il docente."
+ },
+ "Enregistrer les duos": {
+  "de": "Duos speichern",
+  "it": "Salva i duo"
+ },
+ "Ensuite, c’est le tour du duo suivant.": {
+  "de": "Danach ist das nächste Duo an der Reihe.",
+  "it": "Poi tocca al duo seguente."
+ },
+ "Erreur réseau": {
+  "de": "Netzwerkfehler",
+  "it": "Errore di rete"
+ },
+ "Expliquer, comparer": {
+  "de": "Erklären, vergleichen",
+  "it": "Spiegare, confrontare"
+ },
+ "Expédition": {
+  "de": "Versand",
+  "it": "Spedizione"
+ },
+ "Fin de partie": {
+  "de": "Spielende",
+  "it": "Fine della partita"
+ },
+ "Formez des duos, puis réunissez 2 à 4 duos autour de chaque plateau.": {
+  "de": "Bildet Duos und stellt dann 2 bis 4 Duos um jedes Spielbrett.",
+  "it": "Formate dei duo, poi riunite da 2 a 4 duo attorno a ogni tabellone."
+ },
+ "Imprévu": {
+  "de": "Zwischenfall",
+  "it": "Imprevisto"
+ },
+ "Imprévus": {
+  "de": "Zwischenfälle",
+  "it": "Imprevisti"
+ },
+ "Je comprends": {
+  "de": "Ich verstehe",
+  "it": "Capisco"
+ },
+ "Je connais": {
+  "de": "Ich kenne",
+  "it": "Conosco"
+ },
+ "Juste : ton duo gagne. Faux : tu restes au quai et tu retentes au tour suivant.": {
+  "de": "Richtig: Dein Duo gewinnt. Falsch: Du bleibst an der Rampe und versuchst es in der nächsten Runde nochmals.",
+  "it": "Giusto: il tuo duo vince. Sbagliato: resti alla rampa e riprovi al turno seguente."
+ },
+ "Juste : tu avances d’autant de cases que ta charge. Faux : tu restes sur place.": {
+  "de": "Richtig: Du rückst so viele Felder vor, wie deine Ladung beträgt. Falsch: Du bleibst stehen.",
+  "it": "Giusto: avanzi di tante caselle quanto il tuo carico. Sbagliato: resti fermo."
+ },
+ "Juste · le duo avance de ": {
+  "de": "Richtig · Vorsprung für das Duo: ",
+  "it": "Giusto · il duo avanza di "
+ },
+ "Juste · victoire du duo !": {
+  "de": "Richtig · Sieg für das Duo!",
+  "it": "Giusto · vittoria del duo!"
+ },
+ "J’analyse et je décide": {
+  "de": "Ich analysiere und entscheide",
+  "it": "Analizzo e decido"
+ },
+ "J’applique": {
+  "de": "Ich wende an",
+  "it": "Applico"
+ },
+ "Le duo a ": {
+  "de": "Das Duo hat ",
+  "it": "Il duo ha "
+ },
+ "Le duo a-t-il répondu juste ?": {
+  "de": "Hat das Duo richtig geantwortet?",
+  "it": "Il duo ha risposto giusto?"
+ },
+ "Le duo actif choisit une autre charge parmi celles proposées.": {
+  "de": "Das aktive Duo wählt eine andere der angebotenen Ladungen.",
+  "it": "Il duo attivo sceglie un altro carico tra quelli proposti."
+ },
+ "Le duo actif se concerte ": {
+  "de": "Das aktive Duo bespricht sich ",
+  "it": "Il duo attivo si consulta "
+ },
+ "Le duo actif se concerte <b>": {
+  "de": "Das aktive Duo bespricht sich höchstens <b>",
+  "it": "Il duo attivo si consulta al massimo <b>"
+ },
+ "Le duo annonce sa charge": {
+  "de": "Das Duo nennt seine Ladung",
+  "it": "Il duo annuncia il suo carico"
+ },
+ "Le duo se concerte, un seul joueur répond.": {
+  "de": "Das Duo bespricht sich, eine Person antwortet.",
+  "it": "Il duo si consulta, risponde un solo giocatore."
+ },
+ "Le duo « ": {
+  "de": "Hat das Duo «",
+  "it": "Il duo «"
+ },
+ "Le jeu en bref": {
+  "de": "Das Spiel in Kürze",
+  "it": "Il gioco in breve"
+ },
+ "Le lecteur affiche la réponse. Juste : le pion avance d’autant de cases que la charge. Faux : surcharge, le pion reste.": {
+  "de": "Die lesende Person zeigt die Antwort an. Richtig: Die Spielfigur rückt so viele Felder vor, wie die Ladung beträgt. Falsch: Überladung, die Spielfigur bleibt stehen.",
+  "it": "Il lettore mostra la risposta. Giusto: la pedina avanza di tante caselle quanto il carico. Sbagliato: sovraccarico, la pedina resta ferma."
+ },
+ "Le lecteur touche la charge : l’appli affiche aussitôt une question de ce niveau. Il la lit et lance le minuteur.": {
+  "de": "Die lesende Person tippt auf die Ladung: Die App zeigt sofort eine Frage dieses Niveaus. Sie liest sie vor und startet den Timer.",
+  "it": "Il lettore tocca il carico: l’app mostra subito una domanda di quel livello. La legge e avvia il timer."
+ },
+ "Le lecteur touche la couleur de la case du duo actif.": {
+  "de": "Die lesende Person tippt auf die Farbe des Feldes des aktiven Duos.",
+  "it": "Il lettore tocca il colore della casella del duo attivo."
+ },
+ "Les autres téléphones restent rangés. Téléphone déchargé ? Un autre scanne le QR code : la partie reprend où elle en était.": {
+  "de": "Die anderen Handys bleiben weggeräumt. Akku leer? Ein anderes Handy scannt den QR-Code: Die Partie geht dort weiter, wo sie war.",
+  "it": "Gli altri telefoni restano riposti. Batteria scarica? Un altro telefono scansiona il codice QR: la partita riprende da dove era."
+ },
+ "Les duos": {
+  "de": "Die Duos",
+  "it": "I duo"
+ },
+ "Les pions": {
+  "de": "Die Spielfiguren",
+  "it": "Le pedine"
+ },
+ "Lis la carte Imprévu": {
+  "de": "Lies die Zwischenfall-Karte",
+  "it": "Leggi la carta Imprevisto"
+ },
+ "Lis la carte à voix haute, puis touche le bouton du bas : l’appli applique l’effet au duo.": {
+  "de": "Lies die Karte laut vor und tippe dann auf den Knopf unten: Die App wendet die Wirkung auf das Duo an.",
+  "it": "Leggi la carta ad alta voce, poi tocca il pulsante in basso: l’app applica l’effetto al duo."
+ },
+ "Lis la question": {
+  "de": "Lies die Frage",
+  "it": "Leggi la domanda"
+ },
+ "Lis la question à voix haute": {
+  "de": "Lies die Frage laut vor",
+  "it": "Leggi la domanda ad alta voce"
+ },
+ "L’appli": {
+  "de": "Die App",
+  "it": "L’app"
+ },
+ "L’appli demande les prénoms des duos et tire au sort celui qui commence. On joue ensuite dans le sens des aiguilles d’une montre.": {
+  "de": "Die App fragt nach den Vornamen der Duos und lost aus, wer beginnt. Danach wird im Uhrzeigersinn gespielt.",
+  "it": "L’app chiede i nomi dei duo e sorteggia chi comincia. Poi si gioca in senso orario."
+ },
+ "L’appli indique <b>le duo dont c’est le tour</b> et entoure la couleur de sa case. Vérifie sur le plateau, puis touche la couleur.": {
+  "de": "Die App zeigt <b>das Duo, das an der Reihe ist</b>, und umrahmt die Farbe seines Feldes. Prüfe auf dem Spielbrett und tippe dann auf die Farbe.",
+  "it": "L’app indica <b>il duo di turno</b> e cerchia il colore della sua casella. Controlla sul tabellone, poi tocca il colore."
+ },
+ "L’appli suit ensuite la case de chaque duo, ses questions et ses réponses justes, et indique à qui c’est le tour.": {
+  "de": "Die App verfolgt danach das Feld jedes Duos, seine Fragen und richtigen Antworten und zeigt an, wer an der Reihe ist.",
+  "it": "L’app segue poi la casella di ogni duo, le sue domande e le risposte giuste, e indica a chi tocca."
+ },
+ "L’échelle de charge": {
+  "de": "Die Ladungsskala",
+  "it": "La scala del carico"
+ },
+ "Malus": {
+  "de": "Malus",
+  "it": "Malus"
+ },
+ "Maths": {
+  "de": "Mathe",
+  "it": "Matematica"
+ },
+ "Mini-défi": {
+  "de": "Mini-Challenge",
+  "it": "Mini-sfida"
+ },
+ "Mise en place": {
+  "de": "Vorbereitung",
+  "it": "Preparazione"
+ },
+ "Modifier les duos": {
+  "de": "Duos ändern",
+  "it": "Modifica i duo"
+ },
+ "Nommer, définir": {
+  "de": "Benennen, definieren",
+  "it": "Nominare, definire"
+ },
+ "Partie ": {
+  "de": "Partie ",
+  "it": "Partita "
+ },
+ "Pas de question à cette charge": {
+  "de": "Keine Frage mit dieser Ladung",
+  "it": "Nessuna domanda con questo carico"
+ },
+ "Pendant la partie": {
+  "de": "Während der Partie",
+  "it": "Durante la partita"
+ },
+ "Pion au quai d’expédition ? C’est le <b>contrôle final</b> : l’enseignant choisit la couleur, la charge 3 est imposée.": {
+  "de": "Spielfigur an der Versandrampe? Das ist die <b>Schlusskontrolle</b>: Die Lehrperson wählt die Farbe, Ladung 3 ist vorgegeben.",
+  "it": "Pedina alla rampa di spedizione? È il <b>controllo finale</b>: il docente sceglie il colore, il carico 3 è imposto."
+ },
+ "Plus de réponse : touche « Voir la réponse »": {
+  "de": "Keine Antwort mehr: Tippe auf «Antwort anzeigen»",
+  "it": "Niente più risposte: tocca «Vedi la risposta»"
+ },
+ "Plusieurs étapes, une décision": {
+  "de": "Mehrere Schritte, ein Entscheid",
+  "it": "Più passi, una decisione"
+ },
+ "Posez-les sur le Départ, au quai de réception.": {
+  "de": "Stellt sie auf den Start, an der Annahmerampe.",
+  "it": "Mettetele sulla Partenza, alla rampa di ricezione."
+ },
+ "Pour ": {
+  "de": "Für ",
+  "it": "Per "
+ },
+ "Puis touche <b>Voir la réponse</b> : elle ne s’affiche que sur ce téléphone.": {
+  "de": "Tippe dann auf <b>Antwort anzeigen</b>: Sie erscheint nur auf diesem Handy.",
+  "it": "Poi tocca <b>Vedi la risposta</b>: appare solo su questo telefono."
+ },
+ "Question": {
+  "de": "Frage",
+  "it": "Domanda"
+ },
+ "Question pour ": {
+  "de": "Frage für ",
+  "it": "Domanda per "
+ },
+ "Qui joue sur ce plateau ?": {
+  "de": "Wer spielt an diesem Spielbrett?",
+  "it": "Chi gioca su questo tabellone?"
+ },
+ "Quitter la partie sur ce téléphone ?": {
+  "de": "Partie auf diesem Handy verlassen?",
+  "it": "Uscire dalla partita su questo telefono?"
+ },
+ "Reculer de ": {
+  "de": "Zurück: ",
+  "it": "Arretra di "
+ },
+ "Retour": {
+  "de": "Zurück",
+  "it": "Indietro"
+ },
+ "Retour au jeu": {
+  "de": "Zurück zum Spiel",
+  "it": "Torna al gioco"
+ },
+ "Réception": {
+  "de": "Wareneingang",
+  "it": "Ricezione"
+ },
+ "Réponds en ": {
+  "de": "Antworte in ",
+  "it": "Rispondi in "
+ },
+ "Réponse": {
+  "de": "Antwort",
+  "it": "Risposta"
+ },
+ "Saisis le <b>code à 4 lettres</b> de ton plateau, donné par l’enseignant, ou scanne son QR code.": {
+  "de": "Gib den <b>4-Buchstaben-Code</b> deines Spielbretts ein, den du von der Lehrperson erhältst, oder scanne seinen QR-Code.",
+  "it": "Inserisci il <b>codice di 4 lettere</b> del tuo tabellone, dato dal docente, oppure scansiona il suo codice QR."
+ },
+ "Si vous changez de téléphone en cours de partie, les duos et leurs cases sont gardés.": {
+  "de": "Wenn ihr während der Partie das Handy wechselt, bleiben die Duos und ihre Felder erhalten.",
+  "it": "Se cambiate telefono durante la partita, i duo e le loro caselle restano salvati."
+ },
+ "Sous chaque couleur : les modules qu’elle couvre dans cette partie, choisis par ton enseignant.": {
+  "de": "Unter jeder Farbe: die Module, die sie in dieser Partie abdeckt, ausgewählt von deiner Lehrperson.",
+  "it": "Sotto ogni colore: i moduli che copre in questa partita, scelti dal tuo docente."
+ },
+ "Stockage": {
+  "de": "Lagerung",
+  "it": "Stoccaggio"
+ },
+ "Suivre les duos": {
+  "de": "Duos verfolgen",
+  "it": "Segui i duo"
+ },
+ "Surcharge : ": {
+  "de": "Überladung: ",
+  "it": "Sovraccarico: "
+ },
+ "Sécurité": {
+  "de": "Sicherheit",
+  "it": "Sicurezza"
+ },
+ "Temps restant": {
+  "de": "Restzeit",
+  "it": "Tempo rimanente"
+ },
+ "Temps écoulé !": {
+  "de": "Zeit abgelaufen!",
+  "it": "Tempo scaduto!"
+ },
+ "Ton enseignant peut choisir d’autres modules ou une autre année.": {
+  "de": "Deine Lehrperson kann andere Module oder ein anderes Lehrjahr wählen.",
+  "it": "Il tuo docente può scegliere altri moduli o un altro anno."
+ },
+ "Touche la charge annoncée : <b>la question s’affiche aussitôt</b>. Elle ne change plus ensuite.": {
+  "de": "Tippe auf die genannte Ladung: <b>Die Frage erscheint sofort</b>. Danach ändert sie sich nicht mehr.",
+  "it": "Tocca il carico annunciato: <b>la domanda appare subito</b>. Poi non cambia più."
+ },
+ "Touche le minuteur : <b>": {
+  "de": "Tippe auf den Timer: <b>",
+  "it": "Tocca il timer: <b>"
+ },
+ "Un joueur scanne le QR code du plateau : l’appli rejoint la partie. Sans QR code, on tape le code de 4 lettres imprimé sur le plateau.": {
+  "de": "Eine Person scannt den QR-Code des Spielbretts: Die App tritt der Partie bei. Ohne QR-Code tippt man den 4-Buchstaben-Code ein, der auf dem Spielbrett steht.",
+  "it": "Un giocatore scansiona il codice QR del tabellone: l’app entra nella partita. Senza codice QR si digita il codice di 4 lettere stampato sul tabellone."
+ },
+ "Un pion ne recule jamais derrière le Départ, et un imprévu n’en déclenche jamais un second.": {
+  "de": "Eine Spielfigur geht nie hinter den Start zurück, und ein Zwischenfall löst nie einen zweiten aus.",
+  "it": "Una pedina non torna mai dietro la Partenza, e un imprevisto non ne provoca mai un secondo."
+ },
+ "Un tour en 5 temps": {
+  "de": "Eine Runde in 5 Schritten",
+  "it": "Un turno in 5 tempi"
+ },
+ "Variantes": {
+  "de": "Varianten",
+  "it": "Varianti"
+ },
+ "Verdict": {
+  "de": "Urteil",
+  "it": "Verdetto"
+ },
+ "Victoire": {
+  "de": "Sieg",
+  "it": "Vittoria"
+ },
+ "autres modules": {
+  "de": "andere Module",
+  "it": "altri moduli"
+ },
+ "calculs professionnels, communs aux 3 années": {
+  "de": "Fachrechnen, gemeinsam für alle 3 Lehrjahre",
+  "it": "calcoli professionali, comuni ai 3 anni"
+ },
+ "contrôle des entrées, documents, déchargement": {
+  "de": "Eingangskontrolle, Dokumente, Abladen",
+  "it": "controllo delle entrate, documenti, scarico"
+ },
+ "emballage, transport, documents d’envoi": {
+  "de": "Verpackung, Transport, Versanddokumente",
+  "it": "imballaggio, trasporto, documenti di spedizione"
+ },
+ "emplacements, stocks, inventaire, commissionnement": {
+  "de": "Lagerplätze, Bestände, Inventur, Kommissionierung",
+  "it": "ubicazioni, scorte, inventario, commissionamento"
+ },
+ "ex. Léa et Marc": {
+  "de": "z. B. Lea und Marc",
+  "it": "es. Lea e Marco"
+ },
+ "le duo": {
+  "de": "das Duo",
+  "it": "il duo"
+ },
+ "le duo « ": {
+  "de": "das Duo «",
+  "it": "il duo «"
+ },
+ "le pion reste sur place": {
+  "de": "Die Spielfigur bleibt stehen",
+  "it": "la pedina resta ferma"
+ },
+ "santé au travail, engins, environnement": {
+  "de": "Gesundheit am Arbeitsplatz, Geräte, Umwelt",
+  "it": "salute sul lavoro, mezzi, ambiente"
+ },
+ "« 12 colis annoncés, 11 comptés : que fais-tu ? »": {
+  "de": "«12 Pakete angekündigt, 11 gezählt: Was tust du?»",
+  "it": "«12 colli annunciati, 11 contati: che cosa fai?»"
+ },
+ "« Annuler ce tirage » sert seulement si la couleur ou la charge était fausse.": {
+  "de": "«Diese Ziehung abbrechen» nur verwenden, wenn die Farbe oder die Ladung falsch war.",
+  "it": "«Annulla questa estrazione» serve solo se il colore o il carico erano sbagliati."
+ },
+ "« Différence entre bon de livraison et facture ? »": {
+  "de": "«Unterschied zwischen Lieferschein und Rechnung?»",
+  "it": "«Differenza tra bolla di consegna e fattura?»"
+ },
+ "« Qui établit le bon de livraison ? »": {
+  "de": "«Wer erstellt den Lieferschein?»",
+  "it": "«Chi compila la bolla di consegna?»"
+ },
+ "« Trois écarts sur une livraison : lequel traiter d’abord, et pourquoi ? »": {
+  "de": "«Drei Abweichungen bei einer Lieferung: Welche behandelst du zuerst und warum?»",
+  "it": "«Tre differenze su una consegna: quale tratti per prima, e perché?»"
+ },
+ "Écris les prénoms de chaque duo, dans l’ordre où vous êtes assis (sens des aiguilles d’une montre).": {
+  "de": "Schreibt die Vornamen jedes Duos in der Reihenfolge, in der ihr sitzt (im Uhrzeigersinn).",
+  "it": "Scrivete i nomi di ogni duo, nell’ordine in cui siete seduti (in senso orario)."
+ },
+ "Étape ": {
+  "de": "Schritt ",
+  "it": "Passo "
+ }
+}

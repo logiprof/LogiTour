@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class CM_DB {
 
-	const DB_VERSION = '9';
+	const DB_VERSION = '10';
 
 	public static function t( $name ) {
 		global $wpdb;
@@ -65,6 +65,10 @@ class CM_DB {
 		if ( false === get_option( 'cm_imprevus', false ) ) {
 			self::import_imprevus();
 		}
+		if ( get_option( 'cm_cartes_langues' ) !== CM_VERSION ) {
+			CM_I18N::seed_cards(); // cartes Imprévu en allemand et en italien
+			update_option( 'cm_cartes_langues', CM_VERSION, false );
+		}
 	}
 
 	public static function create_tables() {
@@ -113,6 +117,7 @@ class CM_DB {
 			table_no int(11) NOT NULL DEFAULT 1,
 			duree int(11) NOT NULL DEFAULT 45,
 			qcm tinyint(1) NOT NULL DEFAULT 1,
+			langue char(2) NOT NULL DEFAULT 'fr',
 			depart int(11) NOT NULL DEFAULT 0,
 			tour bigint(20) unsigned NOT NULL DEFAULT 0,
 			titre varchar(190) NOT NULL DEFAULT '',

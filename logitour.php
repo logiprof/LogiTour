@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: LogiTour – jeu de révision
- * Description: Application du jeu de plateau LogiTour : tirage de questions Sensei par couleur et par charge (1 à 4), sans répétition pendant la partie, sur smartphone en plein écran. Banque de 6 233 questions déjà classée (modules M101 à M809 et mathématiques).
- * Version: 1.7.1
+ * Description: Application du jeu de plateau LogiTour : tirage de questions par couleur et par charge (1 à 4), sans répétition pendant la partie, sur smartphone en plein écran, en français, allemand ou italien. Questions de la banque commune LogiQ (modules M101 à M809 et mathématiques).
+ * Version: 1.8.0
  * Author: LogiProf – Fontes Carlos
  * Text Domain: logitour
  * Requires at least: 6.5
@@ -15,12 +15,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'CM_VERSION', '1.7.1' );
+define( 'CM_VERSION', '1.8.0' );
 define( 'CM_FILE', __FILE__ );
 define( 'CM_DIR', plugin_dir_path( __FILE__ ) );
 define( 'CM_URL', plugin_dir_url( __FILE__ ) );
 
 require_once CM_DIR . 'includes/class-cm-db.php';
+require_once CM_DIR . 'includes/class-cm-i18n.php';
 require_once CM_DIR . 'includes/class-cm-sensei.php';
 require_once CM_DIR . 'includes/class-cm-draw.php';
 require_once CM_DIR . 'includes/class-cm-game.php';

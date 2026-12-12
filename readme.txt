@@ -1,7 +1,7 @@
 === LogiTour – jeu de révision ===
 Requires at least: 6.5
 Requires PHP: 8.1
-Stable tag: 1.7.1
+Stable tag: 1.8.0
 
 Application du jeu de plateau LogiTour pour les apprentis logisticiens CFC.
 
@@ -32,6 +32,12 @@ Les questions restent dans Sensei LMS : le plugin les lit sans jamais les modifi
 Le détail est dans LogiTour › Guide de l'enseignant.
 
 == Changelog ==
+
+= 1.8.0 =
+* Langue de la partie : français, allemand ou italien, au choix de l'enseignant à la création (modifiable dans la page de la partie). Appli des élèves, aide, règles, messages, cartes Imprévu, plateaux A3 et fiche des règles A4 dans cette langue ; titre des plateaux proposé dans la langue.
+* Questions dans la langue de la partie, lues dans LogiQ (anciennement LogiBanque) ; une question pas encore traduite s'affiche en français.
+* Accueil de l'appli : choix Français · Deutsch · Italiano avant de saisir le code ; l'appli passe toute seule dans la langue de la partie.
+* Cartes Imprévu : champs allemand et italien dans l'éditeur ; les 20 cartes livrées sont traduites.
 
 = 1.7.1 =
 * Une question mise à la corbeille ou en brouillon dans Sensei n'est plus jamais tirée, même avant la synchronisation de LogiBanque.

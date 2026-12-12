@@ -394,7 +394,7 @@ class CM_Admin {
 			return;
 		}
 		$active = function_exists( 'logibanque_ready' );
-		echo '<div class="notice notice-warning"><p><strong>LogiTour</strong> lit ses questions dans <strong>LogiBanque</strong>, la banque commune à tous les jeux de LogiProf. ' . ( $active ? 'LogiBanque est active mais encore vide : ouvrez LogiBanque › Importer / exporter.' : 'Installez et activez LogiBanque (<a href="https://github.com/logiprof/LogiBanque/releases/latest" target="_blank" rel="noopener">télécharger logibanque.zip</a>) : elle reprend automatiquement les questions classées de LogiTour. En attendant, LogiTour utilise sa propre copie de la banque.' ) . '</p></div>';
+		echo '<div class="notice notice-warning"><p><strong>LogiTour</strong> lit ses questions dans <strong>LogiQ</strong>, la banque commune à tous les jeux de LogiProf. ' . ( $active ? 'LogiQ est active mais encore vide : ouvrez LogiQ › Importer / exporter.' : 'Installez et activez LogiQ (<a href="https://github.com/logiprof/logibanque/releases/latest" target="_blank" rel="noopener">télécharger logibanque.zip</a>) : elle reprend automatiquement les questions classées de LogiTour. En attendant, LogiTour utilise sa propre copie de la banque.' ) . '</p></div>';
 	}
 
 	/** Ancienne page Banque ou Modules ouverte alors que LogiBanque est active : on renvoie vers elle. */
@@ -412,7 +412,7 @@ class CM_Admin {
 			return false;
 		}
 		self::header( 'Banque de questions', 'Elle est maintenant commune à tous les jeux' );
-		echo '<div class="cm-card"><p>LogiTour utilise <b>LogiBanque</b>, la banque de questions commune à tous les jeux de LogiProf. Questions, modules, domaines, charges et statuts se gèrent maintenant dans LogiBanque, et chaque modification s’applique aussitôt à LogiTour et aux autres jeux.</p><p><a class="button button-primary" href="' . esc_url( admin_url( 'admin.php?page=logibanque' ) ) . '">Ouvrir LogiBanque</a></p></div></div>';
+		echo '<div class="cm-card"><p>LogiTour utilise <b>LogiQ</b>, la banque de questions commune à tous les jeux de LogiProf. Questions, modules, domaines, charges et statuts se gèrent maintenant dans LogiQ, et chaque modification s’applique aussitôt à LogiTour et aux autres jeux.</p><p><a class="button button-primary" href="' . esc_url( admin_url( 'admin.php?page=logibanque' ) ) . '">Ouvrir LogiQ</a></p></div></div>';
 		return true;
 	}
 
@@ -604,6 +604,7 @@ class CM_Admin {
 					'table_no'     => $i,
 					'duree'        => $duree,
 					'qcm'          => (int) $cfg['qcm'],
+					'langue'       => CM_I18N::clean( $cfg['langue'] ?? 'fr' ),
 					'depart'       => (int) $cfg['depart'],
 					'titre'        => mb_substr( (string) $cfg['titre'], 0, 190 ),
 					'modules'      => (string) $cfg['modules'],
@@ -627,6 +628,11 @@ class CM_Admin {
 		wp_nonce_field( 'cm_create' );
 		echo '<input type="hidden" name="action" value="cm_create">';
 		echo '<p><label for="cm-nom">Nom</label><input id="cm-nom" name="nom" type="text" class="regular-text" placeholder="LOG2B – révision avant l’examen" required></p>';
+		echo '<fieldset><legend>Langue de la partie</legend><div class="cm-seg">';
+		foreach ( CM_I18N::LANGS as $v => $l ) {
+			echo '<label><input type="radio" name="langue" value="' . esc_attr( $v ) . '"' . checked( $v, 'fr', false ) . '><span lang="' . esc_attr( $v ) . '">' . esc_html( $l ) . '</span></label>';
+		}
+		echo '</div><p class="description">Appli des élèves, questions, cartes Imprévu, plateaux A3 et fiche des règles dans cette langue. Une question pas encore traduite s’affiche en français.</p></fieldset>';
 		echo '<fieldset><legend>Banque de questions</legend><div class="cm-seg">';
 		foreach ( array( '1' => '1re année', '2' => '2e année', '3' => '3e année' ) as $v => $l ) {
 			echo '<label><input type="checkbox" name="annee[]" value="' . esc_attr( $v ) . '"' . checked( $v, '1', false ) . '><span>' . esc_html( $l ) . '</span></label>';
@@ -672,7 +678,23 @@ class CM_Admin {
 		foreach ( cm_zones() as $k => $z ) {
 			$zones[] = array( 'key' => $k, 'label' => $z['label'], 'color' => $z['color'] );
 		}
-		return array( 'rows' => $rows, 'zones' => $zones, 'modules' => $mods, 'years' => array( '1' => '1re année', '2' => '2e année', '3' => '3e année' ), 'ors' => array( 'tc' => 'Tronc commun', 'stockage' => 'Orientation stockage' ) );
+		// Titre proposé dans la langue de la partie.
+		$tl = array();
+		foreach ( array_keys( CM_I18N::LANGS ) as $l ) {
+			$tl[ $l ] = array(
+				'y1'    => CM_I18N::year_label( '1', $l ),
+				'y12'   => CM_I18N::year_label( '1,2', $l ),
+				'y13'   => CM_I18N::year_label( '1,3', $l ),
+				'y23'   => CM_I18N::year_label( '2,3', $l ),
+				'y123'  => CM_I18N::year_label( '1,2,3', $l ),
+				'y2'    => CM_I18N::year_label( '2', $l ),
+				'y3'    => CM_I18N::year_label( '3', $l ),
+				'prog'  => array( 'fr' => 'Programme de ', 'de' => 'Programm ', 'it' => 'Programma del ' )[ $l ],
+				'maths' => array( 'fr' => ' + maths', 'de' => ' + Mathe', 'it' => ' + matematica' )[ $l ],
+				'ors'   => array( 'tc' => CM_I18N::orientation_label( 'tc', $l ), 'stockage' => CM_I18N::orientation_label( 'stockage', $l ) ),
+			);
+		}
+		return array( 'rows' => $rows, 'zones' => $zones, 'modules' => $mods, 'years' => array( '1' => '1re année', '2' => '2e année', '3' => '3e année' ), 'ors' => array( 'tc' => 'Tronc commun', 'stockage' => 'Orientation stockage' ), 'tl' => $tl );
 	}
 
 	private static function new_code() {
@@ -702,6 +724,7 @@ class CM_Admin {
 		$maths  = empty( $_POST['maths'] ) ? 0 : 1;
 		$tables = max( 1, min( 12, (int) ( $_POST['tables'] ?? 1 ) ) );
 		$qcm    = empty( $_POST['qcm'] ) ? 0 : 1;
+		$langue = CM_I18N::clean( wp_unslash( $_POST['langue'] ?? 'fr' ) ); // phpcs:ignore
 		$depart = empty( $_POST['courte'] ) ? 0 : 6;
 		$duree  = max( 10, min( 240, (int) ( $_POST['duree'] ?? cm_settings()['window_min'] ) ) );
 		// Modules choisis : seulement ceux qui appartiennent à la banque de la partie.
@@ -712,7 +735,7 @@ class CM_Admin {
 			$mods  = array_values( array_intersect( $want, $avail ) );
 		}
 		$titre = sanitize_text_field( wp_unslash( $_POST['titre'] ?? '' ) );
-		$titre = $titre ? $titre : cm_default_title( $annee, $or, $maths );
+		$titre = $titre ? $titre : CM_I18N::default_title( $annee, $or, $maths, $langue );
 		$couleurs = $mods ? self::colors_from_post( $mods ) : array();
 		$groupe = self::insert_game(
 			array(
@@ -721,6 +744,7 @@ class CM_Admin {
 				'maths'        => $maths,
 				'duree'        => $duree,
 				'qcm'          => $qcm,
+				'langue'       => $langue,
 				'depart'       => $depart,
 				'titre'        => $titre,
 				'modules'      => implode( ',', $mods ),
@@ -735,13 +759,14 @@ class CM_Admin {
 
 	/** Légende du plateau : les modules de la couleur dans une partie à modules choisis, sinon le mot habituel. */
 	private static function legend_of( $p, $zone, $word ) {
-		$cm = cm_color_modules( $p );
+		$cm   = cm_color_modules( $p );
+		$lang = CM_I18N::of( $p );
 		if ( ! $cm ) {
-			return $word;
+			return CM_I18N::t( $word, $lang );
 		}
 		$c = wp_list_pluck( $cm[ $zone ] ?? array(), 'code' );
 		if ( ! $c ) {
-			return 'autres modules';
+			return CM_I18N::t( 'autres modules', $lang );
 		}
 		$short = cm_codes_short( $c );
 		return mb_strlen( $short ) > 26 ? cm_codes_short( array_slice( $c, 0, 2 ) ) . ' +' . ( count( $c ) - 2 ) : $short;
@@ -749,24 +774,28 @@ class CM_Admin {
 
 	/** Titre imprimé d'une partie. */
 	private static function title_of( $p ) {
-		return ! empty( $p['titre'] ) ? $p['titre'] : cm_default_title( $p['annee'], explode( ',', $p['orientations'] ), (int) $p['maths'] );
+		return ! empty( $p['titre'] ) ? $p['titre'] : CM_I18N::default_title( $p['annee'], explode( ',', $p['orientations'] ), (int) $p['maths'], CM_I18N::of( $p ) );
 	}
 
 	/** Ligne sous le titre : modules choisis, ou toute la banque. */
 	private static function subtitle_of( $p ) {
 		global $wpdb;
 		$mods = cm_modules_of( $p );
+		$lang = CM_I18N::of( $p );
 		if ( ! $mods ) {
-			return 'Tous les modules de l’année' . ( $p['maths'] ? ', avec les mathématiques' : '' ) . ' · ' . cm_duree( $p ) . ' min de jeu';
+			return CM_I18N::t( 'Tous les modules de l’année', $lang ) . ( $p['maths'] ? CM_I18N::t( ', avec les mathématiques', $lang ) : '' ) . ' · ' . cm_duree( $p ) . CM_I18N::t( ' min de jeu', $lang );
 		}
 		$in     = "'" . implode( "','", array_map( 'esc_sql', $mods ) ) . "'";
 		$titres = $wpdb->get_results( 'SELECT code, titre FROM ' . CM_DB::bm() . " WHERE code IN ($in) ORDER BY code", OBJECT_K ); // phpcs:ignore
 		$parts  = array();
 		foreach ( $mods as $c ) {
 			$t       = isset( $titres[ $c ] ) ? $titres[ $c ]->titre : '';
+			if ( $t && 'fr' !== $lang && CM_DB::bank() && function_exists( 'lb_module_titre' ) ) {
+				$t = lb_module_titre( $c, $lang );
+			}
 			$parts[] = $t && count( $mods ) <= 3 ? $c . ' ' . $t : $c;
 		}
-		return implode( ' · ', $parts ) . ' · ' . cm_duree( $p ) . ' min de jeu';
+		return implode( ' · ', $parts ) . ' · ' . cm_duree( $p ) . CM_I18N::t( ' min de jeu', $lang );
 	}
 
 	public static function save_title() {
@@ -774,9 +803,13 @@ class CM_Admin {
 		self::check( 'cm_titre' );
 		$g = sanitize_key( wp_unslash( $_POST['groupe'] ?? '' ) );
 		self::own_group( $g );
-		$t = sanitize_text_field( wp_unslash( $_POST['titre'] ?? '' ) );
-		$wpdb->update( CM_DB::t( 'parties' ), array( 'titre' => mb_substr( $t, 0, 190 ) ), array( 'groupe' => $g ) );
-		self::go_to( 'partie', array( 'groupe' => $g, 'cm_msg' => rawurlencode( 'Titre enregistré.' ) ) );
+		$t    = sanitize_text_field( wp_unslash( $_POST['titre'] ?? '' ) );
+		$data = array( 'titre' => mb_substr( $t, 0, 190 ) );
+		if ( isset( $_POST['langue'] ) ) {
+			$data['langue'] = CM_I18N::clean( wp_unslash( $_POST['langue'] ) ); // phpcs:ignore
+		}
+		$wpdb->update( CM_DB::t( 'parties' ), $data, array( 'groupe' => $g ) );
+		self::go_to( 'partie', array( 'groupe' => $g, 'cm_msg' => rawurlencode( 'Titre et langue enregistrés.' ) ) );
 		exit;
 	}
 
@@ -794,13 +827,13 @@ class CM_Admin {
 		if ( ! $tables ) {
 			wp_die( 'Partie introuvable.' );
 		}
-		$tpl   = file_get_contents( CM_DIR . 'assets/plateau-a3.html' );
+		$tpl   = CM_I18N::template( 'plateau-a3', CM_I18N::of( $tables[0] ) );
 		$titre = self::title_of( $tables[0] );
 		$len   = mb_strlen( $titre );
 		$size  = $len <= 42 ? 30 : ( $len <= 56 ? 25 : ( $len <= 72 ? 21 : 18 ) );
 		nocache_headers();
 		header( 'Content-Type: text/html; charset=utf-8' );
-		echo '<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' . esc_html( 'Plateaux LogiTour – ' . $tables[0]['nom'] ) . '</title><meta name="robots" content="noindex">';
+		echo '<!DOCTYPE html><html lang="' . esc_attr( CM_I18N::of( $tables[0] ) ) . '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' . esc_html( 'Plateaux LogiTour – ' . $tables[0]['nom'] ) . '</title><meta name="robots" content="noindex">';
 		echo '<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">';
 		echo '<style>
 @page { size: A3 landscape; margin: 0; }
@@ -922,7 +955,7 @@ window.addEventListener("afterprint", fit);
 		echo '<div class="cm-card cm-print-card"><div class="cm-card-head"><h2>Plateaux à imprimer <span class="cm-muted">· un plateau A3 par table, avec son QR code</span></h2><a class="button button-primary cm-yellow" href="' . esc_url( $print ) . '" target="_blank" rel="noopener">Imprimer les ' . count( $tables ) . ' plateaux (A3)</a></div>';
 		echo '<form method="post" action="' . esc_url( self::post_url() ) . '" class="cm-titre-form">';
 		wp_nonce_field( 'cm_titre' );
-		echo '<input type="hidden" name="action" value="cm_titre"><input type="hidden" name="groupe" value="' . esc_attr( $groupe ) . '"><label for="cm-titre-edit">Titre imprimé</label><input id="cm-titre-edit" type="text" name="titre" class="regular-text" maxlength="120" value="' . esc_attr( self::title_of( $p ) ) . '"><button class="button">Enregistrer le titre</button></form>';
+		echo '<input type="hidden" name="action" value="cm_titre"><input type="hidden" name="groupe" value="' . esc_attr( $groupe ) . '"><label for="cm-titre-edit">Titre imprimé</label><input id="cm-titre-edit" type="text" name="titre" class="regular-text" maxlength="120" value="' . esc_attr( self::title_of( $p ) ) . '"> <label for="cm-langue-edit">Langue</label><select id="cm-langue-edit" name="langue">' . implode( '', array_map( function ( $k, $l ) use ( $p ) { return '<option value="' . esc_attr( $k ) . '"' . selected( CM_I18N::of( $p ), $k, false ) . '>' . esc_html( $l ) . '</option>'; }, array_keys( CM_I18N::LANGS ), CM_I18N::LANGS ) ) . '</select> <button class="button">Enregistrer</button></form>';
 		echo '<p class="cm-muted" style="margin:8px 0 0">Sous le titre : ' . esc_html( self::subtitle_of( $p ) ) . '</p></div>';
 
 		if ( self::pro_mods( $p ) ) {
@@ -1293,7 +1326,11 @@ window.addEventListener("afterprint", fit);
 			foreach ( array( 'bonus' => 'Bonus', 'malus' => 'Malus', 'defi' => 'Mini-défi' ) as $k => $l ) {
 				echo '<option value="' . esc_attr( $k ) . '"' . selected( $c['type'], $k, false ) . '>' . esc_html( $l ) . '</option>';
 			}
-			echo '</select></td><td><input type="text" name="c[' . (int) $i . '][titre]" value="' . esc_attr( $c['titre'] ) . '"></td><td><input type="text" class="large-text" name="c[' . (int) $i . '][texte]" value="' . esc_attr( $c['texte'] ) . '"></td><td><input type="number" min="-5" max="5" name="c[' . (int) $i . '][effet]" value="' . (int) $c['effet'] . '"></td><td><input type="checkbox" name="c[' . (int) $i . '][del]" value="1" aria-label="Supprimer la carte"></td></tr>';
+			$tr = '';
+			foreach ( array( 'de' => 'DE', 'it' => 'IT' ) as $l => $lab ) {
+				$tr .= '<div class="cm-tr-row"><span class="cm-muted">' . $lab . '</span><input type="text" name="c[' . (int) $i . '][titre_' . $l . ']" value="' . esc_attr( $c[ 'titre_' . $l ] ?? '' ) . '" placeholder="Titre" aria-label="Titre ' . $lab . '"><input type="text" class="large-text" name="c[' . (int) $i . '][texte_' . $l . ']" value="' . esc_attr( $c[ 'texte_' . $l ] ?? '' ) . '" placeholder="Texte" aria-label="Texte ' . $lab . '"></div>';
+			}
+			echo '</select></td><td><input type="text" name="c[' . (int) $i . '][titre]" value="' . esc_attr( $c['titre'] ) . '"></td><td><input type="text" class="large-text" name="c[' . (int) $i . '][texte]" value="' . esc_attr( $c['texte'] ) . '"><details class="cm-tr"><summary>Allemand et italien</summary>' . $tr . '</details></td><td><input type="number" min="-5" max="5" name="c[' . (int) $i . '][effet]" value="' . (int) $c['effet'] . '"></td><td><input type="checkbox" name="c[' . (int) $i . '][del]" value="1" aria-label="Supprimer la carte"></td></tr>';
 		}
 		echo '</tbody></table></form></div></div>';
 	}
@@ -1306,12 +1343,19 @@ window.addEventListener("afterprint", fit);
 			if ( ! $titre || ! empty( $c['del'] ) ) {
 				continue;
 			}
-			$out[] = array(
+			$card = array(
 				'type'  => in_array( $c['type'] ?? '', array( 'bonus', 'malus', 'defi' ), true ) ? $c['type'] : 'bonus',
 				'titre' => $titre,
 				'texte' => sanitize_text_field( wp_unslash( $c['texte'] ?? '' ) ),
 				'effet' => max( -5, min( 5, (int) ( $c['effet'] ?? 0 ) ) ),
 			);
+			foreach ( array( 'titre_de', 'texte_de', 'titre_it', 'texte_it' ) as $k ) {
+				$v = sanitize_text_field( wp_unslash( $c[ $k ] ?? '' ) );
+				if ( '' !== $v ) {
+					$card[ $k ] = $v;
+				}
+			}
+			$out[] = $card;
 		}
 		update_option( 'cm_imprevus', $out, false );
 		wp_safe_redirect( add_query_arg( array( 'page' => 'logitour-imprevus', 'cm_msg' => rawurlencode( count( $out ) . ' cartes enregistrées.' ) ), admin_url( 'admin.php' ) ) );
