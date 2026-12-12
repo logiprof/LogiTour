@@ -58,6 +58,7 @@ class CM_Draw {
 			$wpdb->prepare( "$nc = %d", $niveau ), // phpcs:ignore
 			"q.statut <> 'exclu'",
 			'q.doublon_de = 0',
+			"EXISTS (SELECT 1 FROM {$wpdb->posts} p WHERE p.ID = q.question_id AND p.post_status = 'publish')", // jamais une question à la corbeille
 			CM_DB::bank_where( $partie['annee'], explode( ',', $partie['orientations'] ), (int) $partie['maths'], 'm', cm_modules_of( $partie ) ),
 		);
 		if ( ! $s['include_context'] ) {
