@@ -147,7 +147,7 @@ class CM_Admin {
 			echo '<a href="' . esc_url( CM_Front::rules_url() ) . '" target="_blank" rel="noopener">Fiche des règles</a></nav>';
 		}
 		echo '<div class="cm-band"><img src="' . esc_url( CM_URL . 'assets/logo.svg' ) . '" alt="" width="40" height="40"><div><h1>' . esc_html( $title ) . '</h1>' . ( $sub ? '<p>' . esc_html( $sub ) . '</p>' : '' ) . '</div><a class="cm-app-link" href="' . esc_url( CM_Front::url() ) . '" target="_blank" rel="noopener">Ouvrir l’appli ↗</a></div><hr class="wp-header-end">';
-		if ( ! CM_Sensei::active() ) {
+		if ( ! CM_DB::bank() && ! CM_Sensei::active() ) {
 			echo '<div class="notice notice-warning"><p>Sensei LMS n’est pas actif : l’appli affichera le titre des questions, sans les choix ni la réponse.</p></div>';
 		}
 		if ( isset( $_GET['cm_msg'] ) ) { // phpcs:ignore

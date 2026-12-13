@@ -58,7 +58,7 @@ class CM_Draw {
 			$wpdb->prepare( "$nc = %d", $niveau ), // phpcs:ignore
 			"q.statut <> 'exclu'",
 			'q.doublon_de = 0',
-			"EXISTS (SELECT 1 FROM {$wpdb->posts} p WHERE p.ID = q.question_id AND p.post_status = 'publish')", // jamais une question à la corbeille
+			self::jouable(), // jamais une question à la corbeille
 			CM_DB::bank_where( $partie['annee'], explode( ',', $partie['orientations'] ), (int) $partie['maths'], 'm', cm_modules_of( $partie ) ),
 		);
 		if ( ! $s['include_context'] ) {
@@ -113,6 +113,21 @@ class CM_Draw {
 			lb_record( $pick, 'logitour' );
 		}
 		return self::result( $row, false, $partie );
+	}
+
+	/**
+	 * Condition SQL : question pas à la corbeille ni en brouillon.
+	 * Avec LogiQ, une question que Sensei n'a plus du tout (Sensei supprimé) reste jouable : LogiQ en garde la copie.
+	 * Sans LogiQ, les questions sont lues dans Sensei : elles doivent y être publiées.
+	 */
+	private static function jouable() {
+		global $wpdb;
+		if ( CM_DB::bank() ) {
+			return function_exists( 'lb_jouable_sql' )
+				? lb_jouable_sql( 'q' )
+				: "NOT EXISTS (SELECT 1 FROM {$wpdb->posts} p WHERE p.ID = q.question_id AND p.post_type IN ('question','lb_question') AND p.post_status <> 'publish')";
+		}
+		return "EXISTS (SELECT 1 FROM {$wpdb->posts} p WHERE p.ID = q.question_id AND p.post_status = 'publish')";
 	}
 
 	public static function result( $tirage, $with_answer = false, $partie = null ) {
